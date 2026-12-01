@@ -79,13 +79,13 @@
             <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
               <i class="bi bi-exclamation-triangle text-red-600 text-xl"></i>
             </div>
-            <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+            <div class="mt-3 w-0 min-w-0 flex-1 text-center sm:mt-0 sm:ml-4 sm:text-left">
               <h3 class="text-lg leading-6 font-bold text-gray-900" id="modal-title">
-                Eliminar Deportista
+                Desactivar deportista
               </h3>
-              <div class="mt-2">
-                <p class="text-sm text-gray-500">
-                  ¿Estás seguro de eliminar el registro de <strong class="text-gray-900">{{ Str::upper($student->nomDeportista) }}</strong>? Esta acción no se puede deshacer.
+              <div class="mt-2 w-full min-w-0">
+                <p class="w-full min-w-0 whitespace-normal text-sm text-gray-500 break-words" style="overflow-wrap: anywhere;">
+                  ¿Estás seguro de desactivar a <strong class="block break-words text-gray-900">{{ Str::upper($student->nomDeportista) }}</strong>? El registro y su historial se conservarán y podrás reactivarlo después.
                 </p>
               </div>
             </div>
@@ -96,7 +96,7 @@
             @csrf
             @method('delete')
             <button type="submit" class="w-full inline-flex justify-center rounded-lg border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm transition-colors">
-              Eliminar registro
+              Desactivar deportista
             </button>
           </form>
           <button @click="deleteModal = false" type="button" class="mt-3 w-full inline-flex justify-center rounded-lg border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-colors">
