@@ -140,9 +140,17 @@
                     <h3 class="text-base font-black text-gray-900">Conclusiones y propuesta</h3>
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         <div>
-                            <label for="conclusions" class="mb-1 block text-sm font-bold text-gray-700">Conclusiones</label>
+                            <label for="conclusions" class="mb-1 block text-sm font-bold text-gray-700">Conclusión / observación general</label>
                             <textarea id="conclusions" name="conclusions" rows="5" maxlength="10000"
                                       class="w-full rounded-xl border-gray-200 text-sm focus:border-club-primary focus:ring-club-primary">{{ old('conclusions') }}</textarea>
+                            <label class="mt-2 flex items-center gap-2 text-xs font-medium text-gray-600">
+                                <input type="checkbox"
+                                       name="share_conclusion_with_parent"
+                                       value="1"
+                                       @checked(old('share_conclusion_with_parent'))
+                                       class="rounded border-gray-300 text-club-primary focus:ring-club-primary">
+                                Compartir esta conclusión con la familia
+                            </label>
                         </div>
                         <div>
                             <label for="proposal" class="mb-1 block text-sm font-bold text-gray-700">Propuesta de trabajo</label>

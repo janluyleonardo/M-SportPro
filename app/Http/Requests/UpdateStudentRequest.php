@@ -14,10 +14,22 @@ class UpdateStudentRequest extends FormRequest
 
     public function rules(): array
     {
+        $clubId = $this->user()->is_super_admin
+            ? $this->input('club_id', $this->student->club_id)
+            : $this->user()->club_id;
+
         return [
             'club_id' => 'nullable|exists:clubs,id',
             'Photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'Categoria' => 'required|string',
+            'numero_deportivo' => [
+                'nullable',
+                'integer',
+                'min:0',
+                Rule::unique('students', 'numero_deportivo')
+                    ->where(fn ($query) => $query->where('club_id', $clubId))
+                    ->ignore($this->student),
+            ],
             'fechaInscripcion' => 'required|date',
             'nomDeportista' => 'required|string|max:255',
             'numDocumento' => [

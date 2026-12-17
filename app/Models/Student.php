@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Traits\BelongsToClub;
@@ -22,6 +23,7 @@ class Student extends Model
     'club_id',
     'Photo',
     'Categoria',
+    'numero_deportivo',
     'fechaInscripcion',
     'nomDeportista',
     'numDocumento',
@@ -64,11 +66,17 @@ class Student extends Model
     protected $casts = [
         'becado' => 'boolean',
         'activo' => 'boolean',
+        'deactivated_at' => 'datetime',
     ];
 
   public function scopeActive(Builder $query): Builder
   {
       return $query->where('activo', true);
+  }
+
+  public function deactivatedBy(): BelongsTo
+  {
+      return $this->belongsTo(User::class, 'deactivated_by');
   }
 
   public function payments()
@@ -89,6 +97,11 @@ class Student extends Model
   public function psychologicalEvaluations(): HasMany
   {
       return $this->hasMany(PsychologicalEvaluation::class);
+  }
+
+  public function documents(): HasMany
+  {
+      return $this->hasMany(StudentDocument::class);
   }
 
   public function latestPsychologicalEvaluation(): HasOne

@@ -107,6 +107,8 @@ class PsychologicalFollowupController extends Controller
                 'height_cm' => $data['height_cm'] ?? null,
                 'weight_kg' => $data['weight_kg'] ?? null,
                 'conclusions' => $data['conclusions'] ?? null,
+                'share_conclusion_with_parent' => filled($data['conclusions'] ?? null)
+                    && (bool) ($data['share_conclusion_with_parent'] ?? false),
                 'proposal' => $data['proposal'] ?? null,
             ]);
 
@@ -115,10 +117,11 @@ class PsychologicalFollowupController extends Controller
                 ->all();
 
             foreach ($criterionLabels as $code => $label) {
+                $comment = trim((string) ($data['criteria'][$code]['comment'] ?? ''));
                 $evaluation->items()->create([
                     'criterion_code' => $code,
                     'rating' => $data['criteria'][$code]['rating'],
-                    'comment' => $data['criteria'][$code]['comment'] ?? null,
+                    'comment' => $comment !== '' ? $comment : null,
                 ]);
             }
 
@@ -186,6 +189,37 @@ class PsychologicalFollowupController extends Controller
             'evolution' => $evolution,
             'blocks' => $blocks,
         ]);
+    }
+
+    public function updateConclusionSharing(Request $request, PsychologicalEvaluation $evaluation): RedirectResponse
+    {
+        $this->authorizePsychologicalAccess();
+        $clubId = $request->user()->club_id;
+
+        abort_unless(
+            $clubId && (int) $evaluation->club_id === (int) $clubId,
+            404
+        );
+
+        $validated = $request->validate([
+            'share_conclusion_with_parent' => ['required', 'boolean'],
+        ]);
+
+        if ($validated['share_conclusion_with_parent'] && blank($evaluation->conclusions)) {
+            return back()
+                ->withInput()
+                ->withErrors(['share_conclusion_with_parent' => 'Escribe una conclusión general antes de compartirla.']);
+        }
+
+        $evaluation->share_conclusion_with_parent = (bool) $validated['share_conclusion_with_parent'];
+        $evaluation->saveOrFail();
+
+        return back()->with(
+            'success',
+            $evaluation->share_conclusion_with_parent
+                ? 'Conclusión compartida con la familia.'
+                : 'Conclusión retirada de la línea de mensualidades.'
+        );
     }
 
     private function authorizePsychologicalAccess(): void

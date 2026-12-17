@@ -3,8 +3,8 @@
   <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
     <div x-show="showModal" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" @click="showModal = false" aria-hidden="true"></div>
     <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-    <div x-show="showModal" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl sm:w-full">
-      <div class="bg-white px-4 pt-5 pb-4 sm:p-8">
+    <div x-show="showModal" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-4xl sm:w-full">
+      <div class="max-h-[90vh] overflow-y-auto bg-white px-4 pt-5 pb-4 sm:p-8">
         <div class="sm:flex sm:items-start">
           <div class="mt-3 text-center sm:mt-0 sm:text-left w-full">
             <div class="flex justify-between items-center border-b border-gray-100 pb-4 mb-6">
@@ -29,7 +29,9 @@
                 @endif
                 <div class="grid grid-cols-2 gap-x-4 gap-y-3 text-gray-700">
                   <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Categoría</span> <span class="font-semibold text-sm break-all">{{ $student->Categoria }}</span></div>
+                <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">N° camiseta</span> <span class="font-semibold text-sm break-all">{{ $student->numero_deportivo ?? 'Sin asignar' }}</span></div>
                   <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Documento</span> <span class="font-semibold text-sm break-all">{{ $student->numDocumento }}</span></div>
+                <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Inscripción</span> <span class="font-semibold text-sm break-all">{{ $student->fechaInscripcion ?: '—' }}</span></div>
                   <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Nacimiento</span> <span class="font-semibold text-sm break-all">{{ $student->fechaNacimiento }}</span></div>
                   <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Género</span> <span class="font-semibold text-sm break-all">{{ $student->genero }}</span></div>
                   <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">RH</span> <span class="font-semibold text-sm break-all">{{ $student->RHDeportista }}</span></div>
@@ -45,12 +47,44 @@
                 </h4>
                 <div class="grid grid-cols-2 gap-x-4 gap-y-3 text-gray-700">
                   <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Ciudad</span> <span class="font-semibold text-sm break-all">{{ $student->Ciudad }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Departamento</span> <span class="font-semibold text-sm break-all">{{ $student->Departamento ?: '—' }}</span></div>
                   <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Teléfono</span> <span class="font-semibold text-sm break-all">{{ $student->numTelefonico }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Teléfono adicional</span> <span class="font-semibold text-sm break-all">{{ $student->numTelefonicoUno ?: '—' }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Teléfono adicional</span> <span class="font-semibold text-sm break-all">{{ $student->numTelefonicoDos ?: '—' }}</span></div>
                   <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Localidad</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->localidad }}</span></div>
                   <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Barrio</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->barrio }}</span></div>
                   <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Dirección</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->direccionDeportista }}</span></div>
                   <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Colegio</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->Colegio }}</span></div>
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Curso</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->Curso ?: '—' }}</span></div>
                   <div class="col-span-2"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">EPS</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->EPS }}</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm mt-6">
+              <div class="bg-gray-50 p-5 rounded-xl border border-gray-100">
+                <h4 class="font-bold text-club-primary mb-4 uppercase text-xs tracking-wider flex items-center">
+                  <i class="bi bi-person-heart mr-2"></i> Madre / acudiente
+                </h4>
+                <div class="grid grid-cols-2 gap-x-4 gap-y-3 text-gray-700">
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Nombre</span> <span class="font-semibold text-sm break-words">{{ $student->nombreMama ?: '—' }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Documento</span> <span class="font-semibold text-sm break-all">{{ $student->documentoMama ?: '—' }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Teléfono</span> <span class="font-semibold text-sm break-all">{{ $student->telefonoMama ?: '—' }}</span></div>
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Dirección</span> <span class="font-semibold text-sm break-words">{{ $student->direccionMama ?: '—' }}</span></div>
+                  <div class="col-span-2"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Correo</span> <span class="font-semibold text-sm break-words">{{ $student->correoMama ?: '—' }}</span></div>
+                </div>
+              </div>
+
+              <div class="bg-gray-50 p-5 rounded-xl border border-gray-100">
+                <h4 class="font-bold text-club-primary mb-4 uppercase text-xs tracking-wider flex items-center">
+                  <i class="bi bi-person-heart mr-2"></i> Padre / acudiente
+                </h4>
+                <div class="grid grid-cols-2 gap-x-4 gap-y-3 text-gray-700">
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Nombre</span> <span class="font-semibold text-sm break-words">{{ $student->nombrePapa ?: '—' }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Documento</span> <span class="font-semibold text-sm break-all">{{ $student->documentoPapa ?: '—' }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Teléfono</span> <span class="font-semibold text-sm break-all">{{ $student->telefonoPapa ?: '—' }}</span></div>
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Dirección</span> <span class="font-semibold text-sm break-words">{{ $student->direccionPapa ?: '—' }}</span></div>
+                  <div class="col-span-2"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Correo</span> <span class="font-semibold text-sm break-words">{{ $student->correoPapa ?: '—' }}</span></div>
                 </div>
               </div>
             </div>

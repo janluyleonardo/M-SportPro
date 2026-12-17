@@ -128,6 +128,16 @@
                 <input type="number" name="numDocumento" value="{{ old('numDocumento', $student->numDocumento) }}" required class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 transition-all">
               </div>
 
+              <!-- Número deportivo -->
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Número deportivo</label>
+                <input type="number" name="numero_deportivo" value="{{ old('numero_deportivo', $student->numero_deportivo) }}" min="0" class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 transition-all">
+                @error('numero_deportivo')
+                  <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                @enderror
+                <p class="mt-1 text-xs text-gray-500">Único dentro del club; se conserva en todas sus categorías.</p>
+              </div>
+
               <!-- Fechas -->
               <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-1">Fecha de Nacimiento <span class="text-red-500">*</span></label>
@@ -223,28 +233,6 @@
               <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-1">Teléfono Opcional 2</label>
                 <input type="number" name="numTelefonicoDos" value="{{ old('numTelefonicoDos', $student->numTelefonicoDos) }}" class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 transition-all">
-              </div>
-
-              <!-- Otros -->
-              <div class="lg:col-span-3">
-                <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3 mt-4">Académico & Salud</h4>
-              </div>
-
-              <div class="lg:col-span-2">
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Colegio <span class="text-red-500">*</span></label>
-                <input type="text" name="Colegio" value="{{ old('Colegio', $student->Colegio) }}" required class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 transition-all">
-              </div>
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Curso <span class="text-red-500">*</span></label>
-                <input type="number" name="Curso" value="{{ old('Curso', $student->Curso) }}" required class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 transition-all">
-              </div>
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Departamento</label>
-                <input type="text" name="Departamento" value="{{ old('Departamento', $student->Departamento) }}" required class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 transition-all">
-              </div>
-              <div class="lg:col-span-2">
-                <label class="block text-sm font-semibold text-gray-700 mb-1">EPS <span class="text-red-500">*</span></label>
-                <input type="text" name="EPS" value="{{ old('EPS', $student->EPS) }}" required class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 transition-all">
               </div>
 
             </div>

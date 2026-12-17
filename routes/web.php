@@ -15,9 +15,8 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\PasswordChangeController;
 use App\Http\Controllers\TournamentController;
 use App\Http\Controllers\PsychologicalFollowupController;
+use App\Http\Controllers\StudentDocumentController;
 use App\Http\Controllers\SuperAdmin\ClubController;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Mail\Mailable;
 
 
 Route::get('/', function () {
@@ -62,12 +61,32 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 Route::get('/create', 'create')->name('create');
                 Route::post('/', 'store')->name('store');
                 Route::get('/students/{student}', 'show')->name('show');
+                Route::patch('/evaluations/{evaluation}/conclusion-sharing', 'updateConclusionSharing')
+                    ->name('evaluations.conclusion-sharing');
             });
 
         // 2. Módulo de Estudiantes (Solo Admin y Profesor)
         Route::middleware(['role:Admin|SubAdmin|Profesor'])->group(function () {
             Route::resource('students', StudentsController::class)->except(['destroy']);
             Route::get('/imprimir/{id}', [StudentsController::class, 'imprimir'])->name('imprimir');
+        });
+
+        Route::middleware(['role:Admin|SubAdmin'])->group(function () {
+            Route::get('student-documents/pending', [StudentDocumentController::class, 'pending'])
+                ->name('student-documents.pending');
+            Route::post('students/{student}/documents', [StudentDocumentController::class, 'storeForStaff'])
+                ->name('students.documents.store');
+            Route::patch('student-documents/{document}/review', [StudentDocumentController::class, 'review'])
+                ->name('student-documents.review');
+        });
+
+        Route::get('student-documents/{document}/download', [StudentDocumentController::class, 'download'])
+            ->middleware('role:Admin|SubAdmin|Padre')
+            ->name('student-documents.download');
+
+        Route::middleware('role:Padre')->prefix('my-student/documents')->name('my-student.documents.')->group(function () {
+            Route::get('/', [StudentDocumentController::class, 'indexForParent'])->name('index');
+            Route::post('/', [StudentDocumentController::class, 'storeForParent'])->name('store');
         });
 
         // Rutas de Mensualidades y Asistencias
@@ -224,19 +243,3 @@ Route::get('/Announcements', [generalController::class, 'Announcements'])->name(
 
 
 require __DIR__ . '/auth.php';
-
-
-class TestMail extends Mailable
-{
-    public function build()
-    {
-        return $this->subject('Prueba de correo')
-        ->view('emails.test');
-    }
-}
-
-Route::get('/test-email', function () {
-    Mail::to('janluy.moreno@gmail.com')->send(new TestMail());
-
-    return 'Correo de prueba enviado.';
-});

@@ -23,6 +23,7 @@ class PsychologicalEvaluation extends Model
         'height_cm',
         'weight_kg',
         'conclusions',
+        'share_conclusion_with_parent',
         'proposal',
     ];
 
@@ -32,6 +33,7 @@ class PsychologicalEvaluation extends Model
             'evaluated_on' => 'date',
             'height_cm' => 'decimal:2',
             'weight_kg' => 'decimal:2',
+            'share_conclusion_with_parent' => 'boolean',
         ];
     }
 

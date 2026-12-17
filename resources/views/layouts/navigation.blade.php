@@ -22,6 +22,12 @@
                     </x-nav-link>
                     @endmodule
 
+                    @role('Padre')
+                    <x-nav-link :href="route('my-student.documents.index')" :active="request()->routeIs('my-student.documents.*')">
+                        {{ __('Documentos') }}
+                    </x-nav-link>
+                    @endrole
+
                     @module('classes')
                     <x-nav-link :href="route('schedules.index')" :active="request()->routeIs('schedules.*')">
                         {{ __('Horarios') }}
@@ -87,6 +93,18 @@
                                         </span>
                                         {{ __('Deportistas') }}
                                     </a>
+
+                                    @role('Admin|SubAdmin')
+                                    <a href="{{ route('student-documents.pending') }}"
+                                       class="flex items-center px-4 py-2.5 text-sm font-semibold transition-colors
+                                              {{ request()->routeIs('student-documents.*') ? 'bg-blue-50 text-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
+                                        <span class="w-7 h-7 rounded-lg flex items-center justify-center mr-3
+                                                     {{ request()->routeIs('student-documents.*') ? 'bg-club-primary text-white' : 'bg-gray-100 text-gray-500' }}">
+                                            <i class="bi bi-file-earmark-check text-xs"></i>
+                                        </span>
+                                        Documentos pendientes
+                                    </a>
+                                    @endrole
 
                                     @module('classes')
                                     <a href="{{ route('attendances.index') }}"
@@ -309,6 +327,13 @@
                 </a>
                 @endmodule
 
+                @role('Padre')
+                <a href="{{ route('my-student.documents.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('my-student.documents.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
+                    <i class="bi bi-file-earmark-text mr-3 text-base {{ request()->routeIs('my-student.documents.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
+                    {{ __('Documentos') }}
+                </a>
+                @endrole
+
                 @module('classes')
                 <a href="{{ route('schedules.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('schedules.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                     <i class="bi bi-calendar-week mr-3 text-base {{ request()->routeIs('schedules.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
@@ -351,6 +376,13 @@
                             <i class="bi bi-person-badge mr-3 text-base {{ request()->routeIs('students.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
                             {{ __('Deportistas') }}
                         </a>
+
+                        @role('Admin|SubAdmin')
+                        <a href="{{ route('student-documents.pending') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('student-documents.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
+                            <i class="bi bi-file-earmark-check mr-3 text-base {{ request()->routeIs('student-documents.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
+                            Documentos pendientes
+                        </a>
+                        @endrole
 
                         @module('classes')
                         <a href="{{ route('attendances.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('attendances.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">

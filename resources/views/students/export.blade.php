@@ -3,6 +3,7 @@
       <tr>
           <th scope="col"><b>ID</b></th>
           <th scope="col"><b>Categoría</b></th>
+          <th scope="col"><b>Número deportivo</b></th>
           <th scope="col"><b>Fecha Inscripción</b></th>
           <th scope="col"><b>Nombre Deportista</b></th>
           <th scope="col"><b>Estado</b></th>
@@ -47,6 +48,7 @@
       <tr>
           <td>{{ $Student->id }}</td>
           <td>{{ $Student->Categoria }}</td>
+          <td>{{ $Student->numero_deportivo }}</td>
           <td>{{ $Student->fechaInscripcion }}</td>
           <td>{{ $Student->nomDeportista }}</td>
           <td>{{ $Student->activo ? 'Activo' : 'Inactivo' }}</td>

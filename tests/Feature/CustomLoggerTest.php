@@ -83,8 +83,8 @@ class CustomLoggerTest extends TestCase
         $exception = new \Exception("Test Authenticated Exception");
         CustomLogger::logException($exception);
 
-        $clubLogFile = storage_path("logs/clubs/club_{$club->id}/error.log");
-        $userLogFile = storage_path("logs/users/user_{$user->id}/error.log");
+        $clubLogFile = storage_path("logs/clubs/club_test-club_{$club->id}/error.log");
+        $userLogFile = storage_path("logs/users/user_test-user_{$user->id}/error.log");
 
         $this->assertFileExists($clubLogFile);
         $this->assertFileExists($userLogFile);
@@ -97,8 +97,8 @@ class CustomLoggerTest extends TestCase
         // Test message log
         CustomLogger::logMessage('info', 'Test Action Message', ['details' => 'some context']);
 
-        $clubActivityFile = storage_path("logs/clubs/club_{$club->id}/activity.log");
-        $userActivityFile = storage_path("logs/users/user_{$user->id}/activity.log");
+        $clubActivityFile = storage_path("logs/clubs/club_test-club_{$club->id}/activity.log");
+        $userActivityFile = storage_path("logs/users/user_test-user_{$user->id}/activity.log");
 
         $this->assertFileExists($clubActivityFile);
         $this->assertFileExists($userActivityFile);

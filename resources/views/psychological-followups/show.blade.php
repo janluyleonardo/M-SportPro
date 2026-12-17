@@ -113,8 +113,16 @@
                     <section class="grid gap-4 sm:grid-cols-2">
                         @if($latestEvaluation->conclusions)
                             <article class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-                                <h3 class="font-black text-gray-900"><i class="bi bi-journal-text mr-2 text-club-primary"></i>Conclusiones</h3>
+                                <h3 class="font-black text-gray-900"><i class="bi bi-journal-text mr-2 text-club-primary"></i>Conclusión / observación general</h3>
                                 <p class="mt-3 whitespace-pre-line text-sm leading-6 text-gray-600">{{ $latestEvaluation->conclusions }}</p>
+                                <form action="{{ route('psychological-followups.evaluations.conclusion-sharing', $latestEvaluation) }}" method="POST" class="mt-3">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="hidden" name="share_conclusion_with_parent" value="{{ $latestEvaluation->share_conclusion_with_parent ? '0' : '1' }}">
+                                    <button type="submit" class="rounded-lg px-3 py-1.5 text-xs font-bold transition-colors {{ $latestEvaluation->share_conclusion_with_parent ? 'bg-violet-50 text-violet-700 hover:bg-violet-100' : 'bg-gray-50 text-gray-600 hover:bg-gray-100' }}">
+                                        {{ $latestEvaluation->share_conclusion_with_parent ? 'Retirar de la línea de mensualidades' : 'Compartir conclusión con la familia' }}
+                                    </button>
+                                </form>
                             </article>
                         @endif
                         @if($latestEvaluation->proposal)
@@ -151,16 +159,33 @@
                                         <div class="space-y-1">
                                             @foreach($block['criteria'] as $criterionCode => $criterionLabel)
                                                 @php($item = $evaluation->items->firstWhere('criterion_code', $criterionCode))
-                                                <p class="flex justify-between gap-3 text-xs text-gray-600">
-                                                    <span>{{ $criterionLabel }}</span><b class="shrink-0 text-gray-900">{{ $item?->rating ?? '—' }}</b>
-                                                </p>
+                                                <div class="rounded-lg border border-gray-100 p-2">
+                                                    <p class="flex justify-between gap-3 text-xs text-gray-600">
+                                                        <span>{{ $criterionLabel }}</span><b class="shrink-0 text-gray-900">{{ $item?->rating ?? '—' }}</b>
+                                                    </p>
+                                                    @if($item?->comment)
+                                                        <p class="mt-1 whitespace-pre-line text-xs text-gray-500">{{ $item->comment }}</p>
+                                                    @endif
+                                                </div>
                                             @endforeach
                                         </div>
                                     </div>
                                 @endforeach
                                 @if($evaluation->conclusions || $evaluation->proposal)
                                     <div class="sm:col-span-2">
-                                        @if($evaluation->conclusions)<p class="whitespace-pre-line text-sm text-gray-600"><b>Conclusiones:</b> {{ $evaluation->conclusions }}</p>@endif
+                                        @if($evaluation->conclusions)
+                                            <p class="whitespace-pre-line text-sm text-gray-600"><b>Conclusión / observación general:</b> {{ $evaluation->conclusions }}</p>
+                                            @if($evaluation->id !== $latestEvaluation->id)
+                                                <form action="{{ route('psychological-followups.evaluations.conclusion-sharing', $evaluation) }}" method="POST" class="mt-2">
+                                                    @csrf
+                                                    @method('PATCH')
+                                                    <input type="hidden" name="share_conclusion_with_parent" value="{{ $evaluation->share_conclusion_with_parent ? '0' : '1' }}">
+                                                    <button type="submit" class="rounded-lg px-2.5 py-1 text-[10px] font-bold transition-colors {{ $evaluation->share_conclusion_with_parent ? 'bg-violet-50 text-violet-700 hover:bg-violet-100' : 'bg-gray-50 text-gray-600 hover:bg-gray-100' }}">
+                                                        {{ $evaluation->share_conclusion_with_parent ? 'Retirar de la línea de mensualidades' : 'Compartir conclusión con la familia' }}
+                                                    </button>
+                                                </form>
+                                            @endif
+                                        @endif
                                         @if($evaluation->proposal)<p class="mt-2 whitespace-pre-line text-sm text-gray-600"><b>Propuesta:</b> {{ $evaluation->proposal }}</p>@endif
                                     </div>
                                 @endif

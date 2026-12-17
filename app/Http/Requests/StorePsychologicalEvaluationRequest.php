@@ -37,6 +37,7 @@ class StorePsychologicalEvaluationRequest extends FormRequest
             'height_cm' => ['nullable', 'numeric', 'gt:0', 'max:300'],
             'weight_kg' => ['nullable', 'numeric', 'gt:0', 'max:500'],
             'conclusions' => ['nullable', 'string', 'max:10000'],
+            'share_conclusion_with_parent' => ['sometimes', 'boolean'],
             'proposal' => ['nullable', 'string', 'max:10000'],
             'criteria' => ['required', 'array', 'size:'.count($criterionCodes)],
             'criteria.*.rating' => ['required', 'integer', 'between:0,5'],
@@ -54,6 +55,13 @@ class StorePsychologicalEvaluationRequest extends FormRequest
 
         return [
             function (Validator $validator) use ($criterionCodes) {
+                if ($this->boolean('share_conclusion_with_parent') && blank($this->input('conclusions'))) {
+                    $validator->errors()->add(
+                        'share_conclusion_with_parent',
+                        'Escribe una conclusión general antes de compartirla con la familia.'
+                    );
+                }
+
                 $criteria = $this->input('criteria', []);
 
                 if (!is_array($criteria)) {

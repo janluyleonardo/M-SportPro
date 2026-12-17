@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreStudentRequest extends FormRequest
 {
@@ -13,10 +14,21 @@ class StoreStudentRequest extends FormRequest
 
     public function rules(): array
     {
+        $clubId = $this->user()->is_super_admin
+            ? $this->input('club_id')
+            : $this->user()->club_id;
+
         return [
             'club_id' => 'nullable|exists:clubs,id',
             'Photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'Categoria' => 'required|string',
+            'numero_deportivo' => [
+                'nullable',
+                'integer',
+                'min:0',
+                Rule::unique('students', 'numero_deportivo')
+                    ->where(fn ($query) => $query->where('club_id', $clubId)),
+            ],
             'fechaInscripcion' => 'required|date',
             'nomDeportista' => 'required|string|max:255',
             'numDocumento' => 'required|string|unique:students,numDocumento',

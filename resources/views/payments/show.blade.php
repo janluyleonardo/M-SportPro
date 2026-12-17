@@ -103,6 +103,10 @@
 
                 <div class="space-y-3">
                     @forelse($monthStatuses as $status)
+                        @php
+                            $monthKey = sprintf('%04d-%02d', $status['year'], $status['month_num']);
+                            $monthPsychologicalConclusions = $sharedPsychologicalConclusionsByMonth->get($monthKey, collect());
+                        @endphp
                         <div
                             class="bg-white p-3 rounded-xl shadow-sm border {{ $status['is_paid'] ? 'border-gray-100' : ($status['is_late'] ? 'border-red-100 bg-red-50/5' : 'border-blue-100 bg-blue-50/5') }} flex items-center justify-between group hover:shadow-md transition-all">
                             <div class="flex items-center space-x-4">
@@ -222,6 +226,21 @@
                                 @endif
                             </div>
                         </div>
+                        @if($monthPsychologicalConclusions->isNotEmpty())
+                            <div class="mx-6 mb-4 -mt-2 rounded-b-xl border-x border-b border-violet-100 bg-violet-50/60 p-3 space-y-2">
+                                <p class="text-[8px] font-black uppercase tracking-widest text-violet-700">
+                                    <i class="bi bi-chat-heart mr-1"></i> Conclusión del psicólogo
+                                </p>
+                                @foreach($monthPsychologicalConclusions as $conclusion)
+                                    <article class="rounded-lg border border-violet-100 bg-white px-3 py-2">
+                                        <div class="mb-1 flex flex-wrap items-center gap-2 text-[9px] font-bold uppercase tracking-wider text-violet-700">
+                                            <span>{{ $conclusion->evaluated_on->format('d/m/Y') }}</span>
+                                        </div>
+                                        <p class="whitespace-pre-line text-xs leading-5 text-gray-700">{{ $conclusion->conclusions }}</p>
+                                    </article>
+                                @endforeach
+                            </div>
+                        @endif
 
                         {{-- Detalle de Abonos para este mes --}}
                         @php

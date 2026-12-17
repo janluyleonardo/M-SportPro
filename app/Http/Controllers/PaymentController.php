@@ -7,6 +7,7 @@ use App\Http\Requests\StorePaymentRequest;
 use App\Models\Payment;
 use App\Models\Student;
 use App\Models\AttendanceSlot;
+use App\Models\PsychologicalEvaluation;
 use App\Services\CustomLogger;
 
 class PaymentController extends Controller
@@ -89,7 +90,25 @@ class PaymentController extends Controller
         $student->updateBalance();
         $monthStatuses = $student->getPaymentStatusByMonth();
         $attendanceSlots = $student->attendanceSlots;
-        return view('payments.show', compact('student', 'payments', 'monthStatuses', 'attendanceSlots'));
+        $sharedPsychologicalConclusionsByMonth = collect();
+        if ($user->hasRole('Padre')) {
+            $sharedPsychologicalConclusionsByMonth = PsychologicalEvaluation::query()
+                ->where('student_id', $student->id)
+                ->where('share_conclusion_with_parent', true)
+                ->whereNotNull('conclusions')
+                ->where('conclusions', '!=', '')
+                ->get()
+                ->sortByDesc('evaluated_on')
+                ->groupBy(fn (PsychologicalEvaluation $evaluation) => $evaluation->evaluated_on->format('Y-m'));
+        }
+
+        return view('payments.show', compact(
+            'student',
+            'payments',
+            'monthStatuses',
+            'attendanceSlots',
+            'sharedPsychologicalConclusionsByMonth'
+        ));
     }
 
     /**

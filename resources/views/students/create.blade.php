@@ -191,6 +191,17 @@
                   class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 transition-all">
               </div>
 
+              <!-- Número deportivo -->
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Número deportivo</label>
+                <input type="number" name="numero_deportivo" value="{{ old('numero_deportivo') }}" min="0"
+                  class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 transition-all">
+                @error('numero_deportivo')
+                  <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                @enderror
+                <p class="mt-1 text-xs text-gray-500">Único dentro del club; se conserva en todas sus categorías.</p>
+              </div>
+
               <!-- Fechas -->
               <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-1">Fecha de Nacimiento <span

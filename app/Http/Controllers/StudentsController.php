@@ -25,13 +25,15 @@ class StudentsController extends Controller
   {
     $search = $request->input('search');
 
-    $query = Student::orderByDesc('activo')->orderByDesc('id');
+    $query = Student::with(['club', 'deactivatedBy'])->orderByDesc('activo')->orderByDesc('id');
 
     if ($search) {
       $query->where(function ($q) use ($search) {
         $q->where('nomDeportista', 'LIKE', "%{$search}%")
           ->orWhere('Categoria', 'LIKE', "%{$search}%")
-          ->orWhere('numDocumento', 'LIKE', "%{$search}%");
+          ->orWhere('numero_deportivo', 'LIKE', "%{$search}%")
+          ->orWhere('numDocumento', 'LIKE', "%{$search}%")
+          ->orWhereHas('club', fn ($clubQuery) => $clubQuery->where('name', 'LIKE', "%{$search}%"));
       });
     }
 
@@ -79,6 +81,9 @@ class StudentsController extends Controller
   public function store(StoreStudentRequest $request)
   {
     $validated = $request->validated();
+    if (!auth()->user()->is_super_admin) {
+      unset($validated['club_id']);
+    }
     if (!auth()->user()->hasRole('Admin')) {
       unset($validated['becado']);
     } else {
@@ -162,7 +167,11 @@ class StudentsController extends Controller
   public function show(Request $request, Student $student)
   {
     $mensaje = "Registro actualizado correctamente";
-    return view('students.show', compact('student', 'mensaje'));
+    $studentDocuments = auth()->user()->hasAnyRole(['Admin', 'SubAdmin'])
+      ? $student->documents()->with(['uploader', 'reviewer'])->latest()->get()
+      : collect();
+
+    return view('students.show', compact('student', 'mensaje', 'studentDocuments'));
   }
 
   /**
@@ -206,6 +215,9 @@ class StudentsController extends Controller
   public function update(UpdateStudentRequest $request, Student $student)
   {
     $validated = $request->validated();
+    if (!auth()->user()->is_super_admin) {
+      unset($validated['club_id']);
+    }
     if (!auth()->user()->hasRole('Admin')) {
       unset($validated['becado']);
     } else {
@@ -239,8 +251,12 @@ class StudentsController extends Controller
    */
   public function destroy(Student $student)
   {
-    $student->activo = false;
-    $student->saveOrFail();
+    if ($student->activo) {
+      $student->activo = false;
+      $student->deactivated_at = now();
+      $student->deactivated_by = auth()->id();
+      $student->saveOrFail();
+    }
 
     return redirect()->route('students.index')->with('success', 'Deportista desactivado correctamente. El registro y su historial se conservaron.');
   }
@@ -294,6 +310,7 @@ class StudentsController extends Controller
         'nomDeportista' => 'Nombre del Deportista',
         'numDocumento' => 'Número de Documento',
         'Categoria' => 'Categoría',
+        'numero_deportivo' => 'Número deportivo',
         'genero' => 'Género',
         'fechaNacimiento' => 'Fecha de Nacimiento',
         'fechaInscripcion' => 'Fecha de Inscripción',
@@ -340,7 +357,7 @@ class StudentsController extends Controller
       } elseif ($errorCode === 1062) {
         if (preg_match("/Duplicate entry '([^']+)' for key/i", $errorMsg, $matches)) {
           $value = $matches[1];
-          $message = "Ya existe un registro con el valor '{$value}' (ej. documento duplicado).";
+          $message = "Ya existe un registro con el valor '{$value}' (documento o número deportivo duplicado).";
         } else {
           $message = "Hay datos duplicados en el archivo Excel.";
         }

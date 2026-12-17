@@ -20,6 +20,7 @@ class StudentTemplateExport implements FromCollection, WithHeadings, ShouldAutoS
                 'Juan Perez',           // nombre_deportista
                 '1022348425',           // documento
                 '2010',                 // categoria
+                '',                     // numero_deportivo
                 'Masculino',            // genero
                 '2010-05-15',           // fecha_nacimiento
                 '2024-01-01',           // fecha_inscripcion
@@ -58,6 +59,7 @@ class StudentTemplateExport implements FromCollection, WithHeadings, ShouldAutoS
             'nombre_deportista',
             'documento',
             'categoria',
+            'numero_deportivo',
             'genero',
             'fecha_nacimiento',
             'fecha_inscripcion',

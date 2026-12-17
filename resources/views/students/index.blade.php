@@ -178,6 +178,10 @@
             <thead class="bg-gray-50/80">
               <tr>
                 <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">#</th>
+                <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">N° Camiseta</th>
+                @if(auth()->user()->is_super_admin)
+                  <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Club</th>
+                @endif
                 <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">{{ __('Name') }}</th>
                 <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">{{ __('DocumentNumber') }}</th>
                 <th scope="col" class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">{{ __('Category') }}</th>
@@ -191,6 +195,20 @@
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-medium">
                     {{ $students->firstItem() + $index }}
                   </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    @if($student->numero_deportivo !== null)
+                      <span class="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-sm font-bold text-indigo-700">
+                        {{ $student->numero_deportivo }}
+                      </span>
+                    @else
+                      <span class="text-xs text-gray-400">Sin asignar</span>
+                    @endif
+                  </td>
+                  @if(auth()->user()->is_super_admin)
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                      {{ $student->club?->name ?? 'Sin club' }}
+                    </td>
+                  @endif
                   <td class="px-6 py-4 whitespace-nowrap">
                     <div class="flex items-center">
                       <div class="h-10 w-10 flex-shrink-0">
@@ -223,12 +241,25 @@
                     <span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full {{ $student->activo ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-700' }}">
                       {{ $student->activo ? 'Activo' : 'Inactivo' }}
                     </span>
+                    @unless($student->activo)
+                      <span class="mt-1 block text-left text-[10px] text-gray-500">
+                        Inactivo desde {{ $student->deactivated_at?->format('d/m/Y H:i') ?? 'fecha no registrada' }}
+                      </span>
+                      <span class="block text-left text-[10px] text-gray-500">
+                        Por: {{ $student->deactivatedBy?->name ?? 'usuario no disponible' }}
+                      </span>
+                    @endunless
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                     <div class="flex justify-end space-x-2">
                       <a href="{{ route('imprimir', $student) }}" target="_blank" class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 p-2 rounded-lg transition-colors border border-blue-100" title="{{__('Print')}}">
                         <i class="bi bi-printer-fill"></i>
                       </a>
+                      @role('Admin|SubAdmin')
+                        <a href="{{ route('students.show', $student) }}" class="text-indigo-600 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 p-2 rounded-lg transition-colors border border-indigo-100" title="Documentos del deportista">
+                          <i class="bi bi-file-earmark-text"></i>
+                        </a>
+                      @endrole
                       <button @click="showModal = true" class="text-club-primary hover:text-club-primary/80 bg-blue-50 hover:bg-blue-100 p-2 rounded-lg transition-colors border border-blue-100" title="{{__('See')}}">
                         <i class="bi bi-eye-fill"></i>
                       </button>
@@ -256,7 +287,7 @@
                 </tr>
               @empty
                 <tr>
-                  <td colspan="6" class="px-6 py-16 text-center text-gray-500">
+                  <td colspan="{{ auth()->user()->is_super_admin ? 8 : 7 }}" class="px-6 py-16 text-center text-gray-500">
                     <div class="flex flex-col items-center justify-center">
                       <div class="bg-gray-100 rounded-full p-4 mb-4">
                         <i class="bi bi-inbox text-4xl text-gray-400"></i>
@@ -295,7 +326,21 @@
                       <span class="text-[9px] font-black text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-md uppercase mt-1 inline-block">Becado</span>
                     @endif
                     <div class="text-[10px] font-black bg-club-secondary text-gray-900 px-1.5 py-0.5 rounded-md uppercase mt-1 inline-block">Categoría {{ __($student->Categoria) }}</div>
+                    <div class="text-[10px] font-black px-1.5 py-0.5 rounded-md uppercase mt-1 inline-block {{ $student->numero_deportivo !== null ? 'bg-indigo-50 text-indigo-700' : 'bg-gray-100 text-gray-500' }}">
+                      Número {{ $student->numero_deportivo ?? 'sin asignar' }}
+                    </div>
+                    @if(auth()->user()->is_super_admin)
+                      <div class="text-[10px] text-gray-500 mt-1">{{ $student->club?->name ?? 'Sin club' }}</div>
+                    @endif
                     <div class="text-[10px] font-black px-1.5 py-0.5 rounded-md uppercase mt-1 inline-block {{ $student->activo ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-700' }}">{{ $student->activo ? 'Activo' : 'Inactivo' }}</div>
+                    @unless($student->activo)
+                      <div class="mt-1 text-[10px] text-gray-500">
+                        Inactivo desde {{ $student->deactivated_at?->format('d/m/Y H:i') ?? 'fecha no registrada' }}
+                      </div>
+                      <div class="text-[10px] text-gray-500">
+                        Por: {{ $student->deactivatedBy?->name ?? 'usuario no disponible' }}
+                      </div>
+                    @endunless
                   </div>
                 </div>
                 <div class="text-right">
@@ -313,6 +358,11 @@
                   <a href="{{ route('imprimir', $student) }}" target="_blank" class="w-8 h-8 flex items-center justify-center text-blue-600 bg-white hover:bg-blue-50 rounded-lg transition-colors shadow-sm border border-gray-100">
                     <i class="bi bi-printer-fill"></i>
                   </a>
+                  @role('Admin|SubAdmin')
+                    <a href="{{ route('students.show', $student) }}" class="w-8 h-8 flex items-center justify-center text-indigo-600 bg-white hover:bg-indigo-50 rounded-lg transition-colors shadow-sm border border-gray-100" title="Documentos del deportista">
+                      <i class="bi bi-file-earmark-text"></i>
+                    </a>
+                  @endrole
                   <button @click="showModal = true" class="w-8 h-8 flex items-center justify-center text-club-primary bg-white hover:bg-blue-50 rounded-lg transition-colors shadow-sm border border-gray-100">
                     <i class="bi bi-eye-fill"></i>
                   </button>

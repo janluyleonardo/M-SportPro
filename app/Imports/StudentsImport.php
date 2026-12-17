@@ -28,7 +28,7 @@ class StudentsImport implements ToModel, WithHeadingRow, SkipsEmptyRows
         // aunque lo ideal es que siempre venga en la plantilla.
         $searchKey = ['numDocumento' => $numDocumento ?? rand(10000000, 99999999)];
 
-        return Student::updateOrCreate($searchKey, [
+        $studentData = [
             'nomDeportista'       => $row['nombre_deportista'] ?? $row['nombre'] ?? 'Sin nombre',
             'Categoria'           => $row['categoria'] ?? 'Sin categoría',
             'genero'              => $row['genero'] ?? 'No especificado',
@@ -64,7 +64,14 @@ class StudentsImport implements ToModel, WithHeadingRow, SkipsEmptyRows
             'Cirugia'             => $row['cirugias'] ?? $row['cirugia'] ?? 'Ninguna',
             'impedimento'         => $row['impedimento'] ?? 'Ninguno',
             'lesionOM'            => $row['lesion_om'] ?? 'Ninguna',
-        ]);
+        ];
+
+        $numeroDeportivo = $row['numero_deportivo'] ?? $row['numero_deportivo_del_deportista'] ?? null;
+        if ($numeroDeportivo !== null && $numeroDeportivo !== '') {
+            $studentData['numero_deportivo'] = $numeroDeportivo;
+        }
+
+        return Student::updateOrCreate($searchKey, $studentData);
     }
 
     private function transformDate($value)
