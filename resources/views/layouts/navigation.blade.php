@@ -16,6 +16,12 @@
                         {{ __('Galería') }}
                     </x-nav-link>
 
+                    @role('Admin')
+                    <x-nav-link :href="route('gallery.manage.index')" :active="request()->routeIs('gallery.manage.*')">
+                        Administrar galería
+                    </x-nav-link>
+                    @endrole
+
                     @module('financial')
                     <x-nav-link :href="route('payments.index')" :active="request()->routeIs('payments.*')">
                         {{ __('Mensualidades') }}
@@ -319,6 +325,13 @@
                     <i class="bi bi-images mr-3 text-base {{ request()->routeIs('dashboard') ? 'text-club-primary' : 'text-gray-400' }}"></i>
                     {{ __('Galería') }}
                 </a>
+
+                @role('Admin')
+                <a href="{{ route('gallery.manage.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('gallery.manage.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
+                    <i class="bi bi-images mr-3 text-base {{ request()->routeIs('gallery.manage.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
+                    Administrar galería
+                </a>
+                @endrole
 
                 @module('financial')
                 <a href="{{ route('payments.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('payments.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">

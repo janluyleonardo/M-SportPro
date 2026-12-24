@@ -21,13 +21,20 @@
                 </div>
             </div>
         @else
-            <div class="flex items-center space-x-3">
-                <div class="p-2 bg-blue-50 rounded-lg text-club-primary">
-                    <i class="bi bi-images text-xl"></i>
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-blue-50 rounded-lg text-club-primary">
+                        <i class="bi bi-images text-xl"></i>
+                    </div>
+                    <h2 class="font-bold text-2xl text-gray-900 leading-tight tracking-tight">
+                        {{ __('Galería del Club') }}
+                    </h2>
                 </div>
-                <h2 class="font-bold text-2xl text-gray-900 leading-tight tracking-tight">
-                    {{ __('Galería del Club') }}
-                </h2>
+                @if(auth()->user()->hasRole('Admin') && !auth()->user()->is_super_admin)
+                    <a href="{{ route('gallery.manage.index') }}" class="inline-flex items-center justify-center rounded-xl bg-club-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-90">
+                        <i class="bi bi-gear-fill mr-2"></i>Administrar galería
+                    </a>
+                @endif
             </div>
         @endif
     </x-slot>
@@ -421,6 +428,8 @@
                     </div>
                 </div>
 
+                @if(!$hasManagedGallery)
+                <!-- Sección de Fotos existente, visible hasta que el club administre su propia galería -->
                 <!-- Sección de Fotos -->
                 <div
                     class="bg-white overflow-hidden shadow-sm sm:rounded-2xl border border-gray-100 hover:shadow-md transition-shadow duration-300">
@@ -849,6 +858,67 @@
                     <!-- Instagram Script -->
                     <script async src="//www.instagram.com/embed.js"></script>
                 </div>
+                @else
+                    <section class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+                        <div class="border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white p-6 sm:px-8">
+                            <h3 class="flex items-center text-xl font-bold text-gray-900">
+                                <i class="bi bi-camera-fill mr-3 text-2xl text-club-primary"></i>
+                                Galería de fotos y videos
+                            </h3>
+                            <p class="ml-9 mt-1 text-sm text-gray-500">Publicaciones compartidas por el club.</p>
+                        </div>
+
+                        <div class="p-6 sm:p-8">
+                            @if($galleryItems->isEmpty())
+                                <p class="rounded-xl bg-gray-50 px-4 py-8 text-center text-sm text-gray-500">
+                                    No hay publicaciones activas en este momento.
+                                </p>
+                            @else
+                                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                                    @foreach($galleryItems as $item)
+                                        <article class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                                            @if($item->embed_provider === 'facebook')
+                                                <iframe src="{{ $item->embed_url }}" title="{{ $item->title ?: 'Publicación de Facebook' }}"
+                                                        class="w-full border-0" height="{{ $item->media_type === 'video' ? 476 : 500 }}"
+                                                        loading="lazy" allowfullscreen
+                                                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                                            @elseif($item->embed_provider === 'instagram')
+                                                <blockquote class="instagram-media" data-instgrm-permalink="{{ $item->embed_url }}"
+                                                            data-instgrm-version="14" style="margin: 0 auto; max-width: 540px; width: 100%;">
+                                                    <a href="{{ $item->embed_url }}" target="_blank" rel="noopener noreferrer">
+                                                        Ver esta publicación en Instagram
+                                                    </a>
+                                                </blockquote>
+                                            @elseif($item->file_path && $item->media_type === 'video')
+                                                <video controls preload="metadata" class="aspect-video w-full bg-black">
+                                                    <source src="{{ url('storage/' . $item->file_path) }}"
+                                                            type="{{ $item->file_mime }}">
+                                                    Tu navegador no puede reproducir este video.
+                                                </video>
+                                            @elseif($item->file_path)
+                                                <img src="{{ url('storage/' . $item->file_path) }}"
+                                                     alt="{{ $item->title ?: 'Imagen del club' }}" class="aspect-video w-full object-cover">
+                                            @endif
+                                            @if($item->title || $item->caption)
+                                                <div class="space-y-1 p-4">
+                                                    @if($item->title)
+                                                        <h4 class="font-bold text-gray-900">{{ $item->title }}</h4>
+                                                    @endif
+                                                    @if($item->caption)
+                                                        <p class="whitespace-pre-line text-sm text-gray-600">{{ $item->caption }}</p>
+                                                    @endif
+                                                </div>
+                                            @endif
+                                        </article>
+                                    @endforeach
+                                </div>
+                                @if($galleryItems->contains(fn ($item) => $item->embed_provider === 'instagram'))
+                                    <script async src="https://www.instagram.com/embed.js"></script>
+                                @endif
+                            @endif
+                        </div>
+                    </section>
+                @endif
             @endif
         </div>
     </div>

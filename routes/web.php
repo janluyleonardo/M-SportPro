@@ -17,6 +17,7 @@ use App\Http\Controllers\TournamentController;
 use App\Http\Controllers\PsychologicalFollowupController;
 use App\Http\Controllers\StudentDocumentController;
 use App\Http\Controllers\SuperAdmin\ClubController;
+use App\Http\Controllers\ClubGalleryController;
 
 
 Route::get('/', function () {
@@ -49,8 +50,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 abort(403, 'Acción no autorizada.');
             }
 
-            return view('dashboard');
+            return app(ClubGalleryController::class)->dashboard();
         })->name('dashboard');
+
+        Route::middleware('role:Admin')->prefix('gallery/manage')->name('gallery.manage.')->group(function () {
+            Route::get('/', [ClubGalleryController::class, 'index'])->name('index');
+            Route::post('/', [ClubGalleryController::class, 'store'])->name('store');
+            Route::get('/{galleryItem}/edit', [ClubGalleryController::class, 'edit'])->name('edit');
+            Route::put('/{galleryItem}', [ClubGalleryController::class, 'update'])->name('update');
+            Route::patch('/{galleryItem}/toggle', [ClubGalleryController::class, 'toggle'])->name('toggle');
+            Route::delete('/{galleryItem}', [ClubGalleryController::class, 'destroy'])->name('destroy');
+        });
 
         Route::middleware(['role:Admin|Psicólogo', 'module:psychological-followup'])
             ->prefix('psychological-followups')
