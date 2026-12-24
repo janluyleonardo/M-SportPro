@@ -42,14 +42,14 @@
 
     <div>
         <label for="embed_url" class="block text-sm font-semibold text-gray-700">
-            Enlace público o URL del embed de Facebook o Instagram (opcional)
+            Enlace público o código de inserción de Facebook o Instagram (opcional)
         </label>
-        <input id="embed_url" name="embed_url" type="url" maxlength="2048"
+        <input id="embed_url" name="embed_url" type="text" maxlength="5000"
                value="{{ old('embed_url', $galleryItem->embed_url ?? '') }}"
-               placeholder="https://www.facebook.com/... o https://www.instagram.com/p/..."
+               placeholder="Pega una URL pública o el código de inserción copiado de la red social"
                class="mt-1 block w-full rounded-xl border-gray-300 shadow-sm focus:border-club-primary focus:ring-club-primary">
         <p class="mt-1 text-xs text-gray-500">
-            Si ingresas este enlace, se mostrará la publicación social en lugar del archivo local. Solo se aceptan enlaces de publicaciones públicas.
+            Puedes pegar una URL pública o el código de inserción copiado desde Facebook o Instagram. Solo se aceptan publicaciones públicas.
         </p>
         @error('embed_url') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
     </div>

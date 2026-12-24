@@ -18,6 +18,8 @@ class ClubGalleryItem extends Model
         'file_mime',
         'embed_provider',
         'embed_url',
+        'embed_width',
+        'embed_height',
         'is_active',
         'sort_order',
     ];

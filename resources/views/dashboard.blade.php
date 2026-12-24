@@ -376,57 +376,59 @@
                     });
                 </script>
             @else
-                @php
-                    $clubModules = auth()->user()->club?->modules ?? collect();
-                @endphp
+                @if(!auth()->user()->hasRole('Padre'))
+                    @php
+                        $clubModules = auth()->user()->club?->modules ?? collect();
+                    @endphp
 
-                <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm mb-6">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-lg font-bold text-gray-900 flex items-center">
-                            <i class="bi bi-puzzle-fill text-club-primary mr-2"></i>
-                            {{ __('Módulos contratados') }}
-                        </h3>
-                        <span class="text-xs font-black text-gray-500 uppercase tracking-wider">
-                            {{ $clubModules->count() }} {{ __('activos') }}
-                        </span>
-                    </div>
-
-                    <div class="flex flex-wrap gap-2">
-                        @forelse($clubModules as $mod)
-                            @php
-                                $colorClass = match($mod->slug) {
-                                    'financial' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
-                                    'classes' => 'bg-blue-50 text-blue-700 border-blue-200',
-                                    'tournaments' => 'bg-amber-50 text-amber-700 border-amber-200',
-                                    'inventory' => 'bg-violet-50 text-violet-700 border-violet-200',
-                                    'treasury' => 'bg-indigo-50 text-indigo-700 border-indigo-200',
-                                    'payroll' => 'bg-amber-50 text-amber-700 border-amber-200',
-                                    default => 'bg-slate-50 text-slate-700 border-slate-200',
-                                };
-
-                                $iconClass = match($mod->slug) {
-                                    'financial' => 'bi-cash-coin',
-                                    'classes' => 'bi-calendar-check',
-                                    'tournaments' => 'bi-trophy',
-                                    'inventory' => 'bi-box-seam',
-                                    'treasury' => 'bi-bank2',
-                                    'payroll' => 'bi-cash-stack',
-                                    'locations' => 'bi-geo-alt-fill',
-                                    default => 'bi-plugin',
-                                };
-                            @endphp
-
-                            <span class="inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold border {{ $colorClass }}">
-                                <i class="bi {{ $iconClass }} mr-1.5"></i>
-                                {{ $mod->name }}
+                    <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-gray-900 flex items-center">
+                                <i class="bi bi-puzzle-fill text-club-primary mr-2"></i>
+                                {{ __('Módulos contratados') }}
+                            </h3>
+                            <span class="text-xs font-black text-gray-500 uppercase tracking-wider">
+                                {{ $clubModules->count() }} {{ __('activos') }}
                             </span>
-                        @empty
-                            <span class="text-sm text-gray-400 italic">
-                                {{ __('Sin módulos contratados') }}
-                            </span>
-                        @endforelse
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            @forelse($clubModules as $mod)
+                                @php
+                                    $colorClass = match($mod->slug) {
+                                        'financial' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                                        'classes' => 'bg-blue-50 text-blue-700 border-blue-200',
+                                        'tournaments' => 'bg-amber-50 text-amber-700 border-amber-200',
+                                        'inventory' => 'bg-violet-50 text-violet-700 border-violet-200',
+                                        'treasury' => 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                                        'payroll' => 'bg-amber-50 text-amber-700 border-amber-200',
+                                        default => 'bg-slate-50 text-slate-700 border-slate-200',
+                                    };
+
+                                    $iconClass = match($mod->slug) {
+                                        'financial' => 'bi-cash-coin',
+                                        'classes' => 'bi-calendar-check',
+                                        'tournaments' => 'bi-trophy',
+                                        'inventory' => 'bi-box-seam',
+                                        'treasury' => 'bi-bank2',
+                                        'payroll' => 'bi-cash-stack',
+                                        'locations' => 'bi-geo-alt-fill',
+                                        default => 'bi-plugin',
+                                    };
+                                @endphp
+
+                                <span class="inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold border {{ $colorClass }}">
+                                    <i class="bi {{ $iconClass }} mr-1.5"></i>
+                                    {{ $mod->name }}
+                                </span>
+                            @empty
+                                <span class="text-sm text-gray-400 italic">
+                                    {{ __('Sin módulos contratados') }}
+                                </span>
+                            @endforelse
+                        </div>
                     </div>
-                </div>
+                @endif
 
                 @if(!$hasManagedGallery)
                 <!-- Sección de Fotos existente, visible hasta que el club administre su propia galería -->
@@ -874,12 +876,17 @@
                                     No hay publicaciones activas en este momento.
                                 </p>
                             @else
-                                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                                     @foreach($galleryItems as $item)
-                                        <article class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                                        <article class="mx-auto w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm"
+                                            @if($item->embed_provider === 'facebook')
+                                                style="max-width: {{ $item->embed_width ?: 500 }}px"
+                                            @endif>
                                             @if($item->embed_provider === 'facebook')
                                                 <iframe src="{{ $item->embed_url }}" title="{{ $item->title ?: 'Publicación de Facebook' }}"
-                                                        class="w-full border-0" height="{{ $item->media_type === 'video' ? 476 : 500 }}"
+                                                        width="{{ $item->embed_width ?: 500 }}"
+                                                        height="{{ $item->embed_height ?: ($item->media_type === 'video' ? 476 : 680) }}"
+                                                        class="block w-full border-0"
                                                         loading="lazy" allowfullscreen
                                                         allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
                                             @elseif($item->embed_provider === 'instagram')
@@ -896,8 +903,16 @@
                                                     Tu navegador no puede reproducir este video.
                                                 </video>
                                             @elseif($item->file_path)
-                                                <img src="{{ url('storage/' . $item->file_path) }}"
-                                                     alt="{{ $item->title ?: 'Imagen del club' }}" class="aspect-video w-full object-cover">
+                                                <button type="button"
+                                                        class="group block w-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-club-primary"
+                                                        data-gallery-image="{{ url('storage/' . $item->file_path) }}"
+                                                        data-gallery-image-alt="{{ $item->title ?: 'Imagen del club' }}"
+                                                        aria-label="Ampliar imagen: {{ $item->title ?: 'Imagen del club' }}"
+                                                        aria-haspopup="dialog">
+                                                    <img src="{{ url('storage/' . $item->file_path) }}"
+                                                         alt="{{ $item->title ?: 'Imagen del club' }}"
+                                                         class="aspect-video w-full object-cover transition-opacity group-hover:opacity-90">
+                                                </button>
                                             @endif
                                             @if($item->title || $item->caption)
                                                 <div class="space-y-1 p-4">
@@ -912,6 +927,48 @@
                                         </article>
                                     @endforeach
                                 </div>
+                                @if($galleryItems->contains(fn ($item) => !$item->embed_provider && $item->file_path && $item->media_type !== 'video'))
+                                    <dialog id="gallery-image-lightbox"
+                                            class="fixed inset-0 m-0 h-screen w-screen max-h-none max-w-none overflow-hidden border-0 bg-black/90 p-0 backdrop:bg-black/90"
+                                            style="position: fixed; inset: 0; margin: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; overflow: hidden; border: 0; background: rgba(0, 0, 0, 0.9); padding: 0;">
+                                        <div class="relative flex h-full w-full items-center justify-center"
+                                             style="position: relative; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center;">
+                                            <button id="gallery-image-lightbox-close" type="button"
+                                                    class="absolute right-4 top-4 z-10 rounded-full bg-black/70 p-3 text-white hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                                    aria-label="Cerrar imagen ampliada">
+                                                <i class="bi bi-x-lg"></i>
+                                            </button>
+                                            <img id="gallery-image-lightbox-content" src="" alt=""
+                                                 style="display: block; width: auto; height: auto; max-width: 100vw; max-height: 100vh; object-fit: contain;">
+                                        </div>
+                                    </dialog>
+                                    <script>
+                                        (() => {
+                                            const dialog = document.getElementById('gallery-image-lightbox');
+                                            const image = document.getElementById('gallery-image-lightbox-content');
+                                            const closeButton = document.getElementById('gallery-image-lightbox-close');
+
+                                            if (!(dialog instanceof HTMLDialogElement) || !(image instanceof HTMLImageElement) || !closeButton) {
+                                                return;
+                                            }
+
+                                            document.querySelectorAll('[data-gallery-image]').forEach((button) => {
+                                                button.addEventListener('click', () => {
+                                                    image.src = button.dataset.galleryImage;
+                                                    image.alt = button.dataset.galleryImageAlt || '';
+                                                    dialog.showModal();
+                                                });
+                                            });
+
+                                            closeButton.addEventListener('click', () => dialog.close());
+                                            dialog.addEventListener('click', (event) => {
+                                                if (event.target === dialog) {
+                                                    dialog.close();
+                                                }
+                                            });
+                                        })();
+                                    </script>
+                                @endif
                                 @if($galleryItems->contains(fn ($item) => $item->embed_provider === 'instagram'))
                                     <script async src="https://www.instagram.com/embed.js"></script>
                                 @endif

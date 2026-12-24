@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Club;
 use App\Models\ClubGalleryItem;
+use App\Models\Module;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -35,9 +36,12 @@ class ClubGalleryManagementTest extends TestCase
         $this->get(route('gallery.manage.index'))
             ->assertOk()
             ->assertSee('Agregar contenido')
-            ->assertSee('Entrenamiento del equipo');
+            ->assertSee('Entrenamiento del equipo')
+            ->assertSee('href="' . route('dashboard') . '"', false)
+            ->assertSee('class="p-2 bg-gray-200 rounded-lg text-gray-700 hover:bg-gray-300 transition-colors"', false);
 
-        $this->get(route('dashboard'))
+        $parent = $this->makeUser($club, 'Padre');
+        $this->actingAs($parent)->get(route('dashboard'))
             ->assertOk()
             ->assertSee('Entrenamiento del equipo')
             ->assertSee(url('storage/' . $item->file_path), false);
@@ -71,15 +75,21 @@ class ClubGalleryManagementTest extends TestCase
         $this->assertSame('https://www.instagram.com/reel/ABC123/', $item->embed_url);
         Storage::disk('public')->assertExists($originalFile);
 
-        $this->get(route('dashboard'))
+        $parent = $this->makeUser($club, 'Padre');
+        $this->actingAs($parent)->get(route('dashboard'))
             ->assertOk()
             ->assertSee('data-instgrm-permalink="https://www.instagram.com/reel/ABC123/"', false);
 
-        $this->patch(route('gallery.manage.toggle', $item))->assertRedirect(route('gallery.manage.index'));
+        $this->actingAs($admin)
+            ->patch(route('gallery.manage.toggle', $item))
+            ->assertRedirect(route('gallery.manage.index'));
         $item->refresh();
         $this->assertFalse($item->is_active);
-        $this->get(route('dashboard'))->assertDontSee('Publicación actualizada');
+        $this->actingAs($parent)
+            ->get(route('dashboard'))
+            ->assertDontSee('Publicación actualizada');
 
+        $this->actingAs($admin);
         $this->delete(route('gallery.manage.destroy', $item))->assertRedirect(route('gallery.manage.index'));
         $this->assertDatabaseMissing('club_gallery_items', ['id' => $item->id]);
         Storage::disk('public')->assertMissing($originalFile);
@@ -99,9 +109,42 @@ class ClubGalleryManagementTest extends TestCase
         $this->assertSame('facebook', $item->embed_provider);
         $this->assertStringStartsWith('https://www.facebook.com/plugins/post.php?', $item->embed_url);
 
-        $this->get(route('dashboard'))
+        $parent = $this->makeUser($club, 'Padre');
+        $this->actingAs($parent)->get(route('dashboard'))
             ->assertOk()
             ->assertSee(e($item->embed_url), false);
+    }
+
+    public function test_facebook_iframe_code_is_accepted_and_normalized(): void
+    {
+        $club = Club::create(['name' => 'Club A']);
+        $admin = $this->makeUser($club, 'Admin');
+
+        $this->actingAs($admin)->post(route('gallery.manage.store'), [
+            'embed_url' => '<iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fclub-a%2Fposts%2F123456&amp;show_text=true&amp;width=500" width="500" height="640"></iframe>',
+        ])->assertRedirect(route('gallery.manage.index'));
+
+        $item = ClubGalleryItem::firstOrFail();
+        $this->assertSame('facebook', $item->embed_provider);
+        parse_str(parse_url($item->embed_url, PHP_URL_QUERY) ?? '', $embedQuery);
+        $this->assertSame('https://www.facebook.com/club-a/posts/123456', $embedQuery['href'] ?? null);
+        $this->assertStringNotContainsString('<iframe', $item->embed_url);
+        $this->assertSame(500, $item->embed_width);
+        $this->assertSame(640, $item->embed_height);
+    }
+
+    public function test_instagram_blockquote_code_is_accepted_and_normalized(): void
+    {
+        $club = Club::create(['name' => 'Club A']);
+        $admin = $this->makeUser($club, 'Admin');
+
+        $this->actingAs($admin)->post(route('gallery.manage.store'), [
+            'embed_url' => '<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/ABC123/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14"><a href="https://www.instagram.com/p/ABC123/">View this post</a></blockquote><script async src="//www.instagram.com/embed.js"></script>',
+        ])->assertRedirect(route('gallery.manage.index'));
+
+        $item = ClubGalleryItem::firstOrFail();
+        $this->assertSame('instagram', $item->embed_provider);
+        $this->assertSame('https://www.instagram.com/p/ABC123/', $item->embed_url);
     }
 
     public function test_admin_cannot_save_an_embed_url_from_an_unapproved_host(): void
@@ -139,6 +182,11 @@ class ClubGalleryManagementTest extends TestCase
     {
         $club = Club::create(['name' => 'Club A']);
         $parent = $this->makeUser($club, 'Padre');
+        $module = Module::create([
+            'name' => 'Inventario del club',
+            'slug' => 'inventory',
+        ]);
+        $club->modules()->attach($module);
         ClubGalleryItem::create([
             'club_id' => $club->id,
             'title' => 'Publicación para los integrantes',
@@ -154,7 +202,9 @@ class ClubGalleryManagementTest extends TestCase
 
         $this->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Publicación para los integrantes');
+            ->assertSee('Publicación para los integrantes')
+            ->assertDontSee('Módulos contratados')
+            ->assertDontSee('Inventario del club');
     }
 
     private function makeUser(Club $club, string $roleName): User

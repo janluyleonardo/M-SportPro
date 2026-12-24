@@ -59,6 +59,8 @@ class ClubGalleryController extends Controller
             'file_mime' => $file?->getMimeType(),
             'embed_provider' => $embed['provider'] ?? null,
             'embed_url' => $embed['url'] ?? null,
+            'embed_width' => $embed['width'] ?? null,
+            'embed_height' => $embed['height'] ?? null,
             'is_active' => true,
         ]);
 
@@ -98,6 +100,12 @@ class ClubGalleryController extends Controller
             'file_mime' => $file ? $file->getMimeType() : $galleryItem->file_mime,
             'embed_provider' => $embed['provider'] ?? null,
             'embed_url' => $embed['url'] ?? null,
+            'embed_width' => $embed['width'] ?? (
+                ($validated['embed_url'] ?? null) === $galleryItem->embed_url ? $galleryItem->embed_width : null
+            ),
+            'embed_height' => $embed['height'] ?? (
+                ($validated['embed_url'] ?? null) === $galleryItem->embed_url ? $galleryItem->embed_height : null
+            ),
         ]);
 
         if ($file && $oldFilePath) {
@@ -143,10 +151,10 @@ class ClubGalleryController extends Controller
             'embed_url' => [
                 'nullable',
                 'string',
-                'max:2048',
+                'max:5000',
                 function (string $attribute, mixed $value, \Closure $fail): void {
                     if ($value !== null && $value !== '' && (!is_string($value) || $this->normalizeEmbedUrl($value) === null)) {
-                        $fail('Ingresa un enlace HTTPS válido de una publicación de Facebook o Instagram.');
+                        $fail('Ingresa una URL HTTPS o un código de inserción válido de una publicación pública de Facebook o Instagram.');
                     }
                 },
             ],
@@ -167,11 +175,31 @@ class ClubGalleryController extends Controller
 
     private function normalizeEmbedUrl(?string $url): ?array
     {
-        if (blank($url) || !filter_var($url, FILTER_VALIDATE_URL)) {
+        if (blank($url)) {
             return null;
         }
 
-        $parts = parse_url(trim($url));
+        $width = null;
+        $height = null;
+        $url = trim($url);
+        if (preg_match('~^<iframe\b[^>]*\ssrc\s*=\s*(["\'])(.*?)\1[^>]*>\s*</iframe>$~is', $url, $matches)) {
+            $width = $this->iframeDimension($url, 'width', 200, 1000);
+            $height = $this->iframeDimension($url, 'height', 200, 2000);
+            $url = html_entity_decode($matches[2], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        } elseif (
+            preg_match('~^<blockquote\b[^>]*>~is', $url, $openingTag)
+            && preg_match('~\bclass\s*=\s*(["\'])(.*?)\1~i', $openingTag[0], $classMatch)
+            && preg_match('~(?:^|\s)instagram-media(?:\s|$)~', $classMatch[2])
+            && preg_match('~\bdata-instgrm-permalink\s*=\s*(["\'])(.*?)\1~i', $openingTag[0], $permalinkMatch)
+        ) {
+            $url = html_entity_decode($permalinkMatch[2], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        }
+
+        if (!filter_var($url, FILTER_VALIDATE_URL)) {
+            return null;
+        }
+
+        $parts = parse_url($url);
         if (
             ($parts['scheme'] ?? null) !== 'https'
             || isset($parts['user'])
@@ -238,14 +266,28 @@ class ClubGalleryController extends Controller
         $embedUrl = 'https://www.facebook.com/plugins/' . $plugin . '.php?' . http_build_query([
             'href' => $permalink,
             'show_text' => 'true',
-            'width' => 500,
+            'width' => $width ?? 500,
         ]);
 
         return [
             'provider' => 'facebook',
             'url' => $embedUrl,
             'media_type' => $mediaType,
+            'width' => $width,
+            'height' => $height,
         ];
+    }
+
+    private function iframeDimension(string $iframe, string $attribute, int $minimum, int $maximum): ?int
+    {
+        $pattern = '~\s' . preg_quote($attribute, '~') . '\s*=\s*(?:"(\d+)"|\'(\d+)\'|(\d+))~i';
+        if (!preg_match($pattern, $iframe, $matches)) {
+            return null;
+        }
+
+        $dimension = (int) ($matches[1] ?: $matches[2] ?: $matches[3]);
+
+        return $dimension >= $minimum && $dimension <= $maximum ? $dimension : null;
     }
 
     private function uploadedMediaType($file): string

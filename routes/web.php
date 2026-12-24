@@ -18,6 +18,7 @@ use App\Http\Controllers\PsychologicalFollowupController;
 use App\Http\Controllers\StudentDocumentController;
 use App\Http\Controllers\SuperAdmin\ClubController;
 use App\Http\Controllers\ClubGalleryController;
+use App\Http\Controllers\ClubDashboardController;
 
 
 Route::get('/', function () {
@@ -48,6 +49,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
             if (!auth()->user()->hasAnyRole(['Admin', 'SubAdmin', 'Profesor', 'Padre', 'Deportista', 'Psicólogo'])) {
                 abort(403, 'Acción no autorizada.');
+            }
+
+            if (auth()->user()->hasRole('Admin')) {
+                return app(ClubDashboardController::class)->index();
             }
 
             return app(ClubGalleryController::class)->dashboard();

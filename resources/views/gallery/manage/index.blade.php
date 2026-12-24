@@ -2,15 +2,18 @@
     <x-slot name="header">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex items-center gap-3">
-                <div class="rounded-xl bg-blue-50 p-2.5 text-club-primary"><i class="bi bi-images text-xl"></i></div>
-                <div>
-                    <h2 class="text-2xl font-bold leading-tight text-gray-900">Administrar galería</h2>
-                    <p class="mt-0.5 text-sm text-gray-500">Publica fotos y videos para los integrantes de tu club.</p>
+                <a href="{{ route('dashboard') }}"
+                    class="p-2 bg-gray-200 rounded-lg text-gray-700 hover:bg-gray-300 transition-colors">
+                    <i class="bi bi-arrow-left"></i> {{ __('Back') }}
+                </a>
+                <div class="flex items-center gap-3">
+                    <div class="rounded-xl bg-blue-50 p-2.5 text-club-primary"><i class="bi bi-images text-xl"></i></div>
+                    <div>
+                        <h2 class="text-2xl font-bold leading-tight text-gray-900">Administrar galería</h2>
+                        <p class="mt-0.5 text-sm text-gray-500">Publica fotos y videos para los integrantes de tu club.</p>
+                    </div>
                 </div>
             </div>
-            <a href="{{ route('dashboard') }}" class="text-sm font-semibold text-club-primary hover:underline">
-                <i class="bi bi-arrow-left mr-1"></i>Volver a la galería
-            </a>
         </div>
     </x-slot>
 
@@ -55,7 +58,19 @@
                                 <tr>
                                     <td class="px-5 py-4">
                                         <div class="flex items-center gap-3">
-                                            @if($galleryItem->file_path && $galleryItem->media_type === 'image')
+                                            @if($galleryItem->embed_provider === 'facebook')
+                                                <span class="flex h-14 w-20 flex-col items-center justify-center gap-1 rounded-lg bg-blue-50 text-blue-600"
+                                                      aria-label="Publicación insertada de Facebook">
+                                                    <i class="bi bi-facebook text-xl"></i>
+                                                    <span class="text-[9px] font-semibold">Facebook</span>
+                                                </span>
+                                            @elseif($galleryItem->embed_provider === 'instagram')
+                                                <span class="flex h-14 w-20 flex-col items-center justify-center gap-1 rounded-lg bg-pink-50 text-pink-600"
+                                                      aria-label="Publicación insertada de Instagram">
+                                                    <i class="bi bi-instagram text-xl"></i>
+                                                    <span class="text-[9px] font-semibold">Instagram</span>
+                                                </span>
+                                            @elseif($galleryItem->file_path && $galleryItem->media_type === 'image')
                                                 <img src="{{ url('storage/' . $galleryItem->file_path) }}"
                                                      alt="" class="h-14 w-20 rounded-lg border border-gray-200 object-cover">
                                             @else
