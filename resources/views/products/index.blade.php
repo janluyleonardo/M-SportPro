@@ -10,19 +10,20 @@
                         <h2 class="font-black text-2xl text-gray-900 tracking-tight">
                             {{ __('Inventory Management') }}
                         </h2>
-                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Control de Artículos y
-                            Stock</p>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">
+                            {{ __('Product and stock control') }}
+                        </p>
                     </div>
                 </div>
 
                 <div class="flex gap-3">
                     <button onclick="window.dispatchEvent(new CustomEvent('open-import-modal'))"
                         class="px-5 py-3 bg-indigo-50 text-indigo-600 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-indigo-100 transition-all flex items-center">
-                        <i class="bi bi-cloud-upload-fill mr-2"></i> Importar
+                        <i class="bi bi-cloud-upload-fill mr-2"></i> {{ __('Import') }}
                     </button>
                     <a href="{{ route('products.create') }}"
                         class="px-5 py-3 bg-club-primary text-white rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-indigo-100 hover:scale-[1.02] transition-all active:scale-95 flex items-center">
-                        <i class="bi bi-plus-circle-fill mr-2"></i> Nuevo Producto
+                        <i class="bi bi-plus-circle-fill mr-2"></i> {{ __('New Product') }}
                     </a>
                 </div>
             </div>
@@ -37,21 +38,21 @@
                                 <tr class="bg-gray-50/50">
                                     <th
                                         class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">
-                                        Producto</th>
+                                        {{ __('Product') }}</th>
                                     @if(auth()->user()->is_super_admin)
                                         <th
                                             class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">
-                                            Club</th>
+                                            {{ __('Club') }}</th>
                                     @endif
                                     <th
                                         class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">
-                                        Precio</th>
+                                        {{ __('Price') }}</th>
                                     <th
                                         class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">
-                                        Stock</th>
+                                        {{ __('Stock') }}</th>
                                     <th
                                         class="px-8 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest text-right">
-                                        Acciones</th>
+                                        {{ __('Actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-50">
@@ -81,7 +82,7 @@
                                             <td class="px-8 py-5">
                                                 <span
                                                     class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-600 border border-blue-100 shadow-sm">
-                                                    {{ $p->club->name ?? 'N/A' }}
+                                                    {{ $p->club->name ?? __('Not available') }}
                                                 </span>
                                             </td>
                                         @endif
@@ -96,7 +97,7 @@
                                                 </div>
                                                 <span
                                                     class="text-sm font-black {{ $p->stock <= 0 ? 'text-red-600' : 'text-gray-900' }}">
-                                                    {{ $p->stock }} uds.
+                                                    {{ $p->stock }} {{ __('units') }}
                                                 </span>
                                             </div>
                                         </td>
@@ -107,7 +108,9 @@
                                                     <i class="bi bi-pencil-fill"></i>
                                                 </a>
                                                 <form action="{{ route('products.destroy', $p) }}" method="POST"
-                                                    onsubmit="event.preventDefault(); confirmAction(this, 'Eliminar producto', '¿Estás seguro de eliminar el producto &quot;{{ $p->name }}&quot;? Esta acción no se puede deshacer.')">
+                                                    data-confirm-title="{{ __('Delete product') }}"
+                                                    data-confirm-message="{{ __('Are you sure you want to delete product :name? This action cannot be undone.', ['name' => $p->name]) }}"
+                                                    onsubmit="event.preventDefault(); confirmAction(this, this.dataset.confirmTitle, this.dataset.confirmMessage)">
                                                     @csrf @method('DELETE')
                                                     <button type="submit"
                                                         class="p-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-colors">
@@ -121,8 +124,7 @@
                                     <tr>
                                         <td colspan="4" class="px-8 py-20 text-center">
                                             <i class="bi bi-box-seam text-5xl text-gray-200 mb-4 block"></i>
-                                            <p class="text-gray-400 font-bold italic">No hay productos registrados en el
-                                                inventario.</p>
+                                            <p class="text-gray-400 font-bold italic">{{ __('No products have been registered in inventory.') }}</p>
                                         </td>
                                     </tr>
                                 @endforelse
@@ -150,7 +152,7 @@
                                     class="w-10 h-10 bg-indigo-500 rounded-xl flex items-center justify-center text-white">
                                     <i class="bi bi-cloud-arrow-up-fill text-xl"></i>
                                 </div>
-                                <h3 class="text-xl font-black text-gray-900 tracking-tight">Importar Productos</h3>
+                                <h3 class="text-xl font-black text-gray-900 tracking-tight">{{ __('Import products') }}</h3>
                             </div>
                             <button @click="open = false" class="text-gray-400 hover:text-gray-600 transition-colors">
                                 <i class="bi bi-x-lg text-xl"></i>
@@ -158,8 +160,7 @@
                         </div>
 
                         <p class="text-sm text-gray-500 mb-8 leading-relaxed">
-                            Sube un archivo Excel (.xlsx, .xls) o CSV con la información de los productos para cargarlos
-                            masivamente al sistema.
+                            {{ __('Upload an Excel (.xlsx, .xls) or CSV file with product information to import it in bulk.') }}
                         </p>
 
                         <form action="{{ route('products.import') }}" method="POST" enctype="multipart/form-data"
@@ -167,7 +168,7 @@
                                 var btn = this.querySelector('button[type=submit]');
                                 btn.disabled = true;
                                 btn.classList.add('opacity-75', 'cursor-not-allowed');
-                                btn.innerHTML = '<svg class=\'animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block\' xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 24 24\'><circle class=\'opacity-25\' cx=\'12\' cy=\'12\' r=\'10\' stroke=\'currentColor\' stroke-width=\'4\'></circle><path class=\'opacity-75\' fill=\'currentColor\' d=\'M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z\'></path></svg> Guardando...';
+                                btn.innerHTML = '<svg class=\'animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block\' xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 24 24\'><circle class=\'opacity-25\' cx=\'12\' cy=\'12\' r=\'10\' stroke=\'currentColor\' stroke-width=\'4\'></circle><path class=\'opacity-75\' fill=\'currentColor\' d=\'M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z\'></path></svg> {{ __('Saving...') }}';
                             ">
                             @csrf
 
@@ -178,9 +179,8 @@
                                         class="bi bi-file-earmark-excel text-4xl text-gray-300 group-hover:text-indigo-500 mb-3"></i>
                                     <span
                                         class="text-xs font-black text-gray-500 uppercase tracking-widest group-hover:text-indigo-600"
-                                        x-text="fileName || 'HAGA CLIC O ARRASTRE SU ARCHIVO'"></span>
-                                    <span class="text-[9px] font-bold text-gray-400 uppercase mt-1">XLSX, XLS, CSV (Máx.
-                                        10MB)</span>
+                                        x-text="fileName || '{{ __('Click or drag your file') }}'"></span>
+                                    <span class="text-[9px] font-bold text-gray-400 uppercase mt-1">{{ __('XLSX, XLS, CSV (Max. 10 MB)') }}</span>
                                     <input type="file" name="file" class="hidden" required
                                         @change="fileName = $event.target.files[0].name">
                                 </label>
@@ -190,8 +190,7 @@
                                 <div class="flex items-center justify-between">
                                     <div class="flex items-center gap-2 text-blue-700">
                                         <i class="bi bi-info-circle-fill"></i>
-                                        <span class="text-[10px] font-black uppercase tracking-widest">Sugerencia de
-                                            Formato</span>
+                                        <span class="text-[10px] font-black uppercase tracking-widest">{{ __('Format suggestion') }}</span>
                                     </div>
                                     <a href="#" data-no-loader="true" x-data="{ downloading: false }"
                                         @click.prevent="if (!downloading) { downloading = true; window.location.href = '{{ route('products.template') }}'; setTimeout(() => downloading = false, 3000); }"
@@ -204,11 +203,11 @@
                                             <i class="bi bi-arrow-repeat animate-spin"></i>
                                         </template>
                                         <span class="text-[10px] font-black uppercase tracking-widest"
-                                            x-text="downloading ? 'Generando...' : 'Descargar Plantilla'"></span>
+                                            x-text="downloading ? '{{ __('Generating...') }}' : '{{ __('Download template') }}'"></span>
                                     </a>
                                 </div>
                                 <p class="text-[10px] text-blue-600/80 leading-relaxed font-medium">
-                                    Para mejores resultados, use cabeceras como: <span
+                                    {{ __('For best results, use headers such as:') }} <span
                                         class="font-black text-blue-700">nombre, descripcion, precio, stock.</span>
                                 </p>
                             </div>
@@ -216,11 +215,11 @@
                             <div class="flex gap-4 pt-4">
                                 <button type="submit"
                                     class="flex-[1.5] py-4 bg-indigo-600 text-white font-black rounded-2xl shadow-xl shadow-indigo-100 hover:bg-indigo-700 transition-all uppercase text-xs tracking-widest">
-                                    Iniciar Importación
+                                    {{ __('Start import') }}
                                 </button>
                                 <button type="button" @click="open = false"
                                     class="flex-1 py-4 bg-gray-100 text-gray-500 font-bold rounded-2xl hover:bg-gray-200 transition-all uppercase text-xs tracking-widest">
-                                    Cancelar
+                                    {{ __('Cancel') }}
                                 </button>
                             </div>
                         </form>
