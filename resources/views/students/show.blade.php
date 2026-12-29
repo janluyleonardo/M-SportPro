@@ -48,7 +48,7 @@
                     </a>
                     <a href="{{ route('students.index') }}" class="inline-flex items-center justify-center gap-2 rounded-lg bg-club-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90">
                       <i class="bi bi-arrow-left"></i>
-                      Volver al listado
+                      {{ __('Back to list') }}
                     </a>
                   </div>
                 </div>

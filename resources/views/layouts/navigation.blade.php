@@ -13,14 +13,14 @@
                 <!-- Navigation Links (Desktop) -->
                 <div class="hidden space-x-1 sm:-my-px sm:ms-10 sm:flex items-center">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Galería') }}
+                        {{ auth()->user()->hasRole('Admin') || auth()->user()->is_super_admin ? __('Dashboard') : __('Galería') }}
                     </x-nav-link>
 
-                    @role('Admin')
+                    @if(auth()->user()->hasRole('Admin') && !auth()->user()->is_super_admin)
                     <x-nav-link :href="route('gallery.manage.index')" :active="request()->routeIs('gallery.manage.*')">
                         Administrar galería
                     </x-nav-link>
-                    @endrole
+                    @endif
 
                     @module('financial')
                     <x-nav-link :href="route('payments.index')" :active="request()->routeIs('payments.*')">
@@ -160,7 +160,7 @@
                                                 <i class="bi bi-people-fill text-xs"></i>
                                             </span>
                                             {{ __('Usuarios') }}
-                                            <span class="ml-auto text-[9px] font-black bg-club-secondary text-gray-900 px-1.5 py-0.5 rounded-full uppercase">Admin</span>
+                                            <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">Admin</span>
                                         </a>
                                         @module('locations')
                                         <a href="{{ route('locations.index') }}"
@@ -171,7 +171,7 @@
                                                 <i class="bi bi-geo-alt-fill text-xs"></i>
                                             </span>
                                             {{ __('Canchas') }}
-                                            <span class="ml-auto text-[9px] font-black bg-club-secondary text-gray-900 px-1.5 py-0.5 rounded-full uppercase">Admin</span>
+                                            <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">Admin</span>
                                         </a>
                                         @endmodule
 
@@ -185,7 +185,7 @@
                                                 <i class="bi bi-box-seam text-xs"></i>
                                             </span>
                                             {{ __('Inventario') }}
-                                            <span class="ml-auto text-[9px] font-black bg-club-secondary text-gray-900 px-1.5 py-0.5 rounded-full uppercase tracking-tighter">Stock</span>
+                                            <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase tracking-tighter">Stock</span>
                                         </a>
                                         @endmodule
 
@@ -198,7 +198,7 @@
                                                 <i class="bi bi-bank2 text-xs"></i>
                                             </span>
                                             {{ __('Tesorería') }}
-                                            <span class="ml-auto text-[9px] font-black bg-indigo-100 text-indigo-600 px-1.5 py-0.5 rounded-full uppercase">Caja</span>
+                                            <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">Caja</span>
                                         </a>
                                         @endmodule
 
@@ -211,7 +211,7 @@
                                                 <i class="bi bi-cash-stack text-xs"></i>
                                             </span>
                                             {{ __('Nómina') }}
-                                            <span class="ml-auto text-[9px] font-black bg-indigo-100 text-indigo-600 px-1.5 py-0.5 rounded-full uppercase">Sueldos</span>
+                                            <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">Sueldos</span>
                                         </a>
                                         @endmodule
                                     @endrole
@@ -323,15 +323,15 @@
             <div class="px-3 space-y-1">
                 <a href="{{ route('dashboard') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('dashboard') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                     <i class="bi bi-images mr-3 text-base {{ request()->routeIs('dashboard') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                    {{ __('Galería') }}
+                    {{ auth()->user()->hasRole('Admin') || auth()->user()->is_super_admin ? __('Dashboard') : __('Galería') }}
                 </a>
 
-                @role('Admin')
+                @if(auth()->user()->hasRole('Admin') && !auth()->user()->is_super_admin)
                 <a href="{{ route('gallery.manage.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('gallery.manage.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                     <i class="bi bi-images mr-3 text-base {{ request()->routeIs('gallery.manage.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
                     Administrar galería
                 </a>
-                @endrole
+                @endif
 
                 @module('financial')
                 <a href="{{ route('payments.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('payments.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
@@ -415,14 +415,14 @@
                             <a href="{{ route('users.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('users.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                                 <i class="bi bi-people-fill mr-3 text-base {{ request()->routeIs('users.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
                                 {{ __('Usuarios') }}
-                                <span class="ml-auto text-[9px] font-black bg-club-secondary text-gray-900 px-1.5 py-0.5 rounded-full uppercase">Admin</span>
+                                <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">Admin</span>
                             </a>
 
                             @module('locations')
                             <a href="{{ route('locations.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('locations.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                                  <i class="bi bi-geo-alt-fill mr-3 text-base {{ request()->routeIs('locations.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
                                 {{ __('Canchas') }}
-                                <span class="ml-auto text-[9px] font-black bg-club-secondary text-gray-900 px-1.5 py-0.5 rounded-full uppercase">Admin</span>
+                                <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">Admin</span>
                             </a>
                             @endmodule
 

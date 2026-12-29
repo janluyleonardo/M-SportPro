@@ -55,7 +55,7 @@
                 </div>
 
                 <!-- Days Grid -->
-                <div class="grid grid-cols-7 bg-gray-200 gap-[1px]">
+                <div class="calendar-days-grid grid grid-cols-7 bg-gray-200 gap-[1px]">
                     <!-- Blank days for start of month -->
                     <template x-for="blank in blankDays">
                         <div class="bg-gray-50 min-h-[100px] p-2 opacity-50"></div>

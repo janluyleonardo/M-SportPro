@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex items-center space-x-3">
             <a href="{{ route('payments.index') }}"
-                class="p-2 bg-gray-200 rounded-lg text-gray-700 hover:bg-gray-300 transition-colors">
+                class="header-back-button p-2 bg-gray-200 rounded-lg text-gray-700 hover:bg-gray-300 transition-colors">
                 <i class="bi bi-arrow-left"></i> {{ __('Back') }}
             </a>
-            <h2 class="font-bold text-xl text-black">
+            <h2 class="font-bold text-xl text-gray-900">
                 {{ __('Payment History') }} - {{ $student->nomDeportista ?? 'Estudiante' }}
             </h2>
         </div>

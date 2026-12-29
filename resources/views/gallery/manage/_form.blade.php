@@ -32,7 +32,7 @@
         </label>
         <input id="media_file" name="media_file" type="file"
                accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm"
-               class="mt-1 block w-full rounded-xl border border-gray-300 bg-white text-sm text-gray-700 file:mr-4 file:rounded-lg file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:font-semibold file:text-club-primary hover:file:bg-blue-100">
+               class="mt-1 block w-full rounded-xl border border-gray-300 bg-white text-sm text-gray-700 file:mr-4 file:rounded-lg file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:font-semibold file:text-blue-800 hover:file:bg-blue-100">
         <p class="mt-1 text-xs text-gray-500">Formatos: JPG, PNG, GIF, WebP, MP4 o WebM. Tamaño máximo: 50 MB.</p>
         @if($isEditing && $galleryItem->file_path)
             <p class="mt-1 text-xs text-gray-600">Si no seleccionas otro archivo, se conservará el actual.</p>

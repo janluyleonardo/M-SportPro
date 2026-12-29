@@ -1,11 +1,14 @@
 <x-app-layout>
     <x-slot name="header">
-        <div>
-            <a href="{{ route('psychological-followups.index') }}" class="text-sm font-bold text-club-primary hover:underline">
-                <i class="bi bi-arrow-left mr-1"></i> Seguimiento psicológico
+        <div class="flex items-start gap-3">
+            <a href="{{ route('psychological-followups.index') }}"
+               class="header-back-button p-2 bg-gray-200 rounded-lg text-gray-700 hover:bg-gray-300 transition-colors">
+                <i class="bi bi-arrow-left"></i> {{__('Back')}}
             </a>
-            <h2 class="mt-2 text-xl font-black text-gray-900">Nueva evaluación</h2>
-            <p class="mt-1 text-sm text-gray-500">Abre cada bloque y selecciona una calificación de 0 a 5 para cada criterio.</p>
+            <div>
+                <h2 class="text-xl font-black text-gray-900">Nueva evaluación</h2>
+                <p class="mt-1 text-sm text-gray-500">Abre cada bloque y selecciona una calificación de 0 a 5 para cada criterio.</p>
+            </div>
         </div>
     </x-slot>
 

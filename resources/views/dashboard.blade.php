@@ -301,7 +301,6 @@
 
                     html[data-theme='dark'] .dashboard-stat-card .text-slate-800,
                     html[data-theme='dark'] .dashboard-club-card h3,
-                    html[data-theme='dark'] .dashboard-club-card .font-bold,
                     html[data-theme='dark'] .dashboard-club-card .text-slate-800,
                     html[data-theme='dark'] .dashboard-empty-state h3 {
                         color: #f8fafc !important;

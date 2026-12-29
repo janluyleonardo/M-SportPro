@@ -6,8 +6,9 @@
   </style>
   <x-slot name="header">
     <div class="flex items-center space-x-3">
-      <a href="{{ route('students.index') }}" class="text-gray-400 hover:text-gray-600 transition-colors">
-        <i class="bi bi-arrow-left-circle-fill text-2xl"></i>
+      <a href="{{ route('students.index') }}"
+        class="header-back-button p-2 bg-gray-200 rounded-lg text-gray-700 hover:bg-gray-300 transition-colors">
+        <i class="bi bi-arrow-left"></i> {{ __('Back') }}
       </a>
       <h2 class="font-bold text-2xl text-gray-900 leading-tight tracking-tight">
         {{ __('Add Athlete') }}
@@ -56,7 +57,7 @@
             <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl">
               <div class="flex items-center mb-2">
                 <i class="bi bi-exclamation-triangle-fill text-red-500 mr-2"></i>
-                <span class="font-semibold text-red-700">Por favor corrige los siguientes errores:</span>
+                <span class="font-semibold text-red-700">{{ __('Please correct the following errors:') }}</span>
               </div>
               <ul class="list-disc list-inside text-sm text-red-600 space-y-1">
                 @foreach ($errors->all() as $error)
@@ -102,7 +103,7 @@
           <div x-show="activeTab === 'athlete'" data-validation-tab="athlete" x-transition:enter="transition ease-out duration-300"
             x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
             class="space-y-6">
-            <h3 class="text-lg font-bold text-gray-900 mb-4 border-b pb-2">Información Principal del Deportista</h3>
+            <h3 class="text-lg font-bold text-gray-900 mb-4 border-b pb-2">{{ __('Athlete Information') }}</h3>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
@@ -112,7 +113,7 @@
                   fileName: '',
                   isNew: false
               }">
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Foto del Deportista <span
+                <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Photo') }} <span
                     class="text-red-500">*</span></label>
 
                 <!-- Estado: Sin imagen -->
@@ -122,7 +123,7 @@
                   <div class="space-y-1 text-center">
                     <i class="bi bi-camera text-4xl text-gray-400"></i>
                     <div class="flex text-sm text-gray-600 justify-center">
-                      <span class="font-medium text-club-primary hover:opacity-80">Seleccionar foto</span>
+                      <span class="font-medium text-club-primary hover:opacity-80">{{ __('Select Photo') }}</span>
                     </div>
                     <p class="text-xs text-gray-500">PNG, JPG hasta 2MB</p>
                   </div>

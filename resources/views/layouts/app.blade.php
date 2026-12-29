@@ -57,6 +57,21 @@
             --club-secondary: {{ $clubSecondary }};
         }
 
+        html:not([data-theme='dark']) .text-gray-200,
+        html:not([data-theme='dark']) .text-gray-300,
+        html:not([data-theme='dark']) .text-gray-400,
+        html:not([data-theme='dark']) .text-slate-200,
+        html:not([data-theme='dark']) .text-slate-300,
+        html:not([data-theme='dark']) .text-slate-400,
+        html:not([data-theme='dark']) .text-zinc-200,
+        html:not([data-theme='dark']) .text-zinc-300,
+        html:not([data-theme='dark']) .text-zinc-400,
+        html:not([data-theme='dark']) .text-neutral-200,
+        html:not([data-theme='dark']) .text-neutral-300,
+        html:not([data-theme='dark']) .text-neutral-400 {
+            color: #475569 !important;
+        }
+
         html[data-theme='dark'] {
             color-scheme: dark;
         }
@@ -83,6 +98,16 @@
         html[data-theme='dark'] [class*='bg-zinc-'],
         html[data-theme='dark'] [class*='bg-neutral-'] {
             background-color: #111827 !important;
+        }
+
+        html[data-theme='dark'] [class*='bg-gradient-to-'][class~='from-gray-50'][class~='to-white'],
+        html[data-theme='dark'] [class*='bg-gradient-to-'][class~='from-blue-50'][class~='to-white'] {
+            background-color: #111827 !important;
+            background-image: none !important;
+        }
+
+        html[data-theme='dark'] .calendar-days-grid {
+            background-color: #475569 !important;
         }
 
         html[data-theme='dark'] .text-gray-950,
@@ -170,10 +195,6 @@
             border-color: rgba(148, 163, 184, 0.35) !important;
         }
 
-        html[data-theme='dark'] header * {
-            color: #f8fafc !important;
-        }
-
         html[data-theme='dark'] nav .text-gray-900,
         html[data-theme='dark'] nav .text-gray-800,
         html[data-theme='dark'] nav .text-gray-700,
@@ -187,6 +208,23 @@
         html[data-theme='dark'] nav .text-gray-500,
         html[data-theme='dark'] nav .text-gray-400 {
             color: #cbd5e1 !important;
+        }
+
+        html[data-theme='dark'] nav a.bg-yellow-50.text-gray-900,
+        html[data-theme='dark'] nav a.bg-yellow-50.text-gray-900 .text-gray-900 {
+            color: #111827 !important;
+        }
+
+        html[data-theme='dark'] nav .rounded-full.bg-club-secondary.text-gray-900 {
+            color: #111827 !important;
+        }
+
+        html[data-theme='dark'] #toast-container .toast-message {
+            color: #374151 !important;
+        }
+
+        html[data-theme='dark'] #toast-container .toast-close {
+            color: #64748b !important;
         }
 
         .theme-toggle-button {
@@ -221,6 +259,32 @@
             border-color: rgba(148, 163, 184, 0.4);
         }
 
+        html[data-theme='dark'] .primary-action-button {
+            background-color: #334155 !important;
+            border-color: #64748b !important;
+            color: #f8fafc !important;
+        }
+
+        html[data-theme='dark'] .primary-action-button:hover,
+        html[data-theme='dark'] .primary-action-button:focus {
+            background-color: #475569 !important;
+        }
+
+        html[data-theme='dark'] .primary-action-button:active {
+            background-color: #1f2937 !important;
+        }
+
+        html[data-theme='dark'] .header-back-button {
+            background-color: #334155 !important;
+            border: 1px solid #64748b !important;
+            color: #f8fafc !important;
+        }
+
+        html[data-theme='dark'] .header-back-button:hover,
+        html[data-theme='dark'] .header-back-button:focus-visible {
+            background-color: #475569 !important;
+        }
+
         [x-cloak] {
             display: none !important;
         }
@@ -235,6 +299,19 @@
 
         .text-club-primary {
             color: var(--club-primary);
+        }
+
+        .club-admin-link {
+            color: #1d4ed8 !important;
+        }
+
+        html[data-theme='dark'] .club-admin-link {
+            color: #93c5fd !important;
+        }
+
+        html[data-theme='dark'] .club-admin-dashboard-icon {
+            background-color: #312e81 !important;
+            color: #c7d2fe !important;
         }
 
         .border-club-primary {
@@ -314,7 +391,7 @@
         </div>
     </div>
 
-    <div class="min-h-screen">
+    <div class="min-h-screen flex flex-col">
         @include('layouts.navigation')
 
         <!-- Page Heading -->
@@ -343,9 +420,11 @@
             </header>
         @endisset
 
-        <main>
+        <main class="flex-1">
             {{ $slot }}
         </main>
+
+        <x-footer-main />
     </div>
 
     <script>
@@ -444,12 +523,12 @@
                                    toast.type === 'error'   ? 'Error' :
                                                               'Atención'
                                "></p>
-                        <p class="text-sm font-medium text-gray-700 leading-snug" x-text="toast.message"></p>
+                        <p class="toast-message text-sm font-medium text-gray-700 leading-snug" x-text="toast.message"></p>
                     </div>
 
                     <!-- Cerrar -->
                     <button @click="remove(toast.id)"
-                        class="flex-shrink-0 text-gray-300 hover:text-gray-500 transition-colors mt-0.5">
+                        class="toast-close flex-shrink-0 text-gray-300 hover:text-gray-500 transition-colors mt-0.5">
                         <i class="bi bi-x-lg text-sm"></i>
                     </button>
                 </div>

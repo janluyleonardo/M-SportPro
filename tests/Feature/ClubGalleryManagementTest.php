@@ -38,7 +38,7 @@ class ClubGalleryManagementTest extends TestCase
             ->assertSee('Agregar contenido')
             ->assertSee('Entrenamiento del equipo')
             ->assertSee('href="' . route('dashboard') . '"', false)
-            ->assertSee('class="p-2 bg-gray-200 rounded-lg text-gray-700 hover:bg-gray-300 transition-colors"', false);
+            ->assertSee('class="header-back-button p-2 bg-gray-200 rounded-lg text-gray-700 hover:bg-gray-300 transition-colors"', false);
 
         $parent = $this->makeUser($club, 'Padre');
         $this->actingAs($parent)->get(route('dashboard'))
@@ -205,6 +205,24 @@ class ClubGalleryManagementTest extends TestCase
             ->assertSee('Publicación para los integrantes')
             ->assertDontSee('Módulos contratados')
             ->assertDontSee('Inventario del club');
+    }
+
+    public function test_super_admin_does_not_see_or_access_club_gallery_management(): void
+    {
+        $superAdmin = User::factory()->create([
+            'club_id' => null,
+            'is_super_admin' => true,
+            'must_change_password' => false,
+        ]);
+        $superAdmin->assignRole(Role::firstOrCreate(['name' => 'Admin', 'guard_name' => 'web']));
+
+        $this->actingAs($superAdmin)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Panel de Control Global')
+            ->assertDontSee('Administrar galería');
+
+        $this->get(route('gallery.manage.index'))->assertForbidden();
     }
 
     private function makeUser(Club $club, string $roleName): User

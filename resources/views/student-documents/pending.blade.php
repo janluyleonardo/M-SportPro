@@ -74,8 +74,8 @@
                             <i class="bi bi-file-earmark-x text-xl"></i>
                         </span>
                         <div>
-                            <h3 id="reject-document-title" class="text-lg font-black text-gray-900">Rechazar documento</h3>
-                            <p class="mt-1 text-sm text-gray-500">Indica el motivo para que el padre pueda corregirlo y volver a cargarlo.</p>
+                            <h3 id="reject-document-title" class="text-lg font-black text-gray-900"></h3>
+                            <p class="mt-1 text-sm text-gray-500">{{ __('Please provide a reason for the rejection so the parent can correct it and upload it again.') }}</p>
                         </div>
                     </div>
 
@@ -83,7 +83,7 @@
                         @csrf
                         @method('PATCH')
                         <input type="hidden" name="status" value="rejected">
-                        <label for="review_note" class="mb-2 block text-sm font-bold text-gray-700">Motivo del rechazo</label>
+                        <label for="review_note" class="mb-2 block text-sm font-bold text-gray-700">{{ __('Reject reason') }}</label>
                         <textarea id="review_note" x-ref="reviewNote" name="review_note" rows="4" maxlength="2000" required
                             placeholder="Escribe qué debe corregir el padre..."
                             class="block w-full rounded-xl border-gray-300 text-sm shadow-sm focus:border-club-primary focus:ring-club-primary"></textarea>
