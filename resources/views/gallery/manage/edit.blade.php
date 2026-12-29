@@ -3,8 +3,8 @@
         <div class="flex items-center gap-3">
             <div class="rounded-xl bg-blue-50 p-2.5 text-club-primary"><i class="bi bi-pencil-square text-xl"></i></div>
             <div>
-                <h2 class="text-2xl font-bold leading-tight text-gray-900">Editar contenido</h2>
-                <p class="mt-0.5 text-sm text-gray-500">Actualiza el archivo, el enlace o la descripción de la publicación.</p>
+                <h2 class="text-2xl font-bold leading-tight text-gray-900">{{ __('Edit Content') }}</h2>
+                <p class="mt-0.5 text-sm text-gray-500">{{ __('Update the file, link, or post description.') }}</p>
             </div>
         </div>
     </x-slot>

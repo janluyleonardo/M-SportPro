@@ -6,23 +6,23 @@
             </div>
             <div>
                 <h2 class="font-bold text-2xl text-gray-900 leading-tight tracking-tight">
-                    {{ __('Mensualidades por Estudiante') }}
+                    {{ __('Monthly Fees by Student') }}
                 </h2>
                 @role('Admin|SubAdmin')
                     <a href="{{ route('payments.pending-vouchers') }}"
                         class="inline-flex items-center gap-2 mt-2 px-3 py-1.5 bg-amber-50 text-amber-800 border border-amber-200 rounded-xl text-xs font-black hover:bg-amber-100 transition-colors">
                         <i class="bi bi-receipt"></i>
-                        Comprobantes pendientes
+                        {{ __('Pending Vouchers') }}
                         <span class="px-2 py-0.5 bg-amber-500 text-white rounded-full">{{ $pendingVouchersCount ?? 0 }}</span>
                     </a>
                 @endrole
                 <p class="text-xs text-gray-500 font-bold tracking-wide mt-0.5">
                     @if(auth()->user()->club_id)
-                        {{ auth()->user()->club->name ?? 'Mi Club' }} &bull;
+                        {{ auth()->user()->club->name ?? __('My Club') }} &bull;
                         {{ \App\Models\Student::where('club_id', auth()->user()->club_id)->count() }}
-                        {{ __('total_students_count') }}
+                        {{ __('Total registered students') }}
                     @else
-                        {{ \App\Models\Student::count() }} {{ __('total_students_count') }}
+                        {{ \App\Models\Student::count() }} {{ __('Total registered students') }}
                     @endif
                 </p>
             </div>
@@ -121,12 +121,12 @@
                                     @if($student->balance > 0)
                                         <span
                                             class="px-4 py-1.5 bg-red-50 text-red-600 rounded-full text-[10px] font-black border border-red-100 animate-pulse">
-                                            Deuda: ${{ number_format($student->balance, 0, ',', '.') }}
+                                            {{ __('Debt') }}: ${{ number_format($student->balance, 0, ',', '.') }}
                                         </span>
                                     @else
                                         <span
                                             class="px-4 py-1.5 bg-green-50 text-green-600 rounded-full text-[10px] font-black border border-green-100">
-                                            Al día
+                                            {{ __('Up to date') }}
                                         </span>
                                     @endif
                                 </div>
@@ -135,7 +135,7 @@
                             <div
                                 class="inline-flex items-center justify-center w-full py-3.5 bg-club-primary text-white rounded-2xl text-[10px] uppercase tracking-widest font-black group-hover:opacity-90 transition-all shadow-lg shadow-gray-200 group-hover:shadow-indigo-100">
                                 <i class="bi bi-wallet2 mr-2"></i>
-                                {{ Auth::user()->hasAnyRole(['Admin', 'SubAdmin']) ? 'Gestionar Mensualidades' : 'Ver Historial de Pagos' }}
+                                {{ Auth::user()->hasAnyRole(['Admin', 'SubAdmin']) ? __('Manage Monthly Fees') : __('View Payment History') }}
                             </div>
                         </div>
                     </div>

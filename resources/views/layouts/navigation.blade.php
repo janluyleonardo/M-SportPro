@@ -13,43 +13,43 @@
                 <!-- Navigation Links (Desktop) -->
                 <div class="hidden space-x-1 sm:-my-px sm:ms-10 sm:flex items-center">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ auth()->user()->hasRole('Admin') || auth()->user()->is_super_admin ? __('Dashboard') : __('Galería') }}
+                        {{ auth()->user()->hasRole('Admin') || auth()->user()->is_super_admin ? __('Dashboard') : __('Gallery') }}
                     </x-nav-link>
 
                     @if(auth()->user()->hasRole('Admin') && !auth()->user()->is_super_admin)
                     <x-nav-link :href="route('gallery.manage.index')" :active="request()->routeIs('gallery.manage.*')">
-                        Administrar galería
+                        {{ __('Manage Gallery') }}
                     </x-nav-link>
                     @endif
 
                     @module('financial')
                     <x-nav-link :href="route('payments.index')" :active="request()->routeIs('payments.*')">
-                        {{ __('Mensualidades') }}
+                        {{ __('Monthly Fees') }}
                     </x-nav-link>
                     @endmodule
 
                     @role('Padre')
                     <x-nav-link :href="route('my-student.documents.index')" :active="request()->routeIs('my-student.documents.*')">
-                        {{ __('Documentos') }}
+                        {{ __('Documents') }}
                     </x-nav-link>
                     @endrole
 
                     @module('classes')
                     <x-nav-link :href="route('schedules.index')" :active="request()->routeIs('schedules.*')">
-                        {{ __('Horarios') }}
+                        {{ __('Schedules') }}
                     </x-nav-link>
                     @endmodule
 
                     @module('tournaments')
                     <x-nav-link :href="route('programming.index')" :active="request()->routeIs('programming.*')">
-                        {{ __('Partidos') }}
+                        {{ __('Matches') }}
                     </x-nav-link>
                     @endmodule
 
                     @if(!auth()->user()->is_super_admin && auth()->user()->hasRole('Psicólogo'))
                         @module('psychological-followup')
                         <x-nav-link :href="route('psychological-followups.index')" :active="request()->routeIs('psychological-followups.*')">
-                            Seguimiento psicológico
+                            {{ __('Psychological Follow-up') }}
                         </x-nav-link>
                         @endmodule
                     @endif
@@ -66,7 +66,7 @@
                                 class="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium leading-5 transition duration-150 ease-in-out focus:outline-none h-16"
                             >
                                 <i class="bi bi-shield-lock-fill mr-1.5 text-xs"></i>
-                                {{ __('Gestión') }}
+                                {{ __('Management') }}
                                 <svg class="ml-1.5 h-4 w-4 transition-transform duration-200" :class="{ 'rotate-180': openGestion }" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
                                 </svg>
@@ -86,7 +86,7 @@
                             >
                                 <div class="px-4 py-2.5 bg-club-primary flex items-center space-x-2">
                                     <i class="bi bi-grid-3x3-gap-fill text-white/80 text-xs"></i>
-                                    <span class="text-[10px] font-black text-white uppercase tracking-widest">Panel de Gestión</span>
+                                    <span class="text-[10px] font-black text-white uppercase tracking-widest">{{ __('Management Panel') }}</span>
                                 </div>
 
                                 <div class="py-1.5">
@@ -97,7 +97,7 @@
                                                      {{ request()->routeIs('students.*') ? 'bg-club-primary text-white' : 'bg-gray-100 text-gray-500' }}">
                                             <i class="bi bi-person-badge text-xs"></i>
                                         </span>
-                                        {{ __('Deportistas') }}
+                                        {{ __('Athletes') }}
                                     </a>
 
                                     @role('Admin|SubAdmin')
@@ -108,7 +108,7 @@
                                                      {{ request()->routeIs('student-documents.*') ? 'bg-club-primary text-white' : 'bg-gray-100 text-gray-500' }}">
                                             <i class="bi bi-file-earmark-check text-xs"></i>
                                         </span>
-                                        Documentos pendientes
+                                        {{ __('Pending Documents') }}
                                     </a>
                                     @endrole
 
@@ -120,7 +120,7 @@
                                                      {{ request()->routeIs('attendances.*') ? 'bg-club-primary text-white' : 'bg-gray-100 text-gray-500' }}">
                                             <i class="bi bi-clipboard2-check text-xs"></i>
                                         </span>
-                                        {{ __('Asistencias') }}
+                                        {{ __('Attendance') }}
                                     </a>
                                     @endmodule
 
@@ -132,7 +132,7 @@
                                                      {{ request()->routeIs('tournaments.*') ? 'bg-club-primary text-white' : 'bg-gray-100 text-gray-500' }}">
                                             <i class="bi bi-flag text-xs"></i>
                                         </span>
-                                        {{ __('Torneos') }}
+                                        {{ __('Tournaments') }}
                                     </a>
                                     @endmodule
 
@@ -145,7 +145,7 @@
                                                          {{ request()->routeIs('psychological-followups.*') ? 'bg-club-primary text-white' : 'bg-gray-100 text-gray-500' }}">
                                                 <i class="bi bi-heart-pulse text-xs"></i>
                                             </span>
-                                            Seguimiento psicológico
+                                            {{ __('Psychological Follow-up') }}
                                         </a>
                                         @endmodule
                                     @endif
@@ -159,7 +159,7 @@
                                                          {{ request()->routeIs('users.*') ? 'bg-club-secondary text-gray-900' : 'bg-gray-100 text-gray-500' }}">
                                                 <i class="bi bi-people-fill text-xs"></i>
                                             </span>
-                                            {{ __('Usuarios') }}
+                                            {{ __('Users') }}
                                             <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">Admin</span>
                                         </a>
                                         @module('locations')
@@ -170,7 +170,7 @@
                                                          {{ request()->routeIs('locations.*') ? 'bg-club-secondary text-gray-900' : 'bg-gray-100 text-gray-500' }}">
                                                 <i class="bi bi-geo-alt-fill text-xs"></i>
                                             </span>
-                                            {{ __('Canchas') }}
+                                            {{ __('Courts') }}
                                             <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">Admin</span>
                                         </a>
                                         @endmodule
@@ -184,7 +184,7 @@
                                                          {{ request()->routeIs('products.*') ? 'bg-club-primary text-white' : 'bg-gray-100 text-gray-500' }}">
                                                 <i class="bi bi-box-seam text-xs"></i>
                                             </span>
-                                            {{ __('Inventario') }}
+                                            {{ __('Inventory') }}
                                             <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase tracking-tighter">Stock</span>
                                         </a>
                                         @endmodule
@@ -197,8 +197,8 @@
                                                          {{ request()->routeIs('treasury.index') ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-500' }}">
                                                 <i class="bi bi-bank2 text-xs"></i>
                                             </span>
-                                            {{ __('Tesorería') }}
-                                            <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">Caja</span>
+                                            {{ __('Treasury') }}
+                                            <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">{{ __('Cash') }}</span>
                                         </a>
                                         @endmodule
 
@@ -210,8 +210,8 @@
                                                          {{ request()->routeIs('treasury.salaries') ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-500' }}">
                                                 <i class="bi bi-cash-stack text-xs"></i>
                                             </span>
-                                            {{ __('Nómina') }}
-                                            <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">Sueldos</span>
+                                            {{ __('Payroll') }}
+                                            <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">{{ __('Salaries') }}</span>
                                         </a>
                                         @endmodule
                                     @endrole
@@ -225,7 +225,7 @@
                                                          {{ request()->routeIs('superadmin.clubs.*') ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-500' }}">
                                                 <i class="bi bi-gear-fill text-xs"></i>
                                             </span>
-                                            {{ __('Módulos (SaaS)') }}
+                                            {{ __('Modules (SaaS)') }}
                                             <span class="ml-auto text-[9px] font-black bg-indigo-100 text-indigo-600 px-1.5 py-0.5 rounded-full uppercase">SaaS</span>
                                         </a>
                                     @endsuperadmin
@@ -252,7 +252,7 @@
 
                     <x-slot name="content">
                         <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Perfil') }}
+                            {{ __('Profile') }}
                         </x-dropdown-link>
 
                         <form method="POST" action="{{ route('logout') }}">
@@ -260,7 +260,7 @@
                             <x-dropdown-link :href="route('logout')"
                                     onclick="event.preventDefault();
                                                 this.closest('form').submit();">
-                                {{ __('Cerrar Sesión') }}
+                                {{ __('Log Out') }}
                             </x-dropdown-link>
                         </form>
                     </x-slot>
@@ -309,7 +309,7 @@
         <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-club-primary">
             <div class="flex items-center space-x-2">
                 <x-application-logo class="block h-7 w-auto" />
-                <span class="text-sm font-black text-white uppercase tracking-wider">Menú</span>
+                <span class="text-sm font-black text-white uppercase tracking-wider">{{ __('Menu') }}</span>
             </div>
             <button @click="open = false" class="p-1.5 rounded-lg bg-white/20 text-white hover:bg-white/30 transition-colors">
                 <svg class="h-5 w-5" stroke="currentColor" fill="none" viewBox="0 0 24 24">
@@ -323,41 +323,41 @@
             <div class="px-3 space-y-1">
                 <a href="{{ route('dashboard') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('dashboard') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                     <i class="bi bi-images mr-3 text-base {{ request()->routeIs('dashboard') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                    {{ auth()->user()->hasRole('Admin') || auth()->user()->is_super_admin ? __('Dashboard') : __('Galería') }}
+                    {{ auth()->user()->hasRole('Admin') || auth()->user()->is_super_admin ? __('Dashboard') : __('Gallery') }}
                 </a>
 
                 @if(auth()->user()->hasRole('Admin') && !auth()->user()->is_super_admin)
                 <a href="{{ route('gallery.manage.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('gallery.manage.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                     <i class="bi bi-images mr-3 text-base {{ request()->routeIs('gallery.manage.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                    Administrar galería
+                    {{ __('Manage Gallery') }}
                 </a>
                 @endif
 
                 @module('financial')
                 <a href="{{ route('payments.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('payments.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                     <i class="bi bi-cash-coin mr-3 text-base {{ request()->routeIs('payments.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                    {{ __('Mensualidades') }}
+                    {{ __('Monthly Fees') }}
                 </a>
                 @endmodule
 
                 @role('Padre')
                 <a href="{{ route('my-student.documents.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('my-student.documents.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                     <i class="bi bi-file-earmark-text mr-3 text-base {{ request()->routeIs('my-student.documents.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                    {{ __('Documentos') }}
+                    {{ __('Documents') }}
                 </a>
                 @endrole
 
                 @module('classes')
                 <a href="{{ route('schedules.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('schedules.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                     <i class="bi bi-calendar-week mr-3 text-base {{ request()->routeIs('schedules.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                    {{ __('Horarios') }}
+                    {{ __('Schedules') }}
                 </a>
                 @endmodule
 
                 @module('tournaments')
                 <a href="{{ route('programming.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('programming.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                     <i class="bi bi-trophy mr-3 text-base {{ request()->routeIs('programming.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                    {{ __('Partidos') }}
+                    {{ __('Matches') }}
                 </a>
                 @endmodule
 
@@ -365,7 +365,7 @@
                     @module('psychological-followup')
                     <a href="{{ route('psychological-followups.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('psychological-followups.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                         <i class="bi bi-heart-pulse mr-3 text-base {{ request()->routeIs('psychological-followups.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                        Seguimiento psicológico
+                        {{ __('Psychological Follow-up') }}
                     </a>
                     @endmodule
                 @endif
@@ -381,47 +381,47 @@
             @if(auth()->user()->hasAnyRole(['Admin', 'SubAdmin', 'Profesor']) || auth()->user()->is_super_admin)
                 <div class="mt-4 px-3">
                     <div class="px-3 py-2 text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center border-t border-gray-100 pt-4">
-                        <i class="bi bi-shield-lock-fill mr-1.5 text-club-primary"></i> Gestión
+                        <i class="bi bi-shield-lock-fill mr-1.5 text-club-primary"></i> {{ __('Management') }}
                     </div>
 
                     <div class="space-y-1 mt-1">
                         <a href="{{ route('students.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('students.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                             <i class="bi bi-person-badge mr-3 text-base {{ request()->routeIs('students.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                            {{ __('Deportistas') }}
+                            {{ __('Athletes') }}
                         </a>
 
                         @role('Admin|SubAdmin')
                         <a href="{{ route('student-documents.pending') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('student-documents.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                             <i class="bi bi-file-earmark-check mr-3 text-base {{ request()->routeIs('student-documents.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                            Documentos pendientes
+                            {{ __('Pending Documents') }}
                         </a>
                         @endrole
 
                         @module('classes')
                         <a href="{{ route('attendances.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('attendances.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                             <i class="bi bi-clipboard2-check mr-3 text-base {{ request()->routeIs('attendances.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                            {{ __('Asistencias') }}
+                            {{ __('Attendance') }}
                         </a>
                         @endmodule
 
                         @module('tournaments')
                         <a href="{{ route('tournaments.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('tournaments.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                             <i class="bi bi-flag mr-3 text-base {{ request()->routeIs('tournaments.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                            {{ __('Torneos') }}
+                            {{ __('Tournaments') }}
                         </a>
                         @endmodule
 
                         @role('Admin|SubAdmin')
                             <a href="{{ route('users.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('users.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                                 <i class="bi bi-people-fill mr-3 text-base {{ request()->routeIs('users.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                                {{ __('Usuarios') }}
+                                {{ __('Users') }}
                                 <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">Admin</span>
                             </a>
 
                             @module('locations')
                             <a href="{{ route('locations.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('locations.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                                  <i class="bi bi-geo-alt-fill mr-3 text-base {{ request()->routeIs('locations.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                                {{ __('Canchas') }}
+                                {{ __('Courts') }}
                                 <span class="ml-auto text-[9px] font-black bg-indigo-600 text-white px-1.5 py-0.5 rounded-full border border-indigo-700 shadow-sm uppercase">Admin</span>
                             </a>
                             @endmodule
@@ -429,7 +429,7 @@
                             @module('inventory')
                             <a href="{{ route('products.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('products.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                                 <i class="bi bi-box-seam mr-3 text-base {{ request()->routeIs('products.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                                {{ __('Inventario') }}
+                                {{ __('Inventory') }}
                             </a>
                             @endmodule
 
@@ -437,14 +437,14 @@
                             <div class="border-t border-gray-100 my-2"></div>
                             <a href="{{ route('treasury.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('treasury.index') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                                 <i class="bi bi-bank2 mr-3 text-base {{ request()->routeIs('treasury.index') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                                {{ __('Tesorería') }}
+                                {{ __('Treasury') }}
                             </a>
                             @endmodule
 
                             @module('payroll')
                             <a href="{{ route('treasury.salaries') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('treasury.salaries') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                                 <i class="bi bi-cash-stack mr-3 text-base {{ request()->routeIs('treasury.salaries') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                                {{ __('Nómina') }}
+                                {{ __('Payroll') }}
                             </a>
                             @endmodule
                         @endrole
@@ -453,7 +453,7 @@
                             <div class="border-t border-gray-100 my-2"></div>
                             <a href="{{ route('superadmin.clubs.index') }}" class="flex items-center px-3 py-3 rounded-xl text-sm font-semibold transition-all {{ request()->routeIs('superadmin.clubs.*') ? 'bg-blue-50 text-club-primary border-l-4 border-club-primary' : 'text-gray-700 hover:bg-gray-50' }}">
                                 <i class="bi bi-gear-fill mr-3 text-base {{ request()->routeIs('superadmin.clubs.*') ? 'text-club-primary' : 'text-gray-400' }}"></i>
-                                {{ __('Módulos (SaaS)') }}
+                                {{ __('Modules (SaaS)') }}
                                 <span class="ml-auto text-[9px] font-black bg-club-secondary text-gray-900 px-1.5 py-0.5 rounded-full uppercase">SaaS</span>
                             </a>
                         @endsuperadmin
@@ -475,12 +475,12 @@
             </div>
             <div class="flex gap-2">
                 <a href="{{ route('profile.edit') }}" class="flex-1 text-center py-2 text-xs font-bold text-gray-600 bg-white rounded-xl border border-gray-200 hover:bg-gray-100 transition-all">
-                    <i class="bi bi-person-gear mr-1"></i> Perfil
+                    <i class="bi bi-person-gear mr-1"></i> {{ __('Profile') }}
                 </a>
                 <form method="POST" action="{{ route('logout') }}" class="flex-1">
                     @csrf
                     <button type="submit" class="w-full py-2 text-xs font-bold text-red-500 bg-white rounded-xl border border-gray-200 hover:bg-red-50 transition-all">
-                        <i class="bi bi-box-arrow-right mr-1"></i> Salir
+                        <i class="bi bi-box-arrow-right mr-1"></i> {{ __('Log Out') }}
                     </button>
                 </form>
             </div>

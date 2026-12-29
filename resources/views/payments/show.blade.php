@@ -6,7 +6,7 @@
                 <i class="bi bi-arrow-left"></i> {{ __('Back') }}
             </a>
             <h2 class="font-bold text-xl text-gray-900">
-                {{ __('Payment History') }} - {{ $student->nomDeportista ?? 'Estudiante' }}
+                {{ __('Payment History') }} - {{ $student->nomDeportista ?? __('Student') }}
             </h2>
         </div>
     </x-slot>
@@ -63,7 +63,7 @@
                             </span>
                             @if($student->becado)
                                 <span class="text-[9px] font-black text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200 uppercase tracking-widest">
-                                    <i class="bi bi-award-fill mr-1"></i> Becado
+                                    <i class="bi bi-award-fill mr-1"></i> {{ __('Scholarship recipient') }}
                                 </span>
                             @endif
                         </div>
@@ -121,28 +121,28 @@
                                         @if ($status['is_paid'])
                                             <div class="flex flex-col gap-0.5">
                                                     <span class="text-[9px] font-bold text-green-600 uppercase tracking-wider">
-                                                        {{ $student->becado ? 'Becado - Sin cobro' : __('Fully Paid') }}
+                                                        {{ $student->becado ? __('Scholarship - no charge') : __('Fully Paid') }}
                                                 </span>
                                                 @if($status['paid_at'])
                                                     <span class="text-[8px] font-medium text-gray-400 italic">
-                                                        Pagado el {{ \Carbon\Carbon::parse($status['paid_at'])->format('d/m/Y') }}
+                                                        {{ __('Paid on :date', ['date' => \Carbon\Carbon::parse($status['paid_at'])->format('d/m/Y')]) }}
                                                     </span>
                                                 @endif
                                                 @if(($status['carry_used'] ?? 0) > 0)
                                                     <span class="text-[8px] font-black text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md border border-emerald-100 w-fit">
                                                         <i class="bi bi-arrow-left-circle-fill mr-0.5"></i>
-                                                        Crédito aplicado: ${{ number_format($status['carry_used'], 0, ',', '.') }}
+                                                        {{ __('Credit applied') }}: ${{ number_format($status['carry_used'], 0, ',', '.') }}
                                                     </span>
                                                 @endif
                                                 @if(($status['surplus_generated'] ?? 0) > 0)
                                                     <span class="text-[8px] font-black text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded-md border border-blue-100 w-fit">
                                                         <i class="bi bi-arrow-right-circle-fill mr-0.5"></i>
-                                                        Genera crédito: ${{ number_format($status['surplus_generated'], 0, ',', '.') }}
+                                                        {{ __('Credit generated') }}: ${{ number_format($status['surplus_generated'], 0, ',', '.') }}
                                                     </span>
                                                 @endif
                                                 @if(($status['waive_late_fee'] ?? false))
                                                     <span class="text-[8px] font-black text-orange-600 bg-orange-50 px-1.5 py-0.5 rounded-md border border-orange-200 w-fit">
-                                                        <i class="bi bi-shield-check mr-0.5"></i> Recargo exonerado por autorización
+                                                        <i class="bi bi-shield-check mr-0.5"></i> {{ __('Late fee waived by authorization') }}
                                                     </span>
                                                 @endif
                                             </div>
@@ -152,7 +152,7 @@
                                             </span>
                                         @else
                                             <span class="text-[9px] font-black uppercase tracking-wider {{ $status['is_late'] ? 'text-red-500' : 'text-blue-500' }}">
-                                                {{ $status['is_late'] ? 'Vencido' : 'Pendiente (A tiempo)' }}
+                                                {{ $status['is_late'] ? __('Overdue') : __('Pending (on time)') }}
                                             </span>
                                             @if ($status['is_late'])
                                                 <span
@@ -167,13 +167,13 @@
 
                             <div class="flex items-center gap-4">
                                 <div class="text-right">
-                                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Requerido</p>
+                                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">{{ __('Required') }}</p>
                                     <p class="text-base font-black {{ $status['is_paid'] ? 'text-gray-900' : ($status['is_late'] ? 'text-red-600' : 'text-blue-600') }}">
                                         ${{ number_format($status['amount'], 0, ',', '.') }}
                                     </p>
                                     @if(!$status['is_paid'] && $status['covered'] > 0)
                                         <p class="text-[9px] font-bold text-red-400 uppercase tracking-widest mt-0.5">
-                                            Faltan: ${{ number_format($status['pending'], 0, ',', '.') }}
+                                            {{ __('Remaining') }}: ${{ number_format($status['pending'], 0, ',', '.') }}
                                         </p>
                                     @endif
                                 </div>
@@ -190,7 +190,7 @@
                                             @endphp
                                             @if ($slot)
                                                 <div class="flex items-center bg-gray-50 px-2 py-1 rounded-lg border border-gray-100">
-                                                    <span class="text-[9px] font-black text-gray-400 mr-1">Asis:</span>
+                                                    <span class="text-[9px] font-black text-gray-400 mr-1">{{ __('Attendance:') }}</span>
                                                     <span class="text-[10px] font-black text-gray-900 mr-1">{{ $slot->classes_used }}
                                                         / {{ $slot->classes_allowed }}</span>
                                                     <form action="{{ route('payments.update', $slot->id) }}" method="POST">
@@ -229,7 +229,7 @@
                         @if($monthPsychologicalConclusions->isNotEmpty())
                             <div class="mx-6 mb-4 -mt-2 rounded-b-xl border-x border-b border-violet-100 bg-violet-50/60 p-3 space-y-2">
                                 <p class="text-[8px] font-black uppercase tracking-widest text-violet-700">
-                                    <i class="bi bi-chat-heart mr-1"></i> Conclusión del psicólogo
+                                    <i class="bi bi-chat-heart mr-1"></i> {{ __('Psychologist conclusion') }}
                                 </p>
                                 @foreach($monthPsychologicalConclusions as $conclusion)
                                     <article class="rounded-lg border border-violet-100 bg-white px-3 py-2">
@@ -256,7 +256,7 @@
                                                 <i class="bi bi-calendar-check mr-2 text-club-primary"></i>
                                                 <span class="font-bold">{{ \Carbon\Carbon::parse($abono->paid_at)->format('d/m/Y h:i A') }}</span>
                                                 @if($abono->user)
-                                                    <span class="ml-2 text-gray-500 font-medium italic"> - Por: {{ $abono->user->name }}</span>
+                                                    <span class="ml-2 text-gray-500 font-medium italic"> - {{ __('By:') }} {{ $abono->user->name }}</span>
                                                 @endif
                                             </div>
                                             @if($abono->notes)
@@ -285,11 +285,11 @@
                                                     <div class="flex gap-1" x-data="{ rejecting: false }">
                                                         <form action="{{ route('payments.verify', $abono) }}" method="POST">
                                                             @csrf
-                                                            <button type="submit" class="p-1 bg-green-500 text-white rounded hover:bg-green-600 transition-colors" title="Aprobar Pago">
+                                                            <button type="submit" class="p-1 bg-green-500 text-white rounded hover:bg-green-600 transition-colors" title="{{ __('Approve payment') }}">
                                                                 <i class="bi bi-check-lg"></i>
                                                             </button>
                                                         </form>
-                                                        <button @click="rejecting = true" class="p-1 bg-red-500 text-white rounded hover:bg-red-600 transition-colors" title="Rechazar Comprobante">
+                                                        <button @click="rejecting = true" class="p-1 bg-red-500 text-white rounded hover:bg-red-600 transition-colors" title="{{ __('Reject voucher') }}">
                                                             <i class="bi bi-x-lg"></i>
                                                         </button>
 
@@ -300,7 +300,7 @@
                                                                     <h5 class="font-black text-sm mb-4">{{ __('Rejection Reason') }}</h5>
                                                                     <form action="{{ route('payments.reject', $abono) }}" method="POST">
                                                                         @csrf
-                                                                        <textarea name="rejection_reason" class="w-full border-gray-200 rounded-xl text-xs mb-4" placeholder="Ej: No se ve bien la fecha, monto incorrecto..." required></textarea>
+                                                                        <textarea name="rejection_reason" class="w-full border-gray-200 rounded-xl text-xs mb-4" placeholder="{{ __('E.g.: The date is unclear, the amount is incorrect...') }}" required></textarea>
                                                                         <div class="flex gap-2">
                                                                             <button type="button" @click="rejecting = false" class="flex-1 py-2 bg-gray-100 rounded-lg text-xs font-bold">{{ __('Cancel') }}</button>
                                                                             <button type="submit" class="flex-1 py-2 bg-red-600 text-white rounded-lg text-xs font-black">{{ __('Confirm') }}</button>
@@ -316,7 +316,9 @@
                                             {{-- Eliminar abono: SOLO Admin --}}
                                             @role('Admin')
                                                 <form action="{{ route('payments.destroy', $abono) }}" method="POST"
-                                                    onsubmit="event.preventDefault(); confirmAction(this, 'Eliminar abono', '¿Estás seguro de eliminar este abono de ${{ number_format($abono->amount, 0, ',', '.') }}?')">
+                                                    data-confirm-title="{{ __('Delete installment') }}"
+                                                    data-confirm-message="{{ __('Are you sure you want to delete this payment installment of $:amount?', ['amount' => number_format($abono->amount, 0, ',', '.')]) }}"
+                                                    onsubmit="event.preventDefault(); confirmAction(this, this.dataset.confirmTitle, this.dataset.confirmMessage)">
                                                     @csrf @method('DELETE')
                                                     <button type="submit" class="text-red-300 hover:text-red-500 transition-colors">
                                                         <i class="bi bi-trash text-[10px]"></i>
@@ -395,7 +397,7 @@
                 @click.away="open = false">
                 <div class="p-10">
                     <div class="flex items-center justify-between mb-6">
-                        <h2 class="text-2xl font-black text-black">Nuevo Pago</h2>
+                        <h2 class="text-2xl font-black text-black">{{ __('New Payment') }}</h2>
                         <button @click="open = false" class="text-gray-400 hover:text-black">
                             <i class="bi bi-x-lg"></i>
                         </button>
@@ -408,17 +410,17 @@
 
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="text-xs font-bold text-gray-400 uppercase">Mes</label>
+                                <label class="text-xs font-bold text-gray-400 uppercase">{{ __('Month') }}</label>
                                 <select name="month" x-model="month"
                                     class="w-full border-gray-200 rounded-xl mt-1 p-3 font-bold text-black" required>
-                                    @php $meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']; @endphp
-                                    @foreach($meses as $index => $mes)
-                                        <option value="{{ $index + 1 }}">{{ $mes }}</option>
+                                    @php $months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']; @endphp
+                                    @foreach($months as $index => $monthName)
+                                        <option value="{{ $index + 1 }}">{{ __($monthName) }}</option>
                                     @endforeach
                                 </select>
                             </div>
                             <div>
-                                <label class="text-xs font-bold text-gray-400 uppercase">Año</label>
+                                <label class="text-xs font-bold text-gray-400 uppercase">{{ __('Year') }}</label>
                                 <select name="year" x-model="year"
                                     class="w-full border-gray-200 rounded-xl mt-1 p-3 font-bold text-black" required>
                                     @foreach(range(date('Y') - 1, date('Y') + 1) as $y)
@@ -433,7 +435,7 @@
                                 <label class="text-xs font-bold text-gray-400 uppercase">{{ __('Amount Received') }} ($)</label>
                                 <input type="number" name="amount" x-model="baseAmount"
                                     class="w-full border-gray-200 rounded-xl mt-1 p-3 font-black text-lg text-black"
-                                    placeholder="Ej: 55000"
+                                    placeholder="{{ __('Example: 55000') }}"
                                     required>
                             </div>
                             <div>
@@ -445,7 +447,7 @@
 
                         <div>
                             <label class="text-xs font-bold text-gray-400 uppercase">{{ __('Observations / Notes') }}
-                                <span x-show="waiveLateFee" class="text-red-500 ml-1">*Obligatorio</span>
+                                <span x-show="waiveLateFee" class="text-red-500 ml-1">*{{ __('Required') }}</span>
                             </label>
                             <textarea name="notes" rows="2"
                                 :required="waiveLateFee"
@@ -464,11 +466,10 @@
                             <input type="hidden" name="waive_late_fee" :value="waiveLateFee ? '1' : '0'">
                             <label for="waive_late_fee_check" class="cursor-pointer flex-1">
                                 <span class="text-[10px] font-black text-orange-600 uppercase tracking-widest block">
-                                    <i class="bi bi-shield-check mr-1"></i> Exonerar pago tardío
+                                    <i class="bi bi-shield-check mr-1"></i> {{ __('Waive late fee') }}
                                 </span>
                                 <span class="text-[9px] text-gray-500 font-medium">
-                                    Autorizado por el dueño. Se acepta solo el valor base sin recargo.
-                                    La observación es obligatoria.
+                                    {{ __('Authorized by the club owner. Only the base amount without surcharge is accepted. A note is required.') }}
                                 </span>
                             </label>
                         </div>
@@ -479,9 +480,9 @@
                                 <div>
                                     <p class="text-[10px] font-black uppercase tracking-widest"
                                         :class="hasLateFee && !waiveLateFee ? 'text-red-600' : (waiveLateFee ? 'text-orange-600' : 'text-green-600')"
-                                        x-text="waiveLateFee ? '⚠️ Recargo exonerado (autorizado)' : (hasLateFee ? 'Mes con recargo (10%)' : 'Mes sin recargo')"></p>
+                                        x-text="waiveLateFee ? '⚠️ {{ __('Late fee waived (authorized)') }}' : (hasLateFee ? '{{ __('Month with surcharge (10%)') }}' : '{{ __('Month without surcharge') }}')"></p>
                                     <p class="text-xs font-bold text-gray-500"
-                                        x-text="waiveLateFee ? 'Se registra solo el valor base. La observación quedará como constancia.' : (hasLateFee ? 'El abono cubrirá primero el recargo y luego la base.' : 'El abono cubrirá la base del mes.')">
+                                        x-text="waiveLateFee ? '{{ __('Only the base amount is recorded. The note will be kept as a record.') }}' : (hasLateFee ? '{{ __('The payment will cover the surcharge first, then the base amount.') }}' : '{{ __('The payment will cover the monthly base amount.') }}')">
                                     </p>
                                 </div>
                                 <div class="text-right">
@@ -497,7 +498,7 @@
                         <div class="flex gap-3 mt-8">
                             <button type="button" @click="open = false" :disabled="loading"
                                 class="flex-1 py-4 bg-gray-100 text-gray-500 font-bold rounded-2xl disabled:opacity-50">
-                                Cerrar
+                                {{ __('Close') }}
                             </button>
                             <button type="submit" :disabled="loading"
                                 class="flex-[2] py-4 bg-club-primary text-white font-black rounded-2xl shadow-lg shadow-blue-200 hover:scale-[1.02] transition-all disabled:opacity-50 flex items-center justify-center">
@@ -563,13 +564,13 @@
                             <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2 mb-2 block">{{ __('Additional Note (Optional)') }}</label>
                             <textarea name="notes" rows="2"
                                 class="w-full border-gray-200 rounded-2xl p-4 text-sm font-medium focus:ring-indigo-500 focus:border-indigo-500"
-                                placeholder="Ej: Pago realizado por Nequi #123456"></textarea>
+                                placeholder="{{ __('Example: Payment made via Nequi #123456') }}"></textarea>
                         </div>
 
                         <div class="flex gap-3 mt-8">
                             <button type="button" @click="open = false" :disabled="loading"
                                 class="flex-1 py-4 bg-gray-100 text-gray-500 font-bold rounded-2xl disabled:opacity-50">
-                                Cancelar
+                                {{ __('Cancel') }}
                             </button>
                             <button type="submit" :disabled="loading"
                                 class="flex-[2] py-4 bg-indigo-600 text-white font-black rounded-2xl shadow-lg shadow-indigo-100 hover:scale-[1.02] transition-all disabled:opacity-50 flex items-center justify-center">

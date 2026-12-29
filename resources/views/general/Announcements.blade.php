@@ -20,7 +20,7 @@
           <div class="row">
             <div class="col-md-12">
               <div class="mt-3 text-gray-500">
-                Announcements
+                {{ __('Announcements')}}
               </div>
             </div>
           </div>
