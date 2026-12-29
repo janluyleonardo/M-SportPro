@@ -11,7 +11,7 @@
               <h3 class="text-2xl font-bold text-gray-900" id="modal-title">
                 {{ Str::upper($student->nomDeportista) }}
               </h3>
-              <button @click="showModal = false" class="text-gray-400 hover:text-gray-500 bg-gray-50 hover:bg-gray-100 p-2 rounded-full transition-colors">
+              <button @click="showModal = false" aria-label="{{ __('Close') }}" class="text-gray-400 hover:text-gray-500 bg-gray-50 hover:bg-gray-100 p-2 rounded-full transition-colors">
                 <i class="bi bi-x-lg"></i>
               </button>
             </div>
@@ -20,7 +20,7 @@
               <!-- Athlete Info -->
               <div class="bg-gray-50 p-5 rounded-xl border border-gray-100 h-full">
                 <h4 class="font-bold text-club-primary mb-4 uppercase text-xs tracking-wider flex items-center">
-                    <i class="bi bi-person-badge mr-2"></i> Información Personal
+                    <i class="bi bi-person-badge mr-2"></i> {{ __('Personal information') }}
                 </h4>
                 @if($student->Photo)
                   <div class="mb-5 flex justify-center">
@@ -28,35 +28,35 @@
                   </div>
                 @endif
                 <div class="grid grid-cols-2 gap-x-4 gap-y-3 text-gray-700">
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Categoría</span> <span class="font-semibold text-sm break-all">{{ $student->Categoria }}</span></div>
-                <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">N° camiseta</span> <span class="font-semibold text-sm break-all">{{ $student->numero_deportivo ?? 'Sin asignar' }}</span></div>
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Documento</span> <span class="font-semibold text-sm break-all">{{ $student->numDocumento }}</span></div>
-                <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Inscripción</span> <span class="font-semibold text-sm break-all">{{ $student->fechaInscripcion ?: '—' }}</span></div>
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Nacimiento</span> <span class="font-semibold text-sm break-all">{{ $student->fechaNacimiento }}</span></div>
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Género</span> <span class="font-semibold text-sm break-all">{{ $student->genero }}</span></div>
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">RH</span> <span class="font-semibold text-sm break-all">{{ $student->RHDeportista }}</span></div>
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Peso</span> <span class="font-semibold text-sm break-all">{{ $student->PesoDeportista }} kg</span></div>
-                  <div class="col-span-2"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Estatura</span> <span class="font-semibold text-sm break-all">{{ $student->EstaturaDeportista }} cm</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Category') }}</span> <span class="font-semibold text-sm break-all">{{ $student->Categoria }}</span></div>
+                <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Jersey number') }}</span> <span class="font-semibold text-sm break-all">{{ $student->numero_deportivo ?? __('Unassigned') }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Document') }}</span> <span class="font-semibold text-sm break-all">{{ $student->numDocumento }}</span></div>
+                <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Registration') }}</span> <span class="font-semibold text-sm break-all">{{ $student->fechaInscripcion ?: '—' }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Birth date') }}</span> <span class="font-semibold text-sm break-all">{{ $student->fechaNacimiento }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Gender') }}</span> <span class="font-semibold text-sm break-all">{{ $student->genero }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Blood type (RH)') }}</span> <span class="font-semibold text-sm break-all">{{ $student->RHDeportista }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Weight') }}</span> <span class="font-semibold text-sm break-all">{{ $student->PesoDeportista }} kg</span></div>
+                  <div class="col-span-2"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Athlete height') }}</span> <span class="font-semibold text-sm break-all">{{ $student->EstaturaDeportista }} cm</span></div>
                 </div>
               </div>
               
               <!-- Contact Info -->
               <div class="bg-gray-50 p-5 rounded-xl border border-gray-100 h-full">
                 <h4 class="font-bold text-club-primary mb-4 uppercase text-xs tracking-wider flex items-center">
-                    <i class="bi bi-geo-alt-fill mr-2"></i> Contacto & Ubicación
+                    <i class="bi bi-geo-alt-fill mr-2"></i> {{ __('Contact & Location') }}
                 </h4>
                 <div class="grid grid-cols-2 gap-x-4 gap-y-3 text-gray-700">
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Ciudad</span> <span class="font-semibold text-sm break-all">{{ $student->Ciudad }}</span></div>
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Departamento</span> <span class="font-semibold text-sm break-all">{{ $student->Departamento ?: '—' }}</span></div>
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Teléfono</span> <span class="font-semibold text-sm break-all">{{ $student->numTelefonico }}</span></div>
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Teléfono adicional</span> <span class="font-semibold text-sm break-all">{{ $student->numTelefonicoUno ?: '—' }}</span></div>
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Teléfono adicional</span> <span class="font-semibold text-sm break-all">{{ $student->numTelefonicoDos ?: '—' }}</span></div>
-                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Localidad</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->localidad }}</span></div>
-                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Barrio</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->barrio }}</span></div>
-                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Dirección</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->direccionDeportista }}</span></div>
-                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Colegio</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->Colegio }}</span></div>
-                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Curso</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->Curso ?: '—' }}</span></div>
-                  <div class="col-span-2"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">EPS</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->EPS }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('City') }}</span> <span class="font-semibold text-sm break-all">{{ $student->Ciudad }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Department') }}</span> <span class="font-semibold text-sm break-all">{{ $student->Departamento ?: '—' }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Phone') }}</span> <span class="font-semibold text-sm break-all">{{ $student->numTelefonico }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Additional phone') }}</span> <span class="font-semibold text-sm break-all">{{ $student->numTelefonicoUno ?: '—' }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Additional phone') }}</span> <span class="font-semibold text-sm break-all">{{ $student->numTelefonicoDos ?: '—' }}</span></div>
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Locality') }}</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->localidad }}</span></div>
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Neighborhood') }}</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->barrio }}</span></div>
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Address') }}</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->direccionDeportista }}</span></div>
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('School') }}</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->Colegio }}</span></div>
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Grade') }}</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->Curso ?: '—' }}</span></div>
+                  <div class="col-span-2"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Health Insurance Provider') }}</span> <span class="font-semibold text-sm break-words whitespace-normal">{{ $student->EPS }}</span></div>
                 </div>
               </div>
             </div>
@@ -64,27 +64,27 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm mt-6">
               <div class="bg-gray-50 p-5 rounded-xl border border-gray-100">
                 <h4 class="font-bold text-club-primary mb-4 uppercase text-xs tracking-wider flex items-center">
-                  <i class="bi bi-person-heart mr-2"></i> Madre / acudiente
+                  <i class="bi bi-person-heart mr-2"></i> {{ __('Mother / guardian') }}
                 </h4>
                 <div class="grid grid-cols-2 gap-x-4 gap-y-3 text-gray-700">
-                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Nombre</span> <span class="font-semibold text-sm break-words">{{ $student->nombreMama ?: '—' }}</span></div>
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Documento</span> <span class="font-semibold text-sm break-all">{{ $student->documentoMama ?: '—' }}</span></div>
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Teléfono</span> <span class="font-semibold text-sm break-all">{{ $student->telefonoMama ?: '—' }}</span></div>
-                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Dirección</span> <span class="font-semibold text-sm break-words">{{ $student->direccionMama ?: '—' }}</span></div>
-                  <div class="col-span-2"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Correo</span> <span class="font-semibold text-sm break-words">{{ $student->correoMama ?: '—' }}</span></div>
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Name') }}</span> <span class="font-semibold text-sm break-words">{{ $student->nombreMama ?: '—' }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Document') }}</span> <span class="font-semibold text-sm break-all">{{ $student->documentoMama ?: '—' }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Phone') }}</span> <span class="font-semibold text-sm break-all">{{ $student->telefonoMama ?: '—' }}</span></div>
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Address') }}</span> <span class="font-semibold text-sm break-words">{{ $student->direccionMama ?: '—' }}</span></div>
+                  <div class="col-span-2"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Email') }}</span> <span class="font-semibold text-sm break-words">{{ $student->correoMama ?: '—' }}</span></div>
                 </div>
               </div>
 
               <div class="bg-gray-50 p-5 rounded-xl border border-gray-100">
                 <h4 class="font-bold text-club-primary mb-4 uppercase text-xs tracking-wider flex items-center">
-                  <i class="bi bi-person-heart mr-2"></i> Padre / acudiente
+                  <i class="bi bi-person-heart mr-2"></i> {{ __('Father / guardian') }}
                 </h4>
                 <div class="grid grid-cols-2 gap-x-4 gap-y-3 text-gray-700">
-                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Nombre</span> <span class="font-semibold text-sm break-words">{{ $student->nombrePapa ?: '—' }}</span></div>
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Documento</span> <span class="font-semibold text-sm break-all">{{ $student->documentoPapa ?: '—' }}</span></div>
-                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Teléfono</span> <span class="font-semibold text-sm break-all">{{ $student->telefonoPapa ?: '—' }}</span></div>
-                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Dirección</span> <span class="font-semibold text-sm break-words">{{ $student->direccionPapa ?: '—' }}</span></div>
-                  <div class="col-span-2"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">Correo</span> <span class="font-semibold text-sm break-words">{{ $student->correoPapa ?: '—' }}</span></div>
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Name') }}</span> <span class="font-semibold text-sm break-words">{{ $student->nombrePapa ?: '—' }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Document') }}</span> <span class="font-semibold text-sm break-all">{{ $student->documentoPapa ?: '—' }}</span></div>
+                  <div class="border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Phone') }}</span> <span class="font-semibold text-sm break-all">{{ $student->telefonoPapa ?: '—' }}</span></div>
+                  <div class="col-span-2 border-b border-gray-200/50 pb-1"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Address') }}</span> <span class="font-semibold text-sm break-words">{{ $student->direccionPapa ?: '—' }}</span></div>
+                  <div class="col-span-2"><span class="block text-[10px] font-bold text-gray-400 uppercase tracking-tight">{{ __('Email') }}</span> <span class="font-semibold text-sm break-words">{{ $student->correoPapa ?: '—' }}</span></div>
                 </div>
               </div>
             </div>
@@ -115,11 +115,11 @@
             </div>
             <div class="mt-3 w-0 min-w-0 flex-1 text-center sm:mt-0 sm:ml-4 sm:text-left">
               <h3 class="text-lg leading-6 font-bold text-gray-900" id="modal-title">
-                Desactivar deportista
+                {{ __('Deactivate athlete') }}
               </h3>
               <div class="mt-2 w-full min-w-0">
                 <p class="w-full min-w-0 whitespace-normal text-sm text-gray-500 break-words" style="overflow-wrap: anywhere;">
-                  ¿Estás seguro de desactivar a <strong class="block break-words text-gray-900">{{ Str::upper($student->nomDeportista) }}</strong>? El registro y su historial se conservarán y podrás reactivarlo después.
+                  {{ __('Are you sure you want to deactivate') }} <strong class="block break-words text-gray-900">{{ Str::upper($student->nomDeportista) }}</strong>? {{ __('The record and its history will be kept, and you can reactivate it later.') }}
                 </p>
               </div>
             </div>
@@ -130,11 +130,11 @@
             @csrf
             @method('delete')
             <button type="submit" class="w-full inline-flex justify-center rounded-lg border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm transition-colors">
-              Desactivar deportista
+              {{ __('Deactivate athlete') }}
             </button>
           </form>
           <button @click="deleteModal = false" type="button" class="mt-3 w-full inline-flex justify-center rounded-lg border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-colors">
-            Cancelar
+            {{ __('Cancel') }}
           </button>
         </div>
       </div>

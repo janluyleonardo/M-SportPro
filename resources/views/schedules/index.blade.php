@@ -7,7 +7,7 @@
                 </div>
                 <div>
                     <h2 class="font-bold text-2xl text-gray-900 leading-tight tracking-tight">
-                        {{ __('Programación de Clases') }}
+                        {{ __('Class scheduling') }}
                     </h2>
                     <p class="text-[10px] font-black text-club-primary uppercase tracking-widest mt-1">
                         {{ $startOfWeek->isoFormat('D [de] MMMM') }} - {{ $endOfWeek->isoFormat('D [de] MMMM, YYYY') }}
@@ -19,7 +19,7 @@
                 <!-- Filtro de Semana -->
                 <div class="flex items-center space-x-2 bg-white rounded-2xl p-1 shadow-sm border border-gray-100">
                     <a href="{{ route('schedules.index', ['date' => $startOfWeek->copy()->subWeek()->toDateString()]) }}"
-                       class="p-2 hover:bg-gray-50 rounded-xl transition-colors text-gray-400" title="Semana Anterior">
+                       class="p-2 hover:bg-gray-50 rounded-xl transition-colors text-gray-400" title="{{ __('Previous week') }}">
                         <i class="bi bi-chevron-left"></i>
                     </a>
                     <form action="{{ route('schedules.index') }}" method="GET" class="flex items-center">
@@ -28,7 +28,7 @@
                                class="border-none bg-transparent font-bold text-[10px] text-gray-600 focus:ring-0 cursor-pointer uppercase tracking-widest">
                     </form>
                     <a href="{{ route('schedules.index', ['date' => $startOfWeek->copy()->addWeek()->toDateString()]) }}"
-                       class="p-2 hover:bg-gray-50 rounded-xl transition-colors text-gray-400" title="Siguiente Semana">
+                       class="p-2 hover:bg-gray-50 rounded-xl transition-colors text-gray-400" title="{{ __('Next week') }}">
                         <i class="bi bi-chevron-right"></i>
                     </a>
                 </div>
@@ -37,12 +37,12 @@
                     <button type="button" id="merge-schedules-button" disabled
                         onclick="window.dispatchEvent(new CustomEvent('open-merge-schedules', { detail: { ids: Array.from(document.querySelectorAll('.merge-schedule-checkbox:checked')).map(function (checkbox) { return checkbox.value; }) } })); window.dispatchEvent(new CustomEvent('open-modal', { detail: 'merge-schedules' }));"
                         class="inline-flex items-center px-6 py-3 bg-amber-500 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-amber-600 transition-all shadow-lg shadow-amber-100 disabled:opacity-40 disabled:cursor-not-allowed">
-                        <i class="bi bi-link-45deg mr-2"></i> Unir clases
+                        <i class="bi bi-link-45deg mr-2"></i> {{ __('Merge classes') }}
                     </button>
                     <button
                         onclick="window.dispatchEvent(new CustomEvent('open-modal', { detail: 'add-schedule' }))"
                         class="inline-flex items-center px-6 py-3 bg-club-primary text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:opacity-90 transition-all shadow-lg shadow-indigo-100">
-                        <i class="bi bi-plus-lg mr-2"></i> Programar
+                        <i class="bi bi-plus-lg mr-2"></i> {{ __('Schedule a class') }}
                     </button>
                 @endrole
             </div>
@@ -68,14 +68,22 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-8">
 
             @php
-                $days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+                $days = [
+                    'Monday' => 'Lunes',
+                    'Tuesday' => 'Martes',
+                    'Wednesday' => 'Miércoles',
+                    'Thursday' => 'Jueves',
+                    'Friday' => 'Viernes',
+                    'Saturday' => 'Sábado',
+                    'Sunday' => 'Domingo',
+                ];
             @endphp
 
             <div class="grid grid-cols-1 md:grid-cols-7 gap-4">
-                @foreach($days as $day)
+                @foreach($days as $dayTranslationKey => $day)
                     <div class="space-y-4">
                         <div class="bg-club-primary text-white p-4 rounded-2xl text-center text-[10px] font-black uppercase tracking-[0.2em] shadow-sm border-b-4 border-club-secondary">
-                            {{ $day }}
+                            {{ __($dayTranslationKey) }}
                         </div>
 
                         <div class="space-y-3">
@@ -87,10 +95,10 @@
                                         <label class="absolute top-3 left-3 z-10 flex items-center gap-1.5 text-[8px] font-black text-gray-400 uppercase tracking-widest cursor-pointer">
                                             <input type="checkbox" value="{{ $schedule->id }}" class="merge-schedule-checkbox rounded border-gray-300 text-club-primary focus:ring-club-primary"
                                                 onchange="document.getElementById('merge-schedules-button').disabled = document.querySelectorAll('.merge-schedule-checkbox:checked').length < 2">
-                                            Seleccionar
+                                            {{ __('Select') }}
                                         </label>
                                     @endrole
-                                    <div class="text-[10px] font-black text-club-primary uppercase mb-1 pr-2">Categoría: {{ $schedule->category }}</div>
+                                    <div class="text-[10px] font-black text-club-primary uppercase mb-1 pr-2">{{ __('Category:') }} {{ $schedule->category }}</div>
                                     <div class="text-sm font-bold text-gray-900">{{ date('g:i A', strtotime($schedule->start_time)) }}</div>
                                     <div class="text-[10px] text-gray-400 font-bold mt-1">
                                         <i class="bi bi-person-fill mr-1 text-club-secondary"></i> {{ $schedule->teacher->name }}
@@ -104,7 +112,7 @@
                                     @role('Admin|SubAdmin')
                                         @if($schedule->attendances_exists)
                                             <div class="mt-2 flex items-center text-[8px] font-black text-green-600 bg-green-50 px-2 py-1 rounded-lg border border-green-100 uppercase tracking-widest">
-                                                <i class="bi bi-check-all text-sm mr-1"></i> Asistencia Tomada
+                                                <i class="bi bi-check-all text-sm mr-1"></i> {{ __('Attendance taken') }}
                                             </div>
                                         @endif
                                     @endrole
@@ -136,7 +144,7 @@
 
                                             @role('Admin')
                                                 <form action="{{ route('schedules.destroy', $schedule) }}" method="POST"
-                                                      onsubmit="event.preventDefault(); confirmAction(this, 'Eliminar horario', '¿Deseas eliminar esta clase programada?');">
+                                                      onsubmit="event.preventDefault(); confirmAction(this, @js(__('Delete schedule')), @js(__('Do you want to delete this scheduled class?')));">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="text-red-400 hover:text-red-600 transition-colors">
@@ -149,7 +157,7 @@
                                 </div>
                             @empty
                                 <div class="py-4 text-center text-[10px] text-gray-300 italic border-2 border-dashed border-gray-50 rounded-2xl">
-                                    Sin clases
+                                    {{ __('No classes') }}
                                 </div>
                             @endforelse
                         </div>
@@ -162,9 +170,9 @@
         <x-modal name="merge-schedules" focusable>
             <div class="p-8">
                 <h2 class="text-2xl font-black text-gray-900 mb-2 flex items-center">
-                    <i class="bi bi-link-45deg text-amber-500 mr-3"></i> Unir Clases
+                    <i class="bi bi-link-45deg text-amber-500 mr-3"></i> {{ __('Merge classes') }}
                 </h2>
-                <p class="text-xs text-gray-500 mb-8">Las clases seleccionadas quedarán desactivadas y se creará una nueva sesión conjunta.</p>
+                <p class="text-xs text-gray-500 mb-8">{{ __('The selected classes will be deactivated and a new joint session will be created.') }}</p>
 
                 <form action="{{ route('schedules.merge') }}" method="POST" class="space-y-6"
                     x-data="{ loading: false }" @submit="loading = true">
@@ -174,14 +182,14 @@
                     </template>
 
                     <div class="bg-amber-50 border border-amber-100 rounded-2xl p-4">
-                        <p class="text-[10px] font-black text-amber-700 uppercase tracking-widest mb-2">Clases seleccionadas</p>
-                        <p class="text-sm font-bold text-gray-700"><span x-text="selectedSchedules.length"></span> clases serán unificadas</p>
+                        <p class="text-[10px] font-black text-amber-700 uppercase tracking-widest mb-2">{{ __('Selected classes') }}</p>
+                        <p class="text-sm font-bold text-gray-700"><span x-text="selectedSchedules.length"></span> {{ __('classes will be merged') }}</p>
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Profesor asignado</label>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('Assigned teacher') }}</label>
                         <select name="user_id" x-model="mergeTeacher" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700" required>
-                            <option value="">Seleccione el profesor...</option>
+                            <option value="">{{ __('Select a teacher...') }}</option>
                             @foreach($teachers as $teacher)
                                 <option value="{{ $teacher->id }}">{{ $teacher->name }}</option>
                             @endforeach
@@ -189,9 +197,9 @@
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Cancha / Ubicación</label>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('Court / Location') }}</label>
                         <select name="location" x-model="mergeLocation" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700">
-                            <option value="">-- Sin asignar --</option>
+                            <option value="">-- {{ __('Unassigned') }} --</option>
                             @foreach($locations as $loc)
                                 <option value="{{ $loc->name }}">{{ $loc->name }}</option>
                             @endforeach
@@ -199,16 +207,16 @@
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Motivo de la unión <span class="text-red-500">*</span></label>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('Reason for merging') }} <span class="text-red-500">*</span></label>
                         <textarea name="observations" x-model="mergeObservations" rows="3" minlength="5" maxlength="1000" required
-                            placeholder="Ej: Se unifican por no alcanzar el mínimo de 12 jugadores..."
+                            placeholder="{{ __('Example: Classes are being merged because they do not meet the minimum of 12 players...') }}"
                             class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700 focus:ring-amber-400 focus:border-amber-400"></textarea>
                     </div>
 
                     <div class="flex items-center justify-end gap-3 mt-10">
                         <button type="button" @click="$dispatch('close-modal', 'merge-schedules'); loading = false"
                             :disabled="loading" class="px-8 py-3 bg-gray-100 text-gray-500 rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-gray-200 transition-all disabled:opacity-50">
-                            Cancelar
+                            {{ __('Cancel') }}
                         </button>
                         <button type="submit" :disabled="loading || selectedSchedules.length < 2"
                             class="inline-flex items-center gap-2 px-10 py-4 bg-amber-500 text-white rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-amber-600 transition-all shadow-lg shadow-amber-100 disabled:opacity-70 disabled:cursor-not-allowed">
@@ -216,7 +224,7 @@
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 5.373 0 0 0 12h4z"></path>
                             </svg>
-                            Unir clases
+                            {{ __('Merge classes') }}
                         </button>
                     </div>
                 </form>
@@ -227,7 +235,7 @@
         <x-modal name="add-schedule" focusable>
             <div class="p-8">
                 <h2 class="text-2xl font-black text-gray-900 mb-8 flex items-center">
-                    <i class="bi bi-calendar-plus text-club-primary mr-3"></i> Nueva Programación
+                    <i class="bi bi-calendar-plus text-club-primary mr-3"></i> {{ __('New schedule') }}
                 </h2>
 
                 <form action="{{ route('schedules.store') }}" method="POST" class="space-y-6"
@@ -235,9 +243,9 @@
                     @csrf
                     @if(auth()->user()->is_super_admin && $clubs->isNotEmpty())
                     <div class="mb-4">
-                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Club</label>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('Club') }}</label>
                         <select name="club_id" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700" required>
-                            <option value="">Seleccione el Club...</option>
+                            <option value="">{{ __('Select the club...') }}</option>
                             @foreach($clubs as $club)
                                 <option value="{{ $club->id }}">{{ $club->name }}</option>
                             @endforeach
@@ -246,26 +254,26 @@
                     @endif
                     <div class="grid grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Fecha de la Clase</label>
+                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('Class date') }}</label>
                             <input type="date" name="date" value="{{ $selectedDate }}" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700" required>
                         </div>
-                        <x-category-select :categories="$categories" name="category" label="Categoría" required="true" />
+                        <x-category-select :categories="$categories" name="category" :label="__('Category')" required="true" />
                     </div>
 
                     <div class="grid grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Hora Inicio</label>
+                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('Start time') }}</label>
                             <input type="time" name="start_time" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold" required>
                         </div>
                         <div>
-                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Hora Fin</label>
+                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('End time') }}</label>
                             <input type="time" name="end_time" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold" required>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Profesor Asignado</label>
+                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('Assigned teacher') }}</label>
                             <select name="user_id" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700" required>
                                 @foreach($teachers as $teacher)
                                     <option value="{{ $teacher->id }}">{{ $teacher->name }}</option>
@@ -274,10 +282,10 @@
                         </div>
                         <div>
                             <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">
-                                <i class="bi bi-geo-alt-fill mr-1 text-club-primary"></i> Cancha / Ubicación
+                                <i class="bi bi-geo-alt-fill mr-1 text-club-primary"></i> {{ __('Court / Location') }}
                             </label>
                             <select name="location" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700">
-                                <option value="">-- Sin asignar --</option>
+                                <option value="">-- {{ __('Unassigned') }} --</option>
                                 @foreach($locations as $loc)
                                     <option value="{{ $loc->name }}">{{ $loc->name }}</option>
                                 @endforeach
@@ -286,8 +294,8 @@
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Observaciones</label>
-                        <textarea name="observations" rows="2" placeholder="Motivo de la programación o notas adicionales..." class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700 focus:ring-club-primary focus:border-club-primary"></textarea>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('Observations') }}</label>
+                        <textarea name="observations" rows="2" placeholder="{{ __('Reason for scheduling or additional notes...') }}" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700 focus:ring-club-primary focus:border-club-primary"></textarea>
                     </div>
 
                     <div class="flex items-center justify-end gap-3 mt-10">
@@ -295,7 +303,7 @@
                                 :disabled="loading"
                                 onclick="window.dispatchEvent(new CustomEvent('close-modal', { detail: 'add-schedule' }))"
                                 class="px-8 py-3 bg-gray-100 text-gray-500 rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-gray-200 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-                            Cancelar
+                            {{ __('Cancel') }}
                         </button>
                         <button type="submit"
                                 :disabled="loading"
@@ -305,7 +313,7 @@
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                             </svg>
                             <i x-show="!loading" class="bi bi-floppy-fill"></i>
-                            <span x-text="loading ? 'Guardando...' : 'Guardar Horario'"></span>
+                            <span x-text="loading ? @js(__('Saving...')) : @js(__('Save schedule'))"></span>
                         </button>
                     </div>
                 </form>
@@ -316,7 +324,7 @@
         <x-modal name="edit-schedule" focusable>
             <div class="p-8">
                 <h2 class="text-2xl font-black text-gray-900 mb-8 flex items-center">
-                    <i class="bi bi-pencil-square text-blue-500 mr-3"></i> Editar Programación
+                    <i class="bi bi-pencil-square text-blue-500 mr-3"></i> {{ __('Edit schedule') }}
                 </h2>
 
                 <form :action="editUrl" method="POST" class="space-y-6"
@@ -325,9 +333,9 @@
                     @method('PUT')
                     @if(auth()->user()->is_super_admin && $clubs->isNotEmpty())
                     <div class="mb-4">
-                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Club</label>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('Club') }}</label>
                         <select name="club_id" x-model="editClubId" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700" required>
-                            <option value="">Seleccione el Club...</option>
+                            <option value="">{{ __('Select the club...') }}</option>
                             @foreach($clubs as $club)
                                 <option value="{{ $club->id }}">{{ $club->name }}</option>
                             @endforeach
@@ -336,26 +344,26 @@
                     @endif
                     <div class="grid grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Fecha de la Clase</label>
+                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('Class date') }}</label>
                             <input type="date" name="date" x-model="editDate" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700" required>
                         </div>
-                        <x-category-select :categories="$categories" name="category" label="Categoría" required="true" modelName="editCategory" inputClass="focus:ring-blue-500 focus:border-blue-500" hoverBgClass="hover:bg-blue-50 hover:text-blue-500" selectedBgClass="bg-blue-50 text-blue-500" />
+                        <x-category-select :categories="$categories" name="category" :label="__('Category')" required="true" modelName="editCategory" inputClass="focus:ring-blue-500 focus:border-blue-500" hoverBgClass="hover:bg-blue-50 hover:text-blue-500" selectedBgClass="bg-blue-50 text-blue-500" />
                     </div>
 
                     <div class="grid grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Hora Inicio</label>
+                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('Start time') }}</label>
                             <input type="time" name="start_time" x-model="editStart" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold" required>
                         </div>
                         <div>
-                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Hora Fin</label>
+                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('End time') }}</label>
                             <input type="time" name="end_time" x-model="editEnd" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold" required>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Profesor Asignado</label>
+                            <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('Assigned teacher') }}</label>
                             <select name="user_id" x-model="editTeacher" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700" required>
                                 @foreach($teachers as $teacher)
                                     <option value="{{ $teacher->id }}">{{ $teacher->name }}</option>
@@ -364,10 +372,10 @@
                         </div>
                         <div>
                             <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">
-                                <i class="bi bi-geo-alt-fill mr-1 text-club-primary"></i> Cancha / Ubicación
+                                <i class="bi bi-geo-alt-fill mr-1 text-club-primary"></i> {{ __('Court / Location') }}
                             </label>
                             <select name="location" x-model="editLocation" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700">
-                                <option value="">-- Sin asignar --</option>
+                                <option value="">-- {{ __('Unassigned') }} --</option>
                                 @foreach($locations as $loc)
                                     <option value="{{ $loc->name }}">{{ $loc->name }}</option>
                                 @endforeach
@@ -376,8 +384,8 @@
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Observaciones / Motivo del cambio</label>
-                        <textarea name="observations" x-model="editObservations" rows="2" placeholder="¿Por qué se reasigna o edita esta clase?..." class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700 focus:ring-blue-500 focus:border-blue-500" required></textarea>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">{{ __('Observations / Reason for change') }}</label>
+                        <textarea name="observations" x-model="editObservations" rows="2" placeholder="{{ __('Why is this class being reassigned or edited?') }}" class="w-full border-gray-100 bg-gray-50 rounded-2xl p-3 font-bold text-gray-700 focus:ring-blue-500 focus:border-blue-500" required></textarea>
                     </div>
 
                     <div class="flex items-center justify-end gap-3 mt-10">
@@ -385,7 +393,7 @@
                                 :disabled="loading"
                                 onclick="window.dispatchEvent(new CustomEvent('close-modal', { detail: 'edit-schedule' }))"
                                 class="px-8 py-3 bg-gray-100 text-gray-500 rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-gray-200 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-                            Cancelar
+                            {{ __('Cancel') }}
                         </button>
                         <button type="submit"
                                 :disabled="loading"
@@ -395,7 +403,7 @@
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                             </svg>
                             <i x-show="!loading" class="bi bi-floppy-fill"></i>
-                            <span x-text="loading ? 'Actualizando...' : 'Actualizar Horario'"></span>
+                            <span x-text="loading ? @js(__('Updating...')) : @js(__('Update schedule'))"></span>
                         </button>
                     </div>
                 </form>

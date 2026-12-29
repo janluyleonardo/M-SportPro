@@ -2,8 +2,8 @@
     'categories' => [],
     'name' => 'category',
     'value' => '',
-    'placeholder' => 'Buscar o elegir categoría...',
-    'label' => 'Categoría',
+    'placeholder' => __('Search or choose a category...'),
+    'label' => __('Category'),
     'required' => false,
     'inputClass' => 'focus:ring-club-primary focus:border-club-primary',
     'hoverBgClass' => 'hover:bg-club-primary/10 hover:text-club-primary',
@@ -83,6 +83,6 @@
         class="absolute z-50 mt-1 w-full bg-white border border-gray-100 rounded-2xl shadow-lg px-4 py-3 text-xs text-gray-400 italic"
         style="display: none;"
     >
-        No hay categorías que coincidan. Se usará "<span class="font-bold text-gray-600" x-text="search"></span>".
+        {{ __('No categories match. It will be used') }} "<span class="font-bold text-gray-600" x-text="search"></span>".
     </div>
 </div>

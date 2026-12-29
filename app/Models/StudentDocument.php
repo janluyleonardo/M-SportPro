@@ -8,18 +8,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class StudentDocument extends Model
 {
     public const TYPES = [
-        'registro_civil' => 'Registro civil',
-        'consentimiento_informado' => 'Consentimiento informado',
-        'recibo_servicio_publico' => 'Recibo de servicio público',
-        'certificado_eps' => 'Certificado de EPS',
-        'documento_acudiente' => 'Documento del acudiente',
-        'otro' => 'Otro',
+        'registro_civil' => 'Civil registry',
+        'consentimiento_informado' => 'Informed consent',
+        'recibo_servicio_publico' => 'Utility bill',
+        'certificado_eps' => 'Health insurance certificate',
+        'documento_acudiente' => 'Guardian identification document',
+        'otro' => 'Other',
     ];
 
     public const STATUSES = [
-        'pending' => 'Pendiente',
-        'approved' => 'Aprobado',
-        'rejected' => 'Rechazado',
+        'pending' => 'Pending',
+        'approved' => 'Approved',
+        'rejected' => 'Rejected',
     ];
 
     protected $fillable = [
@@ -59,11 +59,11 @@ class StudentDocument extends Model
 
     public function getDocumentTypeLabelAttribute(): string
     {
-        return self::TYPES[$this->document_type] ?? $this->document_type;
+        return __(self::TYPES[$this->document_type] ?? $this->document_type);
     }
 
     public function getStatusLabelAttribute(): string
     {
-        return self::STATUSES[$this->status] ?? $this->status;
+        return __(self::STATUSES[$this->status] ?? $this->status);
     }
 }

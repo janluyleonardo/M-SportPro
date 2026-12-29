@@ -1,46 +1,46 @@
 <table class="table table-striped">
   <thead>
       <tr>
-          <th scope="col"><b>ID</b></th>
-          <th scope="col"><b>Categoría</b></th>
-          <th scope="col"><b>Número deportivo</b></th>
-          <th scope="col"><b>Fecha Inscripción</b></th>
-          <th scope="col"><b>Nombre Deportista</b></th>
-          <th scope="col"><b>Estado</b></th>
-          <th scope="col"><b>Documento</b></th>
-          <th scope="col"><b>Género</b></th>
-          <th scope="col"><b>Peso</b></th>
-          <th scope="col"><b>Estatura</b></th>
-          <th scope="col"><b>RH</b></th>
-          <th scope="col"><b>Fecha Nacimiento</b></th>
-          <th scope="col"><b>Ciudad</b></th>
-          <th scope="col"><b>Departamento</b></th>
-          <th scope="col"><b>EPS</b></th>
-          <th scope="col"><b>Colegio</b></th>
-          <th scope="col"><b>Curso</b></th>
-          <th scope="col"><b>Teléfono</b></th>
-          <th scope="col"><b>Teléfono 1</b></th>
-          <th scope="col"><b>Teléfono 2</b></th>
-          <th scope="col"><b>Dirección</b></th>
-          <th scope="col"><b>Barrio</b></th>
-          <th scope="col"><b>Localidad</b></th>
-          <th scope="col"><b>Nombre Mamá</b></th>
-          <th scope="col"><b>Documento Mamá</b></th>
-          <th scope="col"><b>Teléfono Mamá</b></th>
-          <th scope="col"><b>Dirección Mamá</b></th>
-          <th scope="col"><b>Correo Mamá</b></th>
-          <th scope="col"><b>Nombre Papá</b></th>
-          <th scope="col"><b>Documento Papá</b></th>
-          <th scope="col"><b>Teléfono Papá</b></th>
-          <th scope="col"><b>Dirección Papá</b></th>
-          <th scope="col"><b>Correo Papá</b></th>
-          <th scope="col"><b>Enfermedades</b></th>
-          <th scope="col"><b>Medicamento</b></th>
-          <th scope="col"><b>Lesión</b></th>
-          <th scope="col"><b>Cirugía</b></th>
-          <th scope="col"><b>Impedimento</b></th>
-          <th scope="col"><b>Lesión O.M.</b></th>
-          <th scope="col"><b>Saldo</b></th>
+          <th scope="col"><b>{{ __('Record ID') }}</b></th>
+          <th scope="col"><b>{{ __('Category') }}</b></th>
+          <th scope="col"><b>{{ __('Sport number') }}</b></th>
+          <th scope="col"><b>{{ __('Enrollment Date') }}</b></th>
+          <th scope="col"><b>{{ __('Athlete name') }}</b></th>
+          <th scope="col"><b>{{ __('Status') }}</b></th>
+          <th scope="col"><b>{{ __('Document Number') }}</b></th>
+          <th scope="col"><b>{{ __('Gender') }}</b></th>
+          <th scope="col"><b>{{ __('Weight') }}</b></th>
+          <th scope="col"><b>{{ __('Athlete height') }}</b></th>
+          <th scope="col"><b>{{ __('Blood type (RH)') }}</b></th>
+          <th scope="col"><b>{{ __('Birth date') }}</b></th>
+          <th scope="col"><b>{{ __('City') }}</b></th>
+          <th scope="col"><b>{{ __('Department') }}</b></th>
+          <th scope="col"><b>{{ __('Health Insurance Provider') }}</b></th>
+          <th scope="col"><b>{{ __('School') }}</b></th>
+          <th scope="col"><b>{{ __('Grade') }}</b></th>
+          <th scope="col"><b>{{ __('Phone') }}</b></th>
+          <th scope="col"><b>{{ __('Additional Phone 1') }}</b></th>
+          <th scope="col"><b>{{ __('Additional Phone 2') }}</b></th>
+          <th scope="col"><b>{{ __('Address') }}</b></th>
+          <th scope="col"><b>{{ __('Neighborhood') }}</b></th>
+          <th scope="col"><b>{{ __('Locality') }}</b></th>
+          <th scope="col"><b>{{ __("Mother's Name") }}</b></th>
+          <th scope="col"><b>{{ __("Mother's ID Number") }}</b></th>
+          <th scope="col"><b>{{ __("Mother's Phone Number") }}</b></th>
+          <th scope="col"><b>{{ __("Mother's Address") }}</b></th>
+          <th scope="col"><b>{{ __("Mother's Email") }}</b></th>
+          <th scope="col"><b>{{ __("Father's Name") }}</b></th>
+          <th scope="col"><b>{{ __("Father's ID Number") }}</b></th>
+          <th scope="col"><b>{{ __("Father's Phone Number") }}</b></th>
+          <th scope="col"><b>{{ __("Father's Address") }}</b></th>
+          <th scope="col"><b>{{ __("Father's Email") }}</b></th>
+          <th scope="col"><b>{{ __('Medical conditions') }}</b></th>
+          <th scope="col"><b>{{ __('Medication') }}</b></th>
+          <th scope="col"><b>{{ __('Injury') }}</b></th>
+          <th scope="col"><b>{{ __('Surgery') }}</b></th>
+          <th scope="col"><b>{{ __('Physical impediment') }}</b></th>
+          <th scope="col"><b>{{ __('Musculoskeletal injury') }}</b></th>
+          <th scope="col"><b>{{ __('Balance') }}</b></th>
       </tr>
   </thead>
   <tbody>
@@ -51,7 +51,7 @@
           <td>{{ $Student->numero_deportivo }}</td>
           <td>{{ $Student->fechaInscripcion }}</td>
           <td>{{ $Student->nomDeportista }}</td>
-          <td>{{ $Student->activo ? 'Activo' : 'Inactivo' }}</td>
+          <td>{{ $Student->activo ? __('Active status') : __('Inactive status') }}</td>
           <td>{{ $Student->numDocumento }}</td>
           <td>{{ $Student->genero }}</td>
           <td>{{ $Student->PesoDeportista }}</td>

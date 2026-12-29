@@ -39,7 +39,7 @@ class StudentDocumentController extends Controller
         $this->persistUpload($request, $student, $validated, 'pending', null);
 
         return redirect()->route('my-student.documents.index')
-            ->with('success', 'Documento cargado. Quedó pendiente de revisión.');
+            ->with('success', __('Document uploaded. It is pending review.'));
     }
 
     public function storeForStaff(Request $request, Student $student): RedirectResponse
@@ -82,7 +82,7 @@ class StudentDocumentController extends Controller
                 'max:2000',
             ],
         ], [
-            'review_note.required' => 'Indica el motivo del rechazo.',
+            'review_note.required' => __('Please provide a reason for rejection.'),
         ]);
 
         $document->update([
@@ -93,7 +93,7 @@ class StudentDocumentController extends Controller
         ]);
 
         return redirect()->route('student-documents.pending')
-            ->with('success', 'La revisión del documento fue guardada.');
+            ->with('success', __('Document review saved.'));
     }
 
     public function download(StudentDocument $document)

@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Documentos pendientes de revisión</h2>
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ __('Pending document review') }}</h2>
     </x-slot>
 
     <div class="py-6" x-data="{ showRejectModal: false, rejectUrl: '' }" @keydown.escape.window="showRejectModal = false">
@@ -23,12 +23,12 @@
                     <table class="min-w-full divide-y divide-gray-200 text-sm">
                         <thead class="bg-gray-50 text-left">
                             <tr>
-                                <th class="px-4 py-3 font-medium">Deportista</th>
-                                <th class="px-4 py-3 font-medium">Documento</th>
-                                <th class="px-4 py-3 font-medium">Archivo</th>
-                                <th class="px-4 py-3 font-medium">Cargado por</th>
-                                <th class="px-4 py-3 font-medium">Fecha</th>
-                                <th class="px-4 py-3 font-medium">Revisión</th>
+                                <th class="px-4 py-3 font-medium">{{ __('Athlete') }}</th>
+                                <th class="px-4 py-3 font-medium">{{ __('Document') }}</th>
+                                <th class="px-4 py-3 font-medium">{{ __('File') }}</th>
+                                <th class="px-4 py-3 font-medium">{{ __('Uploaded by') }}</th>
+                                <th class="px-4 py-3 font-medium">{{ __('Date') }}</th>
+                                <th class="px-4 py-3 font-medium">{{ __('Review') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
@@ -45,18 +45,18 @@
                                                 @csrf
                                                 @method('PATCH')
                                                 <input type="hidden" name="status" value="approved">
-                                                <button class="rounded-xl bg-green-600 px-4 py-2 font-bold text-white transition hover:bg-green-700" type="submit">Aprobar</button>
+                                                <button class="rounded-xl bg-green-600 px-4 py-2 font-bold text-white transition hover:bg-green-700" type="submit">{{ __('Approve') }}</button>
                                             </form>
                                             <button type="button"
                                                 @click="rejectUrl = '{{ route('student-documents.review', $document) }}'; showRejectModal = true; $nextTick(() => { $refs.reviewNote.value = ''; $refs.reviewNote.focus() })"
                                                 class="rounded-xl border border-red-100 bg-red-50 px-4 py-2 font-bold text-red-700 transition hover:bg-red-100">
-                                                Rechazar
+                                                {{ __('Reject') }}
                                             </button>
                                         </div>
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="6" class="px-4 py-8 text-center text-gray-500">No hay documentos pendientes de revisión.</td></tr>
+                                <tr><td colspan="6" class="px-4 py-8 text-center text-gray-500">{{ __('No documents are pending review.') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -74,7 +74,7 @@
                             <i class="bi bi-file-earmark-x text-xl"></i>
                         </span>
                         <div>
-                            <h3 id="reject-document-title" class="text-lg font-black text-gray-900"></h3>
+                            <h3 id="reject-document-title" class="text-lg font-black text-gray-900">{{ __('Reject Document') }}</h3>
                             <p class="mt-1 text-sm text-gray-500">{{ __('Please provide a reason for the rejection so the parent can correct it and upload it again.') }}</p>
                         </div>
                     </div>
@@ -85,18 +85,18 @@
                         <input type="hidden" name="status" value="rejected">
                         <label for="review_note" class="mb-2 block text-sm font-bold text-gray-700">{{ __('Reject reason') }}</label>
                         <textarea id="review_note" x-ref="reviewNote" name="review_note" rows="4" maxlength="2000" required
-                            placeholder="Escribe qué debe corregir el padre..."
+                            placeholder="{{ __('Write what the parent needs to correct...') }}"
                             class="block w-full rounded-xl border-gray-300 text-sm shadow-sm focus:border-club-primary focus:ring-club-primary"></textarea>
 
                         <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                             <button type="button" @click="showRejectModal = false"
                                 class="rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-sm font-bold text-gray-700 transition hover:bg-gray-50">
-                                Cancelar
+                                {{ __('Cancel') }}
                             </button>
                             <button type="submit"
                                 class="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-black text-white transition hover:bg-red-700">
                                 <i class="bi bi-x-circle"></i>
-                                Confirmar rechazo
+                                {{ __('Confirm rejection') }}
                             </button>
                         </div>
                     </form>

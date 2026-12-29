@@ -3,14 +3,14 @@
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <a href="{{ route('psychological-followups.index') }}" class="text-sm font-bold text-club-primary hover:underline">
-                    <i class="bi bi-arrow-left mr-1"></i> Deportistas
+                    <i class="bi bi-arrow-left mr-1"></i> {{ __('Athletes') }}
                 </a>
                 <h2 class="mt-2 text-xl font-black text-gray-900">{{ $student->nomDeportista }}</h2>
                 <p class="mt-1 text-sm text-gray-500">{{ $student->Categoria }} · Documento {{ $student->numDocumento }}</p>
             </div>
             <a href="{{ route('psychological-followups.create', ['student_id' => $student->id]) }}"
                class="inline-flex items-center justify-center gap-2 rounded-xl bg-club-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:opacity-90">
-                <i class="bi bi-plus-lg"></i> Nueva evaluación
+                <i class="bi bi-plus-lg"></i> {{ __('New evaluation') }}
             </a>
         </div>
     </x-slot>
@@ -24,26 +24,26 @@
             @if(!$latestEvaluation)
                 <section class="rounded-2xl border border-dashed border-blue-200 bg-blue-50 p-8 text-center">
                     <i class="bi bi-clipboard2-heart text-4xl text-club-primary"></i>
-                    <h3 class="mt-3 font-black text-gray-900">Aún no hay evaluaciones</h3>
-                    <p class="mt-1 text-sm text-gray-600">Registra la primera evaluación para comenzar el seguimiento.</p>
-                    <a href="{{ route('psychological-followups.create', ['student_id' => $student->id]) }}" class="mt-4 inline-flex rounded-xl bg-club-primary px-4 py-2.5 text-sm font-bold text-white">Crear evaluación</a>
+                    <h3 class="mt-3 font-black text-gray-900">{{ __('No evaluations yet') }}</h3>
+                    <p class="mt-1 text-sm text-gray-600">{{ __('Record the first evaluation to begin follow-up.') }}</p>
+                    <a href="{{ route('psychological-followups.create', ['student_id' => $student->id]) }}" class="mt-4 inline-flex rounded-xl bg-club-primary px-4 py-2.5 text-sm font-bold text-white">{{ __('Create evaluation') }}</a>
                 </section>
             @else
                 <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-                        <p class="text-xs font-bold uppercase tracking-wide text-gray-400">Última evaluación</p>
+                        <p class="text-xs font-bold uppercase tracking-wide text-gray-400">{{ __('Latest evaluation') }}</p>
                         <p class="mt-2 text-xl font-black text-gray-900">{{ $latestEvaluation->evaluated_on->format('d/m/Y') }}</p>
                     </div>
                     <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-                        <p class="text-xs font-bold uppercase tracking-wide text-gray-400">Promedio general</p>
+                        <p class="text-xs font-bold uppercase tracking-wide text-gray-400">{{ __('Overall average') }}</p>
                         <p class="mt-2 text-3xl font-black text-club-primary">{{ number_format((float) $latestEvaluation->items->avg('rating'), 1) }} <span class="text-base text-gray-400">/ 5</span></p>
                     </div>
                     <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-                        <p class="text-xs font-bold uppercase tracking-wide text-gray-400">Evaluado por</p>
+                        <p class="text-xs font-bold uppercase tracking-wide text-gray-400">{{ __('Evaluated by') }}</p>
                         <p class="mt-2 truncate text-lg font-black text-gray-900">{{ $latestEvaluation->evaluator_name }}</p>
                     </div>
                     <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-                        <p class="text-xs font-bold uppercase tracking-wide text-gray-400">Evaluaciones registradas</p>
+                        <p class="text-xs font-bold uppercase tracking-wide text-gray-400">{{ __('Recorded evaluations') }}</p>
                         <p class="mt-2 text-3xl font-black text-gray-900">{{ $evaluations->count() }}</p>
                     </div>
                 </section>
@@ -51,14 +51,14 @@
                 <section class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
                     <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                            <h3 class="font-black text-gray-900">Evolución general</h3>
-                            <p class="mt-1 text-xs text-gray-500">Promedio por evaluación en los últimos seis meses.</p>
+                            <h3 class="font-black text-gray-900">{{ __('Overall progress') }}</h3>
+                            <p class="mt-1 text-xs text-gray-500">{{ __('Average rating per evaluation over the last six months.') }}</p>
                         </div>
                         <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
-                            <span>Lateralidad: <b class="text-gray-800">{{ $latestEvaluation->laterality ? ucfirst($latestEvaluation->laterality) : '—' }}</b></span>
-                            <span>Somatotipo: <b class="text-gray-800">{{ $latestEvaluation->somatotype ? ucfirst($latestEvaluation->somatotype) : '—' }}</b></span>
-                            <span>Talla: <b class="text-gray-800">{{ $latestEvaluation->height_cm ? $latestEvaluation->height_cm.' cm' : '—' }}</b></span>
-                            <span>Peso: <b class="text-gray-800">{{ $latestEvaluation->weight_kg ? $latestEvaluation->weight_kg.' kg' : '—' }}</b></span>
+                            <span>{{ __('Laterality') }}: <b class="text-gray-800">{{ $latestEvaluation->laterality ? __(['diestro' => 'Right-footed', 'zurdo' => 'Left-footed', 'ambidiestro' => 'Ambidextrous'][$latestEvaluation->laterality] ?? ucfirst($latestEvaluation->laterality)) : '—' }}</b></span>
+                            <span>{{ __('Somatotype') }}: <b class="text-gray-800">{{ $latestEvaluation->somatotype ? __(['ectomorfo' => 'Ectomorph', 'mesomorfo' => 'Mesomorph', 'endomorfo' => 'Endomorph'][$latestEvaluation->somatotype] ?? ucfirst($latestEvaluation->somatotype)) : '—' }}</b></span>
+                            <span>{{ __('Height') }}: <b class="text-gray-800">{{ $latestEvaluation->height_cm ? $latestEvaluation->height_cm.' cm' : '—' }}</b></span>
+                            <span>{{ __('Weight') }}: <b class="text-gray-800">{{ $latestEvaluation->weight_kg ? $latestEvaluation->weight_kg.' kg' : '—' }}</b></span>
                         </div>
                     </div>
                     <div class="mt-5 grid grid-cols-6 gap-3">
@@ -113,21 +113,21 @@
                     <section class="grid gap-4 sm:grid-cols-2">
                         @if($latestEvaluation->conclusions)
                             <article class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-                                <h3 class="font-black text-gray-900"><i class="bi bi-journal-text mr-2 text-club-primary"></i>Conclusión / observación general</h3>
+                                <h3 class="font-black text-gray-900"><i class="bi bi-journal-text mr-2 text-club-primary"></i>{{ __('Conclusion / general observation') }}</h3>
                                 <p class="mt-3 whitespace-pre-line text-sm leading-6 text-gray-600">{{ $latestEvaluation->conclusions }}</p>
                                 <form action="{{ route('psychological-followups.evaluations.conclusion-sharing', $latestEvaluation) }}" method="POST" class="mt-3">
                                     @csrf
                                     @method('PATCH')
                                     <input type="hidden" name="share_conclusion_with_parent" value="{{ $latestEvaluation->share_conclusion_with_parent ? '0' : '1' }}">
                                     <button type="submit" class="rounded-lg px-3 py-1.5 text-xs font-bold transition-colors {{ $latestEvaluation->share_conclusion_with_parent ? 'bg-violet-50 text-violet-700 hover:bg-violet-100' : 'bg-gray-50 text-gray-600 hover:bg-gray-100' }}">
-                                        {{ $latestEvaluation->share_conclusion_with_parent ? 'Retirar de la línea de mensualidades' : 'Compartir conclusión con la familia' }}
+                                        {{ $latestEvaluation->share_conclusion_with_parent ? __('Remove from the monthly fee timeline') : __('Share conclusion with the family') }}
                                     </button>
                                 </form>
                             </article>
                         @endif
                         @if($latestEvaluation->proposal)
                             <article class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-                                <h3 class="font-black text-gray-900"><i class="bi bi-signpost-split mr-2 text-club-primary"></i>Propuesta de trabajo</h3>
+                                <h3 class="font-black text-gray-900"><i class="bi bi-signpost-split mr-2 text-club-primary"></i>{{ __('Work proposal') }}</h3>
                                 <p class="mt-3 whitespace-pre-line text-sm leading-6 text-gray-600">{{ $latestEvaluation->proposal }}</p>
                             </article>
                         @endif
@@ -137,7 +137,7 @@
 
             <section class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
                 <div class="border-b border-gray-100 px-5 py-4">
-                    <h3 class="font-black text-gray-900">Historial de evaluaciones</h3>
+                    <h3 class="font-black text-gray-900">{{ __('Evaluation history') }}</h3>
                 </div>
                 <div class="divide-y divide-gray-100">
                     @forelse($evaluations as $evaluation)
@@ -145,7 +145,7 @@
                             <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
                                 <div>
                                     <p class="font-bold text-gray-900">{{ $evaluation->evaluated_on->format('d/m/Y') }}</p>
-                                    <p class="mt-1 text-xs text-gray-500">Evaluador: {{ $evaluation->evaluator_name }}@if($evaluation->coach_name) · Entrenador: {{ $evaluation->coach_name }}@endif</p>
+                                    <p class="mt-1 text-xs text-gray-500">{{ __('Evaluator:') }} {{ $evaluation->evaluator_name }}@if($evaluation->coach_name) · {{ __('Coach') }}: {{ $evaluation->coach_name }}@endif</p>
                                 </div>
                                 <span class="flex items-center gap-3">
                                     <b class="text-club-primary">{{ number_format((float) $evaluation->items->avg('rating'), 1) }} / 5</b>
@@ -174,25 +174,25 @@
                                 @if($evaluation->conclusions || $evaluation->proposal)
                                     <div class="sm:col-span-2">
                                         @if($evaluation->conclusions)
-                                            <p class="whitespace-pre-line text-sm text-gray-600"><b>Conclusión / observación general:</b> {{ $evaluation->conclusions }}</p>
+                                            <p class="whitespace-pre-line text-sm text-gray-600"><b>{{ __('Conclusion / general observation') }}:</b> {{ $evaluation->conclusions }}</p>
                                             @if($evaluation->id !== $latestEvaluation->id)
                                                 <form action="{{ route('psychological-followups.evaluations.conclusion-sharing', $evaluation) }}" method="POST" class="mt-2">
                                                     @csrf
                                                     @method('PATCH')
                                                     <input type="hidden" name="share_conclusion_with_parent" value="{{ $evaluation->share_conclusion_with_parent ? '0' : '1' }}">
                                                     <button type="submit" class="rounded-lg px-2.5 py-1 text-[10px] font-bold transition-colors {{ $evaluation->share_conclusion_with_parent ? 'bg-violet-50 text-violet-700 hover:bg-violet-100' : 'bg-gray-50 text-gray-600 hover:bg-gray-100' }}">
-                                                        {{ $evaluation->share_conclusion_with_parent ? 'Retirar de la línea de mensualidades' : 'Compartir conclusión con la familia' }}
+                                                        {{ $evaluation->share_conclusion_with_parent ? __('Remove from the monthly fee timeline') : __('Share conclusion with the family') }}
                                                     </button>
                                                 </form>
                                             @endif
                                         @endif
-                                        @if($evaluation->proposal)<p class="mt-2 whitespace-pre-line text-sm text-gray-600"><b>Propuesta:</b> {{ $evaluation->proposal }}</p>@endif
+                                        @if($evaluation->proposal)<p class="mt-2 whitespace-pre-line text-sm text-gray-600"><b>{{ __('Proposal:') }}</b> {{ $evaluation->proposal }}</p>@endif
                                     </div>
                                 @endif
                             </div>
                         </details>
                     @empty
-                        <p class="px-5 py-8 text-center text-sm text-gray-500">Todavía no hay evaluaciones en el historial.</p>
+                        <p class="px-5 py-8 text-center text-sm text-gray-500">{{ __('The evaluation history is still empty.') }}</p>
                     @endforelse
                 </div>
             </section>

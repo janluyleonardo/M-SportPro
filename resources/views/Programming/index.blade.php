@@ -6,7 +6,7 @@
                     <i class="bi bi-calendar-event text-xl"></i>
                 </div>
                 <h2 class="font-bold text-2xl text-gray-900 leading-tight tracking-tight">
-                    {{ __('Calendario de Programación') }}
+                    {{ __('Programming Calendar') }}
                 </h2>
             </div>
         </div>
@@ -32,14 +32,14 @@
                     </button>
                     <button @click="goToToday"
                         class="px-3 py-1.5 text-xs sm:text-sm font-semibold text-club-primary hover:bg-blue-50 rounded-lg transition-colors border border-blue-100">
-                        Hoy
+                        {{ __('Today') }}
                     </button>
                 </div>
 
                 @hasanyrole('Admin|SubAdmin|Profesor')
                 <button @click="openCreateModal = true"
                     class="w-full md:w-auto inline-flex items-center justify-center px-6 py-3 bg-club-primary border border-transparent rounded-xl font-bold text-sm text-white hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-club-primary focus:ring-offset-2 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
-                    <i class="bi bi-plus-circle mr-2 text-lg"></i> {{__('Nueva Programación')}}
+                    <i class="bi bi-plus-circle mr-2 text-lg"></i> {{ __('New schedule') }}
                 </button>
                 @endhasanyrole
             </div>
@@ -48,7 +48,7 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-2xl border border-gray-100">
                 <!-- Days of week -->
                 <div class="grid grid-cols-7 border-b border-gray-200 bg-gray-50/80">
-                    <template x-for="day in ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']">
+                    <template x-for="day in ['{{ __('Mon') }}', '{{ __('Tue') }}', '{{ __('Wed') }}', '{{ __('Thu') }}', '{{ __('Fri') }}', '{{ __('Sat') }}', '{{ __('Sun') }}']">
                         <div class="py-3 text-center text-xs font-bold text-gray-500 uppercase tracking-wider"
                             x-text="day"></div>
                     </template>
@@ -93,7 +93,7 @@
                                 </template>
                                 <template x-if="getEventsCount(day) > 2">
                                     <div class="text-[10px] text-gray-500 font-semibold pl-1">
-                                        + <span x-text="getEventsCount(day) - 2"></span> más...
+                                        + <span x-text="getEventsCount(day) - 2"></span> {{ __('more...') }}
                                     </div>
                                 </template>
                             </div>
@@ -116,16 +116,16 @@
                     class="bg-club-primary px-6 py-4 flex justify-between items-center border-b-4 border-club-secondary">
                     <h3 class="text-xl font-bold text-white flex items-center">
                         <i class="bi bi-calendar-check mr-2"></i>
-                        Programación para el <span x-text="formatDateHuman(selectedDate)" class="ml-1"></span>
+                        {{ __('Schedule for') }} <span x-text="formatDateHuman(selectedDate)" class="ml-1"></span>
                     </h3>
                     <div class="flex items-center space-x-4">
                         <template x-if="selectedEvents.length > 0">
                             <div class="flex items-center space-x-2">
                                 <a :href="whatsappDailyUrl" target="_blank"
-                                    title="Enviar programación del día por WhatsApp"
+                                    title="{{ __('Send the daily schedule via WhatsApp') }}"
                                     class="bg-green-500 hover:bg-green-600 text-white px-3 py-1.5 rounded-lg text-sm font-bold flex items-center transition-all shadow-md border border-green-400">
                                     <i class="bi bi-whatsapp mr-2"></i>
-                                    WhatsApp Día
+                                    {{ __('Daily WhatsApp schedule') }}
                                 </a>
                                 <a href="#"
                                      @click.prevent="if (!printing) { printing = true; window.open('{{ route('programming.imprimir', 'DATE') }}'.replace('DATE', selectedDate), '_blank'); setTimeout(() => printing = false, 3000); }"
@@ -144,7 +144,7 @@
                                             </path>
                                         </svg>
                                     </template>
-                                    <span x-text="printing ? 'Generando...' : '{{ __('Print PDF') }}'"></span>
+                                    <span x-text="printing ? '{{ __('Generating...') }}' : '{{ __('Print PDF') }}'"></span>
                                 </a>
                             </div>
                         </template>
@@ -161,8 +161,8 @@
                             <div class="h-20 w-20 bg-gray-50 rounded-full flex items-center justify-center mb-4">
                                 <i class="bi bi-emoji-smile text-4xl text-gray-400"></i>
                             </div>
-                            <h4 class="text-lg font-bold text-gray-900 mb-1">Día Libre</h4>
-                            <p class="text-gray-500">No hay partidos programados para esta fecha.</p>
+                            <h4 class="text-lg font-bold text-gray-900 mb-1">{{ __('Free day') }}</h4>
+                            <p class="text-gray-500">{{ __('No matches are scheduled for this date.') }}</p>
                         </div>
                     </template>
 
@@ -175,19 +175,19 @@
                                         <tr>
                                             <th scope="col"
                                                 class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
-                                                Hora</th>
+                                                {{ __('Time') }}</th>
                                             <th scope="col"
                                                 class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
-                                                Torneo & Cancha</th>
+                                                {{ __('Tournament & Court') }}</th>
                                             <th scope="col"
                                                 class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
-                                                Categoría</th>
+                                                {{ __('Category') }}</th>
                                             <th scope="col"
                                                 class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
-                                                Encuentro</th>
+                                                {{ __('Match') }}</th>
                                             <th scope="col"
                                                 class="px-6 py-4 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">
-                                                Acciones</th>
+                                                {{ __('Actions') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody class="bg-white divide-y divide-gray-100">
@@ -223,27 +223,27 @@
                                                 </td>
                                                 <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                                     <div class="flex items-center justify-end space-x-2">
-                                                        <button @click="openShow(item)" title="Ver Detalles"
+                                                        <button @click="openShow(item)" title="{{ __('View details') }}"
                                                             class="p-2 text-indigo-500 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors focus:outline-none">
                                                             <i class="bi bi-eye text-lg"></i>
                                                         </button>
 
                                                         @hasanyrole('Admin|SubAdmin|Profesor')
-                                                        <button @click="openEdit(item)" title="Editar"
+                                                        <button @click="openEdit(item)" title="{{ __('Edit') }}"
                                                             class="p-2 text-amber-500 hover:text-amber-700 hover:bg-amber-50 rounded-lg transition-colors focus:outline-none">
                                                             <i class="bi bi-pencil-square text-lg"></i>
                                                         </button>
                                                         @endhasanyrole
 
                                                         @hasanyrole('Admin|SubAdmin|Profesor')
-                                                        <button @click="openPayments(item)" title="Control de Pagos"
+                                                        <button @click="openPayments(item)" title="{{ __('Payment control') }}"
                                                             class="p-2 text-green-600 hover:text-green-800 hover:bg-green-50 rounded-lg transition-colors focus:outline-none">
                                                             <i class="bi bi-cash-coin text-lg"></i>
                                                         </button>
                                                         @endhasanyrole
 
                                                         @hasrole('Admin')
-                                                        <button @click="openDelete(item)" title="Eliminar"
+                                                        <button @click="openDelete(item)" title="{{ __('Delete') }}"
                                                             class="p-2 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors focus:outline-none">
                                                             <i class="bi bi-trash text-lg"></i>
                                                         </button>
@@ -294,12 +294,12 @@
                                         <div class="flex gap-2">
                                             <button @click="openShow(item)"
                                                 class="flex-1 flex items-center justify-center py-2.5 bg-blue-50 text-club-primary rounded-xl font-bold text-xs uppercase tracking-widest transition-all">
-                                                <i class="bi bi-eye mr-2"></i> Detalles
+                                                <i class="bi bi-eye mr-2"></i> {{ __('Details') }}
                                             </button>
                                             @hasanyrole('Admin|SubAdmin|Profesor')
                                             <button @click="openEdit(item)"
                                                 class="flex-1 flex items-center justify-center py-2.5 bg-amber-50 text-amber-600 rounded-xl font-bold text-xs uppercase tracking-widest transition-all border border-amber-100">
-                                                <i class="bi bi-pencil mr-2"></i> Editar
+                                                <i class="bi bi-pencil mr-2"></i> {{ __('Edit') }}
                                             </button>
                                             @endhasanyrole
                                             @hasrole('Admin')
@@ -342,8 +342,7 @@
                         @csrf
                         <div class="bg-white px-4 pt-5 pb-4 sm:p-8">
                             <div class="flex justify-between items-center mb-6">
-                                <h3 class="text-xl leading-6 font-bold text-gray-900" id="modal-title">Agregar Nueva
-                                    Programación</h3>
+                                <h3 class="text-xl leading-6 font-bold text-gray-900" id="modal-title">{{ __('Add new schedule') }}</h3>
                                 <button type="button" @click="openCreateModal = false"
                                     class="text-gray-400 hover:text-gray-500 focus:outline-none">
                                     <i class="bi bi-x-lg text-xl"></i>
@@ -352,11 +351,10 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                                 <div class="md:col-span-1">
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Seleccionar Torneo
-                                        (Opcional)</label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Select a tournament (optional)') }}</label>
                                     <select name="tournament_id" x-model="selectedTournamentId"
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 transition-all">
-                                        <option value="">-- No asociado --</option>
+                                        <option value="">-- {{ __('Not associated') }} --</option>
                                         @foreach($tournaments as $tour)
                                             <option value="{{ $tour->id }}">{{ $tour->name }}</option>
                                         @endforeach
@@ -364,69 +362,62 @@
                                 </div>
 
                                 <div class="md:col-span-1">
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Descripción del
-                                        Encuentro <span class="text-red-500">*</span></label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Match description') }} <span class="text-red-500">*</span></label>
                                     <input type="text" name="torneo" x-model="eventName"
-                                        placeholder="Ej: Fecha 1 / Amistoso" required
+                                        placeholder="{{ __('Example: Matchday 1 / Friendly') }}" required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 transition-all">
                                 </div>
 
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Cancha <span
-                                            class="text-red-500">*</span></label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Court') }} <span class="text-red-500">*</span></label>
                                     <input type="text" name="cancha" x-model="selectedCourt"
-                                        placeholder="Lugar del partido" required
+                                        placeholder="{{ __('Match location') }}" required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 transition-all">
                                 </div>
 
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Categoría 1 <span
-                                            class="text-red-500">*</span></label>
-                                    <input type="text" name="categoriaUno" placeholder="Ej: 2005"
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Category 1') }} <span class="text-red-500">*</span></label>
+                                    <input type="text" name="categoriaUno" placeholder="{{ __('Example: 2005') }}"
                                         value="{{ old('categoriaUno') }}" required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 transition-all">
                                 </div>
 
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Categoría 2</label>
-                                    <input type="text" name="categoriaDos" placeholder="Opcional"
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Category 2') }}</label>
+                                    <input type="text" name="categoriaDos" placeholder="{{ __('Optional') }}"
                                         value="{{ old('categoriaDos') }}"
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 transition-all">
                                 </div>
 
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Fecha <span
-                                            class="text-red-500">*</span></label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Date') }} <span class="text-red-500">*</span></label>
                                     <input type="date" name="fecha" x-model="selectedDateInput"
                                         min="{{now()->format('Y-m-d')}}" required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 transition-all">
                                 </div>
 
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Hora <span
-                                            class="text-red-500">*</span></label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Time') }} <span class="text-red-500">*</span></label>
                                     <input type="time" name="hora" x-model="selectedTime" required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 transition-all"
                                         :class="hasConflict ? 'border-red-500 ring-red-200' : ''">
                                     <p x-show="hasConflict"
                                         class="text-[10px] text-red-600 font-bold mt-1 animate-bounce">
-                                        <i class="bi bi-exclamation-triangle-fill"></i> ¡Conflicto! Ya hay un partido a
-                                        las <span x-text="conflictInfo"></span> en esta cancha.
+                                        <i class="bi bi-exclamation-triangle-fill"></i> {{ __('Conflict! There is already a match at') }}
+                                        <span x-text="conflictInfo"></span> {{ __('on this court.') }}
                                     </p>
                                 </div>
 
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Equipo Local <span
-                                            class="text-red-500">*</span></label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Home Team') }} <span class="text-red-500">*</span></label>
                                     <input type="text" name="eLocal" value="{{ old('eLocal', 'Jackeline FS') }}"
                                         required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 transition-all">
                                 </div>
 
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Equipo Visitante <span
-                                            class="text-red-500">*</span></label>
-                                    <input type="text" name="eVisitante" placeholder="Rival"
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Away Team') }} <span class="text-red-500">*</span></label>
+                                    <input type="text" name="eVisitante" placeholder="{{ __('Opponent') }}"
                                         value="{{ old('eVisitante') }}" required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 transition-all">
                                 </div>
@@ -436,8 +427,7 @@
                                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div x-show="!selectedTournament">
                                             <label class="block text-sm font-bold text-indigo-900 mb-1"><i
-                                                    class="bi bi-cash-stack mr-1"></i> Inscripción ($ por
-                                                deportista)</label>
+                                                    class="bi bi-cash-stack mr-1"></i> {{ __('Registration ($ per athlete)') }}</label>
                                             <input type="number" name="costo_inscripcion" value="0"
                                                 class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 transition-all font-black">
                                         </div>
@@ -445,10 +435,9 @@
                                             <div class="p-3 bg-white/50 rounded-xl border border-indigo-100/50">
                                                 <p
                                                     class="text-[10px] text-indigo-600 font-black uppercase tracking-widest leading-tight">
-                                                    <i class="bi bi-info-circle-fill mr-1"></i> Inscripción Protegida
+                                                    <i class="bi bi-info-circle-fill mr-1"></i> {{ __('Protected registration') }}
                                                 </p>
-                                                <p class="text-[9px] text-indigo-500 font-medium mt-1 mb-2">Valor por
-                                                    deportista definido en el torneo.</p>
+                                                <p class="text-[9px] text-indigo-500 font-medium mt-1 mb-2">{{ __('Price per athlete is set in the tournament.') }}</p>
                                                 <div class="flex items-center gap-2">
                                                     <span class="text-sm font-black text-indigo-900">$</span>
                                                     <input type="text" :value="calculatedInscrip" readonly
@@ -459,8 +448,7 @@
                                         </div>
                                         <div>
                                             <label class="block text-sm font-bold text-indigo-900 mb-1"><i
-                                                    class="bi bi-person-badge-fill mr-1"></i> Arbitraje ($ por
-                                                deportista)</label>
+                                                    class="bi bi-person-badge-fill mr-1"></i> {{ __('Refereeing ($ per athlete)') }}</label>
                                             <input type="number" name="costo_arbitraje" :value="calculatedArbitr"
                                                 class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 transition-all font-black">
                                         </div>
@@ -469,13 +457,13 @@
                                     <template x-if="selected.length > 0 && selectedTournament">
                                         <div
                                             class="mt-3 p-2 bg-white/60 rounded-lg border border-indigo-100 text-[10px] font-bold text-indigo-700 flex justify-between items-center animate-pulse">
-                                            <span><i class="bi bi-calculator mr-1"></i> Sugerido según Torneo (<span
-                                                    x-text="selectedTournament ? selectedTournament.students.length : selected.length"></span> jugadores):</span>
+                                            <span><i class="bi bi-calculator mr-1"></i> {{ __('Suggested for tournament (') }}<span
+                                                    x-text="selectedTournament ? selectedTournament.students.length : selected.length"></span> {{ __('players):') }}</span>
                                             <div class="flex gap-4">
-                                                <span x-show="selectedTournament.costo_total_inscripcion > 0">Inscripción:
+                                                <span x-show="selectedTournament.costo_total_inscripcion > 0">{{ __('Registration:') }}
                                                     $<span
                                                         x-text="calculatedInscrip"></span></span>
-                                                <span x-show="selectedTournament.costo_total_arbitraje > 0">Arbitraje:
+                                                <span x-show="selectedTournament.costo_total_arbitraje > 0">{{ __('Refereeing:') }}
                                                     $<span
                                                         x-text="calculatedArbitr"></span></span>
                                             </div>
@@ -494,18 +482,17 @@
                                         <div>
                                             <h5
                                                 class="text-indigo-900 font-black text-sm uppercase tracking-wider mb-1">
-                                                Jugadores del Torneo Precargados</h5>
+                                                {{ __('Tournament players preloaded') }}</h5>
                                             <p class="text-indigo-700 text-sm leading-relaxed">
-                                                Este partido está vinculado al torneo <strong
+                                                {{ __('This match is linked to the tournament') }} <strong
                                                     x-text="selectedTournament ? selectedTournament.name : ''"></strong>.
-                                                Se han precargado automáticamente sus jugadores. Puedes desconvocar o agregar más jugadores utilizando el panel inferior.
+                                                {{ __('Its players were preloaded automatically. You can remove or add players using the panel below.') }}
                                             </p>
                                         </div>
                                     </div>
 
                                     <div>
-                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Seleccionar
-                                            Jugadores Convocados <span class="text-red-500">*</span></label>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">{{ __('Select called-up players') }} <span class="text-red-500">*</span></label>
 
                                         <template x-for="player in selected" :key="player.id">
                                             <input type="hidden" name="jugadores_convocados[]" :value="player.id">
@@ -518,27 +505,27 @@
                                                 <div
                                                     class="bg-gray-50 px-4 py-3 border-b border-gray-200 flex justify-between items-center">
                                                     <span class="font-bold text-sm text-gray-700">
-                                                        Disponibles <span
-                                                            class="font-normal text-xs text-gray-500">(Mostrando <span
-                                                                x-text="filteredAvailable.length"></span> de <span
+                                                        {{ __('Available') }} <span
+                                                            class="font-normal text-xs text-gray-500">({{ __('Displaying') }} <span
+                                                                x-text="filteredAvailable.length"></span> {{ __('of') }} <span
                                                                 x-text="available.length"></span>)</span>
                                                     </span>
                                                     <button type="button" @click="moveAllToSelected"
-                                                        class="text-xs text-indigo-600 hover:text-indigo-800 font-semibold">Convocar
-                                                        Visibles <i class="bi bi-chevron-double-right"></i></button>
+                                                        class="text-xs text-indigo-600 hover:text-indigo-800 font-semibold">{{ __('Call up visible') }}
+                                                        <i class="bi bi-chevron-double-right"></i></button>
                                                 </div>
                                                 <div class="p-2 border-b border-gray-100 bg-gray-50/50 flex gap-2">
                                                     <div class="relative flex-1">
                                                         <i
                                                             class="bi bi-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs"></i>
                                                         <input type="text" x-model="searchLeft"
-                                                            placeholder="Buscar por nombre..."
+                                                            placeholder="{{ __('Search by name...') }}"
                                                             class="w-full text-xs pl-8 pr-3 py-1.5 rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
                                                     </div>
                                                     <div class="w-1/3">
                                                         <select x-model="categoryFilterLeft"
                                                             class="w-full text-xs py-1.5 px-2 rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
-                                                            <option value="">Todas las Cat.</option>
+                                                            <option value="">{{ __('All categories') }}</option>
                                                             <template x-for="cat in availableCategories" :key="cat">
                                                                 <option :value="cat" x-text="cat"></option>
                                                             </template>
@@ -564,8 +551,7 @@
                                                         </div>
                                                     </template>
                                                     <div x-show="filteredAvailable.length === 0"
-                                                        class="text-center py-4 text-sm text-gray-400 italic">No hay
-                                                        jugadores</div>
+                                                        class="text-center py-4 text-sm text-gray-400 italic">{{ __('No players') }}</div>
                                                 </div>
                                             </div>
 
@@ -574,18 +560,18 @@
                                                 class="flex-1 flex flex-col border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
                                                 <div
                                                     class="bg-indigo-50 px-4 py-3 border-b border-indigo-100 flex justify-between items-center">
-                                                    <span class="font-bold text-sm text-indigo-900">Convocados (<span
+                                                    <span class="font-bold text-sm text-indigo-900">{{ __('Called up') }} (<span
                                                             x-text="selected.length"></span>)</span>
                                                     <button type="button" @click="moveAllToAvailable"
                                                         class="text-xs text-red-600 hover:text-red-800 font-semibold"><i
-                                                            class="bi bi-chevron-double-left"></i> Quitar Todos</button>
+                                                            class="bi bi-chevron-double-left"></i> {{ __('Remove all') }}</button>
                                                 </div>
                                                 <div class="p-2 border-b border-indigo-50 bg-indigo-50/30">
                                                     <div class="relative">
                                                         <i
                                                             class="bi bi-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs"></i>
                                                         <input type="text" x-model="searchRight"
-                                                            placeholder="Buscar convocado..."
+                                                            placeholder="{{ __('Search called-up players...') }}"
                                                             class="w-full text-xs pl-8 pr-3 py-1.5 rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
                                                     </div>
                                                 </div>
@@ -607,8 +593,7 @@
                                                     </template>
                                                     <div x-show="selected.length === 0"
                                                         class="flex flex-col items-center justify-center h-full text-center p-4">
-                                                        <p class="text-sm text-gray-400">Haz clic en un jugador para
-                                                            convocarlo.</p>
+                                                        <p class="text-sm text-gray-400">{{ __('Click a player to call them up.') }}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -616,7 +601,7 @@
                                         <input type="checkbox"
                                             :checked="selected.length > 0" :required="true"
                                             class="opacity-0 absolute -z-10"
-                                            oninvalid="this.setCustomValidity('Debes convocar al menos un jugador')"
+                                            oninvalid="this.setCustomValidity('{{ __('You must call up at least one player') }}')"
                                             oninput="this.setCustomValidity('')">
                                     </div>
                                 </div>
@@ -640,11 +625,11 @@
                                         </path>
                                     </svg>
                                 </template>
-                                <span x-text="submitting ? 'Guardando...' : 'Guardar Programación'"></span>
+                                <span x-text="submitting ? '{{ __('Saving...') }}' : '{{ __('Save schedule') }}'"></span>
                             </button>
                             <button type="button" @click="openCreateModal = false"
                                 class="mt-3 w-full inline-flex justify-center rounded-xl border border-gray-300 shadow-sm px-6 py-3 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-colors">
-                                Cancelar
+                                {{ __('Cancel') }}
                             </button>
                         </div>
                     </form>
@@ -673,7 +658,7 @@
                         @csrf
                         <div class="bg-white px-4 pt-5 pb-4 sm:p-8">
                             <div class="flex justify-between items-center mb-6">
-                                <h3 class="text-xl leading-6 font-bold text-gray-900">Actualizar Programación</h3>
+                                <h3 class="text-xl leading-6 font-bold text-gray-900">{{ __('Update schedule') }}</h3>
                                 <button type="button" @click="openEditModal = false"
                                     class="text-gray-400 hover:text-gray-500 focus:outline-none">
                                     <i class="bi bi-x-lg text-xl"></i>
@@ -681,63 +666,59 @@
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div class="md:col-span-1">
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Torneo
-                                        Asociado</label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Associated tournament') }}</label>
                                     <select name="tournament_id" x-model="selectedTournamentIdEdit"
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200">
-                                        <option value="">-- No asociado --</option>
+                                        <option value="">-- {{ __('Not associated') }} --</option>
                                         @foreach($tournaments as $tour)
                                             <option value="{{ $tour->id }}">{{ $tour->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
                                 <div class="md:col-span-1">
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Descripción del
-                                        Encuentro</label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Match description') }}</label>
                                     <input type="text" name="torneo" x-model="eventNameEdit" required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Categoría 1</label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Category 1') }}</label>
                                     <input type="text" name="categoriaUno" :value="editingItem.categoriaUno" required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Cancha</label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Court') }}</label>
                                     <input type="text" name="cancha" x-model="selectedCourtEdit" required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Equipo Local</label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Home Team') }}</label>
                                     <input type="text" name="eLocal" :value="editingItem.eLocal" required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Equipo
-                                        Visitante</label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Away Team') }}</label>
                                     <input type="text" name="eVisitante" :value="editingItem.eVisitante" required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Fecha</label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Date') }}</label>
                                     <input type="date" name="fecha" x-model="selectedDateEdit" required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Hora</label>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Time') }}</label>
                                     <input type="time" name="hora" x-model="selectedTimeEdit" required
                                         class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200"
                                         :class="hasConflictEdit ? 'border-red-500 ring-red-200' : ''">
                                     <p x-show="hasConflictEdit" class="text-[10px] text-red-600 font-bold mt-1">
-                                        <i class="bi bi-exclamation-triangle-fill"></i> ¡Conflicto detected!
+                                        <i class="bi bi-exclamation-triangle-fill"></i> {{ __('Conflict detected!') }}
                                     </p>
                                 </div>
 
                                 <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100 md:col-span-2">
                                     <div class="grid grid-cols-2 gap-4">
                                         <div x-show="!selectedTournamentEdit">
-                                            <label class="block text-sm font-bold text-indigo-900 mb-1">Inscripción
-                                                (Indiv.)</label>
+                                            <label class="block text-sm font-bold text-indigo-900 mb-1">{{ __('Individual registration') }}</label>
                                             <input type="number" name="costo_inscripcion"
                                                 :value="editingItem.costo_inscripcion"
                                                 class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 transition-all font-black">
@@ -746,10 +727,9 @@
                                             <div class="p-3 bg-white/50 rounded-xl border border-indigo-100/50">
                                                 <p
                                                     class="text-[10px] text-indigo-600 font-black uppercase tracking-widest leading-tight">
-                                                    <i class="bi bi-info-circle-fill mr-1"></i> Inscripción de Torneo
+                                                    <i class="bi bi-info-circle-fill mr-1"></i> {{ __('Tournament registration') }}
                                                 </p>
-                                                <p class="text-[9px] text-indigo-500 font-medium mt-1 mb-2">Valor por
-                                                    deportista definido en el torneo.</p>
+                                                <p class="text-[9px] text-indigo-500 font-medium mt-1 mb-2">{{ __('Price per athlete is set in the tournament.') }}</p>
                                                 <div class="flex items-center gap-2">
                                                     <span class="text-sm font-black text-indigo-900">$</span>
                                                     <input type="text" :value="calculatedInscripEdit" readonly
@@ -759,8 +739,7 @@
                                             </div>
                                         </div>
                                         <div>
-                                            <label class="block text-sm font-bold text-indigo-900 mb-1">Arbitraje
-                                                (Indiv.)</label>
+                                            <label class="block text-sm font-bold text-indigo-900 mb-1">{{ __('Individual refereeing') }}</label>
                                             <input type="number" name="costo_arbitraje" :value="calculatedArbitrEdit"
                                                 class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 transition-all font-black">
                                         </div>
@@ -769,14 +748,14 @@
                                     <template x-if="editSelected.length > 0 && selectedTournamentEdit">
                                         <div
                                             class="mt-3 p-2 bg-white/60 rounded-lg border border-indigo-100 text-[10px] font-bold text-indigo-700 flex justify-between items-center animate-pulse">
-                                            <span><i class="bi bi-calculator mr-1"></i> Sugerido según Torneo (<span
-                                                    x-text="selectedTournamentEdit ? selectedTournamentEdit.students.length : editSelected.length"></span> jugadores):</span>
+                                            <span><i class="bi bi-calculator mr-1"></i> {{ __('Suggested for tournament (') }}<span
+                                                    x-text="selectedTournamentEdit ? selectedTournamentEdit.students.length : editSelected.length"></span> {{ __('players):') }}</span>
                                             <div class="flex gap-4">
                                                 <span
-                                                    x-show="selectedTournamentEdit.costo_total_inscripcion > 0">Inscripción:
+                                                    x-show="selectedTournamentEdit.costo_total_inscripcion > 0">{{ __('Registration:') }}
                                                     $<span
                                                         x-text="calculatedInscripEdit"></span></span>
-                                                <span x-show="selectedTournamentEdit.costo_total_arbitraje > 0">Arbitraje:
+                                                <span x-show="selectedTournamentEdit.costo_total_arbitraje > 0">{{ __('Refereeing:') }}
                                                     $<span
                                                         x-text="calculatedArbitrEdit"></span></span>
                                             </div>
@@ -794,18 +773,17 @@
                                         <div>
                                             <h5
                                                 class="text-indigo-900 font-black text-sm uppercase tracking-wider mb-1">
-                                                Jugadores del Torneo Precargados</h5>
+                                                {{ __('Tournament players preloaded') }}</h5>
                                             <p class="text-indigo-700 text-sm leading-relaxed">
-                                                Este partido está vinculado al torneo <strong
+                                                {{ __('This match is linked to the tournament') }} <strong
                                                     x-text="selectedTournamentEdit ? selectedTournamentEdit.name : ''"></strong>.
-                                                Se han precargado automáticamente sus jugadores. Puedes desconvocar o agregar más jugadores utilizando el panel inferior.
+                                                {{ __('Its players were preloaded automatically. You can remove or add players using the panel below.') }}
                                             </p>
                                         </div>
                                     </div>
 
                                     <div>
-                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Editar Jugadores
-                                            Convocados</label>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">{{ __('Edit called-up players') }}</label>
 
                                         <template x-for="player in editSelected" :key="player.id">
                                             <input type="hidden" name="jugadores_convocados[]" :value="player.id">
@@ -817,26 +795,26 @@
                                                 class="flex-1 flex flex-col border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
                                                 <div
                                                     class="bg-gray-50 px-4 py-3 border-b border-gray-200 flex justify-between items-center">
-                                                    <span class="font-bold text-sm text-gray-700">Disponibles <span
-                                                            class="font-normal text-xs text-gray-500">(<span
-                                                                x-text="editFilteredAvailable.length"></span> de <span
+                                                    <span class="font-bold text-sm text-gray-700">{{ __('Available') }} <span
+                                                            class="font-normal text-xs text-gray-500">({{ __('Displaying') }} <span
+                                                                x-text="editFilteredAvailable.length"></span> {{ __('of') }} <span
                                                                 x-text="editAvailable.length"></span>)</span></span>
                                                     <button type="button" @click="editMoveAllToSelected"
-                                                        class="text-xs text-indigo-600 hover:text-indigo-800 font-semibold">Convocar
-                                                        Visibles <i class="bi bi-chevron-double-right"></i></button>
+                                                        class="text-xs text-indigo-600 hover:text-indigo-800 font-semibold">{{ __('Call up visible') }}
+                                                        <i class="bi bi-chevron-double-right"></i></button>
                                                 </div>
                                                 <div class="p-2 border-b border-gray-100 bg-gray-50/50 flex gap-2">
                                                     <div class="relative flex-1">
                                                         <i
                                                             class="bi bi-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs"></i>
                                                         <input type="text" x-model="editSearchLeft"
-                                                            placeholder="Buscar por nombre..."
+                                                            placeholder="{{ __('Search by name...') }}"
                                                             class="w-full text-xs pl-8 pr-3 py-1.5 rounded-lg border-gray-300 focus:ring-indigo-500">
                                                     </div>
                                                     <div class="w-1/3">
                                                         <select x-model="categoryFilterEditLeft"
                                                             class="w-full text-xs py-1.5 px-2 rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
-                                                            <option value="">Todas las Cat.</option>
+                                                            <option value="">{{ __('All categories') }}</option>
                                                             <template x-for="cat in availableCategories" :key="cat">
                                                                 <option :value="cat" x-text="cat"></option>
                                                             </template>
@@ -862,8 +840,7 @@
                                                         </div>
                                                     </template>
                                                     <div x-show="editFilteredAvailable.length === 0"
-                                                        class="text-center py-4 text-sm text-gray-400 italic">No hay
-                                                        jugadores</div>
+                                                        class="text-center py-4 text-sm text-gray-400 italic">{{ __('No players') }}</div>
                                                 </div>
                                             </div>
 
@@ -872,18 +849,18 @@
                                                 class="flex-1 flex flex-col border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
                                                 <div
                                                     class="bg-indigo-50 px-4 py-3 border-b border-indigo-100 flex justify-between items-center">
-                                                    <span class="font-bold text-sm text-indigo-900">Convocados (<span
+                                                    <span class="font-bold text-sm text-indigo-900">{{ __('Called up') }} (<span
                                                             x-text="editSelected.length"></span>)</span>
                                                     <button type="button" @click="editMoveAllToAvailable"
                                                         class="text-xs text-red-600 hover:text-red-800 font-semibold"><i
-                                                            class="bi bi-chevron-double-left"></i> Quitar Todos</button>
+                                                            class="bi bi-chevron-double-left"></i> {{ __('Remove all') }}</button>
                                                 </div>
                                                 <div class="p-2 border-b border-indigo-50 bg-indigo-50/30">
                                                     <div class="relative">
                                                         <i
                                                             class="bi bi-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs"></i>
                                                         <input type="text" x-model="editSearchRight"
-                                                            placeholder="Buscar..."
+                                                            placeholder="{{ __('Search...') }}"
                                                             class="w-full text-xs pl-8 pr-3 py-1.5 rounded-lg border-gray-300 focus:ring-indigo-500">
                                                     </div>
                                                 </div>
@@ -905,8 +882,7 @@
                                                     </template>
                                                     <div x-show="editSelected.length === 0"
                                                         class="flex flex-col items-center justify-center h-full text-center p-4">
-                                                        <p class="text-sm text-gray-400">Haz clic en un jugador para
-                                                            convocarlo.</p>
+                                                        <p class="text-sm text-gray-400">{{ __('Click a player to call them up.') }}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -930,11 +906,11 @@
                                         </path>
                                     </svg>
                                 </template>
-                                <span x-text="submitting ? 'Actualizando...' : 'Guardar Cambios'"></span>
+                                <span x-text="submitting ? '{{ __('Updating...') }}' : '{{ __('Save changes') }}'"></span>
                             </button>
                             <button type="button" @click="openEditModal = false"
                                 class="mt-3 w-full inline-flex justify-center rounded-xl border border-gray-300 shadow-sm px-6 py-3 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-colors">
-                                Cancelar
+                                {{ __('Cancel') }}
                             </button>
                         </div>
                     </form>
@@ -962,12 +938,12 @@
                                 <i class="bi bi-exclamation-triangle text-red-600 text-xl"></i>
                             </div>
                             <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
-                                <h3 class="text-lg leading-6 font-bold text-gray-900">Eliminar Programación</h3>
+                                <h3 class="text-lg leading-6 font-bold text-gray-900">{{ __('Delete schedule') }}</h3>
                                 <div class="mt-2">
                                     <p class="text-sm text-gray-500">
-                                        ¿Estás seguro que deseas eliminar la programación para el torneo <strong
+                                        {{ __('Are you sure you want to delete the schedule for tournament') }} <strong
                                             x-text="deletingItem.torneo ? deletingItem.torneo.toUpperCase() : ''"></strong>?
-                                        Esta acción no se puede deshacer.
+                                        {{ __('This action cannot be undone.') }}
                                     </p>
                                 </div>
                             </div>
@@ -991,12 +967,12 @@
                                         </path>
                                     </svg>
                                 </template>
-                                <span x-text="submitting ? 'Eliminando...' : 'Sí, Eliminar'"></span>
+                                <span x-text="submitting ? '{{ __('Deleting...') }}' : '{{ __('Yes, delete') }}'"></span>
                             </button>
                         </form>
                         <button type="button" @click="openDeleteModal = false"
                             class="mt-3 w-full inline-flex justify-center rounded-xl border border-gray-300 shadow-sm px-6 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-colors">
-                            Cancelar
+                            {{ __('Cancel') }}
                         </button>
                     </div>
                 </div>
@@ -1019,7 +995,7 @@
 
                     <div class="bg-indigo-600 px-6 py-4 flex justify-between items-center">
                         <h3 class="text-xl font-bold text-white flex items-center">
-                            <i class="bi bi-info-circle mr-2"></i> Detalles del Encuentro
+                            <i class="bi bi-info-circle mr-2"></i> {{ __('Match details') }}
                         </h3>
                         <button @click="openShowModal = false"
                             class="text-indigo-200 hover:text-white transition-colors">
@@ -1032,11 +1008,11 @@
                             <!-- Detalles -->
                             <div class="md:col-span-5 space-y-4">
                                 <div>
-                                    <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Torneo</p>
+                                    <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">{{ __('Tournament') }}</p>
                                     <p class="text-lg font-bold text-gray-900" x-text="showingItem.torneo"></p>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Encuentro</p>
+                                    <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">{{ __('Match') }}</p>
                                     <div class="flex items-center space-x-2 text-base font-semibold mt-1">
                                         <span class="text-gray-900" x-text="showingItem.eLocal"></span>
                                         <span class="text-gray-400 text-xs px-2 py-0.5 bg-gray-100 rounded">VS</span>
@@ -1045,13 +1021,13 @@
                                 </div>
                                 <div class="flex justify-between border-t border-gray-100 pt-3">
                                     <div>
-                                        <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Fecha</p>
+                                        <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">{{ __('Date') }}</p>
                                         <p class="font-semibold text-gray-800"><i
                                                 class="bi bi-calendar3 mr-1 text-indigo-400"></i> <span
                                                 x-text="showingItem.fecha"></span></p>
                                     </div>
                                     <div>
-                                        <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Hora</p>
+                                        <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">{{ __('Time') }}</p>
                                         <p class="font-semibold text-gray-800"><i
                                                 class="bi bi-clock mr-1 text-indigo-400"></i> <span
                                                 x-text="showingItem.hora"></span></p>
@@ -1059,14 +1035,13 @@
                                 </div>
                                 <div class="flex justify-between border-t border-gray-100 pt-3">
                                     <div>
-                                        <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Categoría
-                                        </p>
+                                        <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">{{ __('Category') }}</p>
                                         <span
                                             class="inline-block mt-1 px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-800"
                                             x-text="showingItem.categoriaUno + (showingItem.categoriaDos ? ' / ' + showingItem.categoriaDos : '')"></span>
                                     </div>
                                     <div>
-                                        <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Cancha</p>
+                                        <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">{{ __('Court') }}</p>
                                         <p class="font-semibold text-gray-800 mt-1"><i
                                                 class="bi bi-geo-alt-fill mr-1 text-indigo-400"></i> <span
                                                 x-text="showingItem.cancha"></span></p>
@@ -1078,7 +1053,7 @@
                             <div class="md:col-span-7 bg-gray-50 p-5 rounded-2xl border border-gray-100">
                                 <p
                                     class="text-[10px] text-gray-400 font-black uppercase tracking-[0.2em] mb-4 flex items-center">
-                                    <i class="bi bi-people-fill mr-2 text-indigo-500"></i> Jugadores Convocados (<span
+                                    <i class="bi bi-people-fill mr-2 text-indigo-500"></i> {{ __('Called-up players') }} (<span
                                         x-text="showingPlayers.length"></span>)
                                 </p>
                                 <div
@@ -1093,7 +1068,7 @@
                                     <template x-if="showingPlayers.length === 0">
                                         <div class="col-span-full text-sm text-gray-400 italic text-center py-8">
                                             <i class="bi bi-person-x text-2xl block mb-2 opacity-20"></i>
-                                            No hay jugadores convocados
+                                            {{ __('No players called up') }}
                                         </div>
                                     </template>
                                 </div>
@@ -1103,7 +1078,7 @@
                     <div class="bg-gray-50 px-4 py-4 sm:px-6 flex justify-end rounded-b-2xl border-t border-gray-100">
                         <button type="button" @click="openShowModal = false"
                             class="inline-flex justify-center rounded-xl border border-gray-300 shadow-sm px-6 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors">
-                            Cerrar
+                            {{ __('Close') }}
                         </button>
                     </div>
                 </div>
@@ -1126,7 +1101,7 @@
 
                     <div class="bg-green-600 px-6 py-4 flex justify-between items-center">
                         <h3 class="text-xl font-bold text-white flex items-center">
-                            <i class="bi bi-cash-coin mr-2"></i> Control de Pagos - <span x-text="paymentItem.torneo"
+                            <i class="bi bi-cash-coin mr-2"></i> {{ __('Payment control') }} - <span x-text="paymentItem.torneo"
                                 class="ml-1"></span>
                         </h3>
                         <button @click="openPaymentsModal = false"
@@ -1139,13 +1114,13 @@
                         <div
                             class="mb-4 flex justify-between items-center bg-gray-50 p-4 rounded-xl border border-gray-100">
                             <div>
-                                <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Inscripción (Individual)
+                                <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">{{ __('Individual registration') }}
                                 </p>
                                 <p class="text-lg font-black text-gray-900"
                                     x-text="'$' + (paymentItem.costo_inscripcion || 0)"></p>
                             </div>
                             <div class="text-right">
-                                <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Arbitraje (Individual)</p>
+                                <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">{{ __('Individual refereeing') }}</p>
                                 <p class="text-lg font-black text-gray-900"
                                     x-text="'$' + (paymentItem.costo_arbitraje || 0)"></p>
                             </div>
@@ -1157,13 +1132,13 @@
                                     <tr>
                                         <th
                                             class="px-4 py-3 text-left text-[10px] font-black text-gray-500 uppercase tracking-widest">
-                                            Deportista</th>
+                                            {{ __('Athlete') }}</th>
                                         <th
                                             class="px-4 py-3 text-center text-[10px] font-black text-gray-500 uppercase tracking-widest">
-                                            Inscripción</th>
+                                            {{ __('Registration') }}</th>
                                         <th
                                             class="px-4 py-3 text-center text-[10px] font-black text-gray-500 uppercase tracking-widest">
-                                            Arbitraje</th>
+                                            {{ __('Refereeing') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody class="bg-white divide-y divide-gray-100">
@@ -1178,7 +1153,7 @@
                                                         class="w-20 text-xs font-bold rounded-lg border-gray-300 focus:ring-green-500 focus:border-green-500 py-1 px-2 transition-all">
                                                     <button type="button"
                                                         @click="p.pagado_inscripcion = suggestedInscripForPayment"
-                                                        title="Pagar todo"
+                                                        title="{{ __('Pay all') }}"
                                                         class="p-1 text-green-600 hover:bg-green-50 rounded transition-colors">
                                                         <i class="bi bi-check-all text-lg"></i>
                                                     </button>
@@ -1191,7 +1166,7 @@
                                                         class="w-20 text-xs font-bold rounded-lg border-gray-300 focus:ring-green-500 focus:border-green-500 py-1 px-2 transition-all">
                                                     <button type="button"
                                                         @click="p.pagado_arbitraje = paymentItem.costo_arbitraje"
-                                                        title="Pagar todo"
+                                                        title="{{ __('Pay all') }}"
                                                         class="p-1 text-green-600 hover:bg-green-50 rounded transition-colors">
                                                         <i class="bi bi-check-all text-lg"></i>
                                                     </button>
@@ -1206,16 +1181,15 @@
 
                     <div
                         class="bg-gray-50 px-6 py-4 flex justify-between items-center rounded-b-2xl border-t border-gray-100">
-                        <span class="text-[10px] text-gray-400 font-bold italic">* Los cambios se guardan al presionar
-                            Guardar</span>
+                        <span class="text-[10px] text-gray-400 font-bold italic">* {{ __('Changes are saved when you press Save.') }}</span>
                         <div class="flex space-x-3">
                             <button type="button" @click="openPaymentsModal = false"
                                 class="inline-flex justify-center rounded-xl border border-gray-300 shadow-sm px-6 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none transition-colors">
-                                Cancelar
+                                {{ __('Cancel') }}
                             </button>
                             <button type="button" @click="savePayments"
                                 class="inline-flex justify-center rounded-xl border border-transparent shadow-sm px-6 py-2 bg-green-600 text-base font-bold text-white hover:bg-green-700 focus:outline-none transition-all transform hover:scale-105">
-                                <i class="bi bi-save mr-2"></i> Guardar Pagos
+                                <i class="bi bi-save mr-2"></i> {{ __('Save payments') }}
                             </button>
                         </div>
                     </div>
@@ -1230,7 +1204,7 @@
                 tournaments: tournaments,
                 month: new Date().getMonth(),
                 year: new Date().getFullYear(),
-                monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                monthNames: [@js(__('January')), @js(__('February')), @js(__('March')), @js(__('April')), @js(__('May')), @js(__('June')), @js(__('July')), @js(__('August')), @js(__('September')), @js(__('October')), @js(__('November')), @js(__('December'))],
                 events: {!! $eventsByDate !!},
                 selectedDate: null,
                 selectedEvents: [],
@@ -1285,8 +1259,8 @@
                     // Sort events by time
                     const sortedEvents = [...this.selectedEvents].sort((a, b) => a.hora.localeCompare(b.hora));
 
-                    let message = '⚽ *PROGRAMACIÓN JACKELINE FS*\n';
-                    message += '📅 *Fecha:* ' + this.formatDateHuman(this.selectedDate) + '\n';
+                    let message = '⚽ *' + @js(__('Jackeline FS schedule')) + '*\n';
+                    message += '📅 *' + @js(__('Date')) + ':* ' + this.formatDateHuman(this.selectedDate) + '\n';
                     message += '━━━━━━━━━━━━━━━━\n\n';
 
                     sortedEvents.forEach((item) => {
@@ -1297,7 +1271,7 @@
                         message += '━━━━━━━━━━━━━━━━\n';
                     });
 
-                    message += '\n¡Vamos con toda! 🔥';
+                    message += '\n' + @js(__('Give it our all!')) + ' 🔥';
 
                     return 'https://wa.me/?text=' + encodeURIComponent(message);
                 },
@@ -1473,7 +1447,7 @@
                     if (!dateStr) return '';
                     const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
                     // Using T00:00:00 to avoid timezone offset issues
-                    return new Date(dateStr + "T00:00:00").toLocaleDateString('es-ES', options);
+                    return new Date(dateStr + "T00:00:00").toLocaleDateString(@js(str_replace('_', '-', app()->getLocale())), options);
                 },
                 isToday(day) {
                     const today = new Date();
@@ -1656,7 +1630,7 @@
                         this.paymentList = await response.json();
                         this.openPaymentsModal = true;
                     } catch (e) {
-                        alert('Error al cargar los pagos: ' + e);
+                        alert(@js(__('Error loading payments:')) + e);
                     }
                 },
 
@@ -1673,10 +1647,10 @@
 
                         if (response.ok) {
                             this.openPaymentsModal = false;
-                            showToast('Pagos actualizados correctamente', 'success');
+                            showToast(@js(__('Payments updated successfully')), 'success');
                         }
                     } catch (e) {
-                        alert('Error al guardar los pagos: ' + e);
+                        alert(@js(__('Error saving payments:')) + e);
                     }
                 }
             }
